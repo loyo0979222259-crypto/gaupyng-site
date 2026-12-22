@@ -1,0 +1,3360 @@
+<!DOCTYPE html>
+<!--
+  ================================================================
+  高屏羊乳 / 玖霖生技股份有限公司 — 網站單檔版
+  ================================================================
+  這個檔案把整合版的所有頁面合成一個 HTML，打開就能瀏覽全站。
+
+  【檔案結構】（用編輯器搜尋 ▣ 可快速跳段）
+    ▣ 1. HEAD        標題、SEO、外部樣式與腳本
+    ▣ 2. 自訂樣式    各頁額外 CSS（集中一處）
+    ▣ 3. 頁首/選單   桌機選單、手機側欄（全站共用，只有一份）
+    ▣ 4. 頁面內容    每頁一個 <section class="page-view" data-route="…">
+    ▣ 5. 頁尾        全站共用
+    ▣ 6. 路由腳本    依網址 # 切換頁面、更新標題與選單狀態
+
+  【頁面路由】（網址後面加上這些即可直接開啟）
+       #/home             首頁
+       #/about            關於我們／公司簡介
+       #/goatmilk         關於我們／羊乳真好
+       #/news             最新消息
+       #/article          生產流程
+       #/location         如何訂購
+       #/product          產品介紹（列表＋分類）
+       #/product/25205    產品詳細：100%純鮮羊乳
+       #/product/25207    產品詳細：營養強化
+       #/product/25208    產品詳細：果汁調味
+       #/product/25210    產品詳細：草莓調味
+       #/product/25209    產品詳細：麥芽調味
+       #/product/25211    產品詳細：巧克力調味
+       #/product/25218    產品詳細：100%鮮牛乳
+       #/product/25215    產品詳細：蘋果調味牛乳
+       #/product/25216    產品詳細：巧克力調味牛乳
+       #/product/25217    產品詳細：辰記低脂優酪乳
+       #/contact          聯絡我們
+       #/product/cat/6464  羊乳系列（6466 鮮牛乳、6467 優酪乳）
+
+  【怎麼修改】
+    - 改文字/圖片：搜尋 data-route="頁面名稱"，在該 section 內直接改。
+    - 新增產品：複製一個 data-route="product/xxxxx" 的 section，改編號與內容；
+      再到 product 列表 section 複製一張卡片，連結寫 #/product/新編號，data-cat 填分類。
+    - 新增頁面：新增 <section class="page-view" data-route="新路由" data-title="…" data-menu="…">，
+      選單連結寫 href="#/新路由"。
+    - 共用頁首、頁尾只要改一次。
+
+  【需要的檔案】（全部放在同一層，沒有資料夾）
+    site.css         全站樣式（含圖示）
+    site.js          jQuery、Swiper、Fancybox 與互動功能
+    *.png/jpg/webp/gif/pdf  網站圖片與產品附檔
+
+  【注意】
+    - 尚未整合的頁面（新聞內文、生產流程內文、品質保證、牧場設施、隱私權…）會連回原站。
+    - 聯絡表單送到 contact_mail.php、驗證碼來自 contact.php，都需要 PHP 主機才能運作。
+  ================================================================
+-->
+<html lang="zh-Hant-TW">
+<head>
+  <!-- ▣ 1. HEAD ============================================== -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>高屏羊乳運銷合作社-高屏羊奶玻璃裝</title>
+  <meta name="description" content="高屏羊乳擁有 97 個社員牧場，乳源充足，為南台灣最大羊乳集散中心。畜、產、銷三合一一貫作業，品質百分百經得起檢驗；純鮮羊乳絕不添加黏稠劑、防腐劑與人工甘味料，絕非保久乳。">
+  <meta name="keywords" content="高屏羊乳,高屏羊奶,高屏羊乳運銷合作社,羊奶玻璃裝,純鮮羊乳,巧克力羊乳,草莓羊乳,果汁羊乳,麥芽羊乳,調味羊乳,鮮牛乳,巧克力牛乳,蘋果牛乳,台鹿鮮乳,優酪羊乳,低脂優酪乳,比菲德氏菌,保加利亞乳酸桿菌,嗜熱性乳酸鏈菌,中鏈脂肪酸,葉酸">
+  <link rel="canonical" href="https://www.gau-pyng.com.tw/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="高屏羊乳">
+  <meta property="og:url" content="https://www.gau-pyng.com.tw/">
+  <meta property="og:title" content="高屏羊乳運銷合作社-高屏羊奶玻璃裝">
+  <meta property="og:description" content="97 個社員牧場、南台灣最大羊乳集散中心，每天提供源源不絕的純鮮羊乳。不添加黏稠劑、防腐劑與人工甘味料，絕非保久乳。">
+  <meta property="og:image" content="https://uploads.posu.tw/62/624/b202009161030230.gif">
+
+  <!-- 結構化資料 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "玖霖生技股份有限公司",
+    "alternateName": ["高屏羊乳", "高屏羊乳運銷合作社"],
+    "description": "擁有 97 個社員牧場，南台灣最大羊乳集散中心，畜、產、銷三合一一貫作業。",
+    "url": "https://www.gau-pyng.com.tw/",
+    "logo": "https://uploads.posu.tw/62/624/202007231341162095.png",
+    "email": "joline6534656@gmail.com",
+    "telephone": "+886-6-6534656",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "五福路134號",
+      "addressLocality": "新營區",
+      "addressRegion": "台南市",
+      "postalCode": "730",
+      "addressCountry": "TW"
+    }
+  }
+  </script>
+
+  <!-- WeChat 分享資訊（原本為多行字串，會造成 JS 語法錯誤） -->
+  <script>
+    var WECHAT_TITLE = "高屏羊乳運銷合作社-高屏羊奶玻璃裝";
+    var WECHAT_DESC  = "97 個社員牧場、南台灣最大羊乳集散中心，每天提供源源不絕的純鮮羊乳。不添加黏稠劑、防腐劑與人工甘味料，絕非保久乳。";
+    var WECHAT_IMAGE = "https://uploads.posu.tw/62/624/b202009161030230.gif";
+    var WCHAT_NO_GA  = "";
+  </script>
+
+  <!-- 連線預熱：圖片主機 -->
+  <link rel="preconnect" href="https://uploads.posu.tw" crossorigin>
+
+  <!-- 樣式 -->
+  <link rel="stylesheet" href="site.css">
+
+  <!-- ▣ 2. 自訂樣式 ============================================ -->
+  <style>
+    .skip-link { position: absolute; left: -9999px; top: 0; z-index: 10000; padding: .5em 1em; background: #fff; color: #000; }
+    .skip-link:focus { left: 0; }
+    .detailbox.editor { font-size: 18px; }
+    .detailbox.editor .about-heading { margin: 0 0 1rem; }
+    .detailbox.editor .about-heading img { display: block; max-width: 100%; height: auto; }
+    .detailbox.editor .about-list { list-style: none; padding: 0; margin: 0 0 2.5rem; }
+    .detailbox.editor .about-list li { margin-bottom: .35em; }
+    .detailbox.editor section + section { margin-top: 2.5rem; }
+    .detailbox.editor p { margin: 0 0 1rem; line-height: 1.8; }
+    .detailbox.editor .about-source { color: #800000; }
+    .detailbox.editor figure { margin: 0; }
+    .detailbox.editor figure img { display: block; max-width: 100%; height: auto; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .editor ul.loc-list { list-style: none; margin: 0; padding: 0; font-size: 16px; }
+    .editor ul.loc-list > li { list-style: none; padding-left: 0; margin-left: 0; }
+    .editor ul.loc-list > li::before, .editor ul.loc-list > li::marker { content: none; }
+    .card_location .card-iframe iframe { border: 0; }
+    .card_location .card-body { padding-top: 1rem; }
+    .loc-item dd a { color: var(--brand-deep, #8a5a00); }
+    .loc-list > li + li { border-top: 1px solid rgba(0,0,0,.12); margin-top: .6rem; padding-top: .6rem; }
+    .loc-item { display: grid; grid-template-columns: 4.5em 1fr; gap: .2rem .5rem; margin: 0; }
+    .loc-item dt { font-weight: 600; text-align-last: justify; }
+    .loc-item dt::after { content: "："; }
+    .loc-item dd { margin: 0; }
+    /* ===== 線上訂購區 ===== */
+    .order-hub { display: grid; gap: 28px; margin: 0 auto 64px; max-width: 1100px; }
+    .order-block { background: #fff; border: 1px solid var(--brand-paper-border, #fde1a6); border-top: 6px solid var(--brand-main, #FCB421); border-radius: 10px; padding: 28px 32px; box-shadow: 0 4px 14px rgba(151,108,20,.08); }
+    .order-title { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 6px; font-size: 1.35rem; color: var(--brand-light-main, #976c14); }
+    .order-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand-light-main, #976c14); color: #fff; font-size: 1rem; flex: none; }
+    .order-lead { margin: 0 0 20px 46px; color: #666; }
+    .shop-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .shop-card { display: grid; gap: 4px; padding: 22px 24px; border-radius: 10px; color: #fff; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+    .shop-card:hover, .shop-card:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.15); color: #fff; }
+    .shop-pchome { background: #D9271C; }
+    .shop-momo { background: #D8006B; }
+    .shop-name { font-size: 1.3rem; font-weight: 700; }
+    .shop-desc { opacity: .9; font-size: .95rem; }
+    .shop-btn { justify-self: start; margin-top: 10px; background: #fff; color: #333; font-weight: 700; padding: 6px 16px; border-radius: 99px; font-size: .95rem; }
+    .form-slot { min-height: 320px; border: 2px dashed var(--brand-main, #FCB421); border-radius: 10px; background: var(--brand-soft, #fffbf4); display: grid; place-items: center; overflow: hidden; }
+    .form-slot iframe { width: 100%; min-height: 900px; border: 0; display: block; }
+    .slot-placeholder { display: grid; gap: 6px; text-align: center; color: #8f5010; padding: 24px; }
+    .slot-placeholder strong { font-size: 1.4rem; }
+    .slot-tag { justify-self: center; font-size: .8rem; letter-spacing: .1em; border: 1px solid currentColor; border-radius: 99px; padding: 2px 12px; }
+    .dealer-heading { margin-bottom: 32px; }
+    @media (max-width: 767px) {
+      .order-block { padding: 22px 18px; }
+      .order-lead { margin-left: 0; }
+    }
+    .card_product .card-photo .item-fitimg { background: #fff; }
+    .card_product .card-photo .fitimg { object-fit: contain; }
+    .card_product .card-text { margin-top: .4rem; }
+    .pro-view-left .carousel-main .item-fitimg { background: #fff; }
+    .pro-view-left .fitimg { object-fit: contain; }
+    .mapbox_contact iframe { display: block; border: 0; }
+    .form-verifybox .verify-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .form-verifybox .verify-row input { width: 8em; }
+    .form-verifybox .verify-row img { border: 1px solid #555; height: 40px; }
+    .form-verifybox .verify-refresh { background: none; border: 0; padding: 0; color: var(--brand-deep, #8a5a00); text-decoration: underline; cursor: pointer; font-size: .95rem; }
+    /* 單檔版：頁面切換 */
+    .page-view[hidden] { display: none !important; }
+  </style>
+  <!-- 腳本（defer 依序執行） -->
+  <script src="site.js" defer></script>
+</head>
+
+<body>
+<a href="#main" class="skip-link">跳到主要內容</a>
+
+<div class="wrapper">
+
+  <!-- ▣ 3. 頁首/選單 ========================================== -->
+  <header class="header">
+    <div class="header_main">
+      <div class="container">
+        <div class="header_row">
+
+          <nav class="header-nav" aria-label="主選單">
+            <ul class="menu">
+              <li><a href="#/"><span class="menu-text">首頁</span><span class="menu-subtext">Home</span></a></li>
+              <li>
+                <a href="#/about"><span class="menu-text">關於我們</span><span class="menu-subtext">About</span></a>
+                <ul>
+                  <li><a href="#/about" title="玖霖生技股份有限公司 - 公司簡介">公司簡介</a></li>
+                  <li><a href="#/goatmilk" title="玖霖生技股份有限公司 - 羊乳真好">羊乳真好</a></li>
+                  <li><a href="https://www.gau-pyng.com.tw/about.php?new_sn=1820" title="玖霖生技股份有限公司 - 品質保證">品質保證</a></li>
+                  <li><a href="https://www.gau-pyng.com.tw/about.php?new_sn=1821" title="玖霖生技股份有限公司 - 牧場設施">牧場設施</a></li>
+                </ul>
+              </li>
+              <li>
+                <a href="#/news"><span class="menu-text">最新消息</span><span class="menu-subtext">News</span></a>
+                <ul>
+                  <li><a href="#/news" title="全部">全部</a></li>
+                  <li><a href="https://www.gau-pyng.com.tw/news.php?new_csn=1188" title="玖霖生技股份有限公司 - 最新公告">最新公告</a></li>
+                </ul>
+              </li>
+              <li><a href="#/article"><span class="menu-text">生產流程</span><span class="menu-subtext">Process</span></a></li>
+              <li><a href="#/location"><span class="menu-text">如何訂購</span><span class="menu-subtext">How to Order</span></a></li>
+              <li>
+                <a href="#/product"><span class="menu-text">產品介紹</span><span class="menu-subtext">Products</span></a>
+                <ul>
+                  <li><a href="#/product/cat/6464">羊乳系列</a></li>
+                  <li><a href="#/product/cat/6466">鮮牛乳系列</a></li>
+                  <li><a href="#/product/cat/6467">優酪乳系列</a></li>
+                </ul>
+              </li>
+              <li><a href="#/contact"><span class="menu-text">聯絡我們</span><span class="menu-subtext">Contact</span></a></li>
+            </ul>
+          </nav>
+
+          <div class="header-toggle">
+            <a href="#sidebar" class="menu-trigger menu_switchon" role="button" aria-controls="sidebar" aria-label="開啟選單">
+              <span class="iconsvg icon-hamburger" aria-hidden="true"></span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 捲動後固定頁首 ===== -->
+  <div class="header_fixed">
+    <div class="container">
+      <div class="header_row">
+
+        <div class="header-logo">
+          <div class="logo">
+            <a href="#/" title="玖霖生技股份有限公司 - 回首頁">
+              <div class="logo-photo">
+                <img src="logo.png" alt="高屏羊乳" width="350" height="125" loading="lazy">
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <nav class="header-nav" aria-label="主選單（固定）">
+          <ul class="menu">
+            <li><a href="#/"><span class="menu-text">首頁</span><span class="menu-subtext">Home</span></a></li>
+            <li>
+              <a href="#/about"><span class="menu-text">關於我們</span><span class="menu-subtext">About</span></a>
+              <ul>
+                <li><a href="#/about" title="玖霖生技股份有限公司 - 公司簡介">公司簡介</a></li>
+                <li><a href="#/goatmilk" title="玖霖生技股份有限公司 - 羊乳真好">羊乳真好</a></li>
+                <li><a href="https://www.gau-pyng.com.tw/about.php?new_sn=1820" title="玖霖生技股份有限公司 - 品質保證">品質保證</a></li>
+                <li><a href="https://www.gau-pyng.com.tw/about.php?new_sn=1821" title="玖霖生技股份有限公司 - 牧場設施">牧場設施</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="#/news"><span class="menu-text">最新消息</span><span class="menu-subtext">News</span></a>
+              <ul>
+                <li><a href="#/news" title="全部">全部</a></li>
+                <li><a href="https://www.gau-pyng.com.tw/news.php?new_csn=1188" title="玖霖生技股份有限公司 - 最新公告">最新公告</a></li>
+              </ul>
+            </li>
+            <li><a href="#/article"><span class="menu-text">生產流程</span><span class="menu-subtext">Process</span></a></li>
+            <li><a href="#/location"><span class="menu-text">如何訂購</span><span class="menu-subtext">How to Order</span></a></li>
+            <li>
+              <a href="#/product"><span class="menu-text">產品介紹</span><span class="menu-subtext">Products</span></a>
+              <ul>
+                <li><a href="#/product/cat/6464">羊乳系列</a></li>
+                <li><a href="#/product/cat/6466">鮮牛乳系列</a></li>
+                <li><a href="#/product/cat/6467">優酪乳系列</a></li>
+              </ul>
+            </li>
+            <li><a href="#/contact"><span class="menu-text">聯絡我們</span><span class="menu-subtext">Contact</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="header-toggle">
+          <a href="#sidebar" class="menu-trigger menu_switchon" role="button" aria-controls="sidebar" aria-label="開啟選單">
+            <span class="iconsvg icon-hamburger" aria-hidden="true"></span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 側邊選單（行動版） ===== -->
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <aside id="sidebar" class="sidebar" aria-label="側邊選單">
+    <div class="jsmtree-scroll-header sidebar-header">
+      <button type="button" id="sidebar-close" class="sidebar-close" aria-label="關閉選單">
+        <span class="iconsvg icon-close" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="jsmtree-scroll sidebar-body custom-scrollbar">
+      <div class="sidebar-section">
+        <h2 class="sidebar-section-heading">選單</h2>
+        <ul class="jsmtree sidebar_menu">
+          <li><a href="#/"><span class="menu-text">首頁</span><span class="menu-subtext">Home</span></a></li>
+          <li>
+            <a href="#/about"><span class="menu-text">關於我們</span><span class="menu-subtext">About</span></a>
+            <ul>
+              <li><a href="#/about" title="玖霖生技股份有限公司 - 公司簡介">公司簡介</a></li>
+              <li><a href="#/goatmilk" title="玖霖生技股份有限公司 - 羊乳真好">羊乳真好</a></li>
+              <li><a href="https://www.gau-pyng.com.tw/about.php?new_sn=1820" title="玖霖生技股份有限公司 - 品質保證">品質保證</a></li>
+              <li><a href="https://www.gau-pyng.com.tw/about.php?new_sn=1821" title="玖霖生技股份有限公司 - 牧場設施">牧場設施</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#/news"><span class="menu-text">最新消息</span><span class="menu-subtext">News</span></a>
+            <ul>
+              <li><a href="#/news" title="全部">全部</a></li>
+              <li><a href="https://www.gau-pyng.com.tw/news.php?new_csn=1188" title="玖霖生技股份有限公司 - 最新公告">最新公告</a></li>
+            </ul>
+          </li>
+          <li><a href="#/article"><span class="menu-text">生產流程</span><span class="menu-subtext">Process</span></a></li>
+          <li><a href="#/location"><span class="menu-text">如何訂購</span><span class="menu-subtext">How to Order</span></a></li>
+          <li>
+            <a href="#/product"><span class="menu-text">產品介紹</span><span class="menu-subtext">Products</span></a>
+            <ul>
+              <li><a href="#/product/cat/6464">羊乳系列</a></li>
+              <li><a href="#/product/cat/6466">鮮牛乳系列</a></li>
+              <li><a href="#/product/cat/6467">優酪乳系列</a></li>
+            </ul>
+          </li>
+          <li><a href="#/contact"><span class="menu-text">聯絡我們</span><span class="menu-subtext">Contact</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">© 玖霖生技股份有限公司</div>
+  </aside>
+
+  <!-- ===== 品牌 Logo ===== -->
+  <div class="header-brand">
+    <div class="logo">
+      <a href="#/" title="玖霖生技股份有限公司 - 回首頁">
+        <div class="logo-photo">
+          <img src="logo.png" alt="高屏羊乳" width="350" height="125" fetchpriority="high">
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== 主視覺輪播 ===== -->
+  <div class="banner-container">
+    <div class="swiper swiper-banner">
+      <ul class="swiper-wrapper">
+        <li class="swiper-slide">
+          <div class="idx-banner">
+            <img src="banner.gif" alt="高屏羊乳－97 個社員牧場，南台灣最大羊乳集散中心" width="1920" height="400" fetchpriority="high">
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="banner-prev"></div>
+    <div class="banner-next"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <!-- ===== 主要內容 ===== -->
+  <!-- ▣ 4. 頁面內容 ============================================ -->
+  <main id="main" class="main">
+
+    <!-- ────────── 頁面：首頁（#/） ────────── -->
+    <section class="page-view" data-route="home" data-menu="index" data-title="高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="高屏羊乳擁有 97 個社員牧場，乳源充足，為南台灣最大羊乳集散中心。畜、產、銷三合一一貫作業，品質百分百經得起檢驗；純鮮羊乳絕不添加黏稠劑、防腐劑與人工甘味料，絕非保久乳。" hidden>
+      <div class="main_inner">
+        <div class="secwrap secwrap_idx">
+          <div class="secwrap_idxsub">
+
+            <!-- 最新消息 -->
+            <section id="secbox_idx_news" class="secbox secbox_idx" aria-labelledby="news-heading">
+              <div class="secbox_bg">
+                <div class="container">
+                  <div class="secbox_inner">
+
+                    <div class="itembox_sectop">
+                      <div class="heading heading_sec">
+                        <h2 id="news-heading" class="heading-text">最新消息</h2>
+                        <span class="heading-subtext">News</span>
+                      </div>
+                    </div>
+
+                    <div class="secbox_main">
+                      <ul class="row row-cols-lg-2">
+
+                        <li>
+                          <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                            <div class="row g-3 g-lg-4 align-center">
+                              <div class="col-lg-4">
+                                <div class="card-photo">
+                                  <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=14962" tabindex="-1" aria-hidden="true">
+                                    <div class="item-fitimg">
+                                      <img src="altimg.png" alt="" width="800" height="800" loading="lazy" class="fitimg">
+                                    </div>
+                                    <div class="card-mask"></div>
+                                  </a>
+                                </div>
+                              </div>
+                              <div class="col-lg-8">
+                                <div class="card-body">
+                                  <h3 class="card-name">
+                                    <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=14962"><span class="card-name-text">防疫期㊕溫暖情疫❣❣</span></a>
+                                  </h3>
+                                  <div class="card-date">
+                                    <span class="iconsvg icon-date" aria-hidden="true"></span>
+                                    <time class="card-date-text" datetime="2022-02-17">2022-02-17</time>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </article>
+                        </li>
+
+                        <li>
+                          <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                            <div class="row g-3 g-lg-4 align-center">
+                              <div class="col-lg-4">
+                                <div class="card-photo">
+                                  <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=6001" tabindex="-1" aria-hidden="true">
+                                    <div class="item-fitimg">
+                                      <img src="news-6001.jpg" alt="" width="1024" height="578" loading="lazy" class="fitimg">
+                                    </div>
+                                    <div class="card-mask"></div>
+                                  </a>
+                                </div>
+                              </div>
+                              <div class="col-lg-8">
+                                <div class="card-body">
+                                  <h3 class="card-name">
+                                    <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=6001"><span class="card-name-text">牧場產品紀實</span></a>
+                                  </h3>
+                                  <div class="card-date">
+                                    <span class="iconsvg icon-date" aria-hidden="true"></span>
+                                    <time class="card-date-text" datetime="2021-04-15">2021-04-15</time>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </article>
+                        </li>
+
+                        <li>
+                          <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                            <div class="row g-3 g-lg-4 align-center">
+                              <div class="col-lg-4">
+                                <div class="card-photo">
+                                  <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=7294" tabindex="-1" aria-hidden="true">
+                                    <div class="item-fitimg">
+                                      <img src="news-7294.jpg" alt="" width="1024" height="768" loading="lazy" class="fitimg">
+                                    </div>
+                                    <div class="card-mask"></div>
+                                  </a>
+                                </div>
+                              </div>
+                              <div class="col-lg-8">
+                                <div class="card-body">
+                                  <h3 class="card-name">
+                                    <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=7294"><span class="card-name-text">你守護病人，我們守護你</span></a>
+                                  </h3>
+                                  <div class="card-date">
+                                    <span class="iconsvg icon-date" aria-hidden="true"></span>
+                                    <time class="card-date-text" datetime="2021-07-06">2021-07-06</time>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </article>
+                        </li>
+
+                        <li>
+                          <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                            <div class="row g-3 g-lg-4 align-center">
+                              <div class="col-lg-4">
+                                <div class="card-photo">
+                                  <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4269" tabindex="-1" aria-hidden="true">
+                                    <div class="item-fitimg">
+                                      <img src="news-4269.jpg" alt="" width="1024" height="768" loading="lazy" class="fitimg">
+                                    </div>
+                                    <div class="card-mask"></div>
+                                  </a>
+                                </div>
+                              </div>
+                              <div class="col-lg-8">
+                                <div class="card-body">
+                                  <h3 class="card-name">
+                                    <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4269"><span class="card-name-text">103年度生乳品質表現優良，於社員大會獲理事主席頒獎表揚</span></a>
+                                  </h3>
+                                  <div class="card-date">
+                                    <span class="iconsvg icon-date" aria-hidden="true"></span>
+                                    <time class="card-date-text" datetime="2015-02-02">2015-02-02</time>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </article>
+                        </li>
+
+                      </ul>
+
+                      <div class="btnbar btnbar_idxmore">
+                        <a href="#/news" class="btn btn_idxmore">
+                          <span class="btn-text">更多最新消息</span>
+                          <span class="iconsvg icon-go" aria-hidden="true"></span>
+                        </a>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 生產流程 -->
+            <section id="secbox_idx_article" class="secbox secbox_idx" aria-labelledby="article-heading">
+              <div class="secbox_bg">
+                <div class="container">
+                  <div class="secbox_inner">
+
+                    <div class="itembox_sectop">
+                      <div class="heading heading_sec">
+                        <h2 id="article-heading" class="heading-text">生產流程</h2>
+                        <span class="heading-subtext">Process</span>
+                      </div>
+                    </div>
+
+                    <div class="secbox_main">
+                      <ul class="row row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
+
+                        <li>
+                          <article class="card card_post clr_pale frm_frame eft_shift eft_symbolinfo img-43 img-cover">
+                            <div class="row g-3 align-center">
+                              <div class="col-4 col-lg-12">
+                                <div class="card-photo">
+                                  <a href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1947&amp;lang=TS" tabindex="-1" aria-hidden="true">
+                                    <div class="item-fitimg">
+                                      <img src="altimg.png" alt="" width="800" height="800" loading="lazy" class="fitimg">
+                                    </div>
+                                    <div class="card-mask"></div>
+                                  </a>
+                                </div>
+                              </div>
+                              <div class="col-8 col-lg-12">
+                                <div class="card-body">
+                                  <h3 class="card-name">
+                                    <a href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1947&amp;lang=TS"><span class="card-name-text">品管檢測</span></a>
+                                  </h3>
+                                </div>
+                              </div>
+                            </div>
+                          </article>
+                        </li>
+
+                        <li>
+                          <article class="card card_post clr_pale frm_frame eft_shift eft_symbolinfo img-43 img-cover">
+                            <div class="row g-3 align-center">
+                              <div class="col-4 col-lg-12">
+                                <div class="card-photo">
+                                  <a href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1946&amp;lang=TS" tabindex="-1" aria-hidden="true">
+                                    <div class="item-fitimg">
+                                      <img src="altimg.png" alt="" width="800" height="800" loading="lazy" class="fitimg">
+                                    </div>
+                                    <div class="card-mask"></div>
+                                  </a>
+                                </div>
+                              </div>
+                              <div class="col-8 col-lg-12">
+                                <div class="card-body">
+                                  <h3 class="card-name">
+                                    <a href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1946&amp;lang=TS"><span class="card-name-text">生產流程</span></a>
+                                  </h3>
+                                </div>
+                              </div>
+                            </div>
+                          </article>
+                        </li>
+
+                      </ul>
+
+                      <div class="btnbar btnbar_idxmore">
+                        <a href="#/article" class="btn btn_idxmore">
+                          <span class="btn-text">更多生產流程</span>
+                          <span class="iconsvg icon-go" aria-hidden="true"></span>
+                        </a>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：關於我們／公司簡介（#/about） ────────── -->
+    <section class="page-view" data-route="about" data-menu="about" data-title="公司簡介-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="高屏羊乳運銷合作社沿革：民國八十年發起成立，八十三年正式營運，社員遍及南台灣七縣市共 97 個牧場；歷年通過 GMP、HACCP、ISO 22000 認證並獲多項消費者肯定。" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">關於我們</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/about">關於我們</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">公司簡介</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="view-column">
+
+              <div class="heading heading_main">
+                <h1 class="heading-text">公司簡介</h1>
+              </div>
+
+              <div class="detailbox editor">
+
+                <section aria-labelledby="about-history">
+                  <h2 id="about-history" class="about-heading">
+                    <img src="about-intro.png" alt="高屏羊乳運銷合作社沿革" width="385" height="92">
+                  </h2>
+                  <ol class="about-list">
+                    <li>01、民國八十年發起成立合作社的理念，成立之初業務範圍原訂於高雄及屏東等地區，但見於合作社成立之宗旨在於回饋社員，共創利潤，本著非營利的服務本質，於是參加者愈眾逐漸擴大至屏東、高雄、台南、嘉義、雲林、南投、彰化等七個縣市，合計共 97 個社員。為達到平衡市場價格，保障社員及消費者之利益而共同努力。</li>
+                    <li>02、民國八十年十月二日核准成立省級輔導合作社。（省、縣合作之區分）</li>
+                    <li>03、民國八十三年三月二十五日正式營運。</li>
+                    <li>04、民國八十四年獲台灣省合作社事業管理處甲等獎。</li>
+                    <li>05、民國八十五、八十六連續兩年獲選為台灣區運動會指定飲用乳品。</li>
+                    <li>06、民國八十六年七月擴建新營廠。</li>
+                    <li>07、民國八十六年榮獲顧客滿意度金質獎。</li>
+                    <li>08、民國八十六年榮獲中華民國消費者協會金商獎。</li>
+                    <li>09、民國八十八年四月十五日通過 GMP 認證。</li>
+                    <li>10、民國八十九年榮獲全國消費者值得信賴標章。</li>
+                    <li>11、民國八十九年榮獲中華民國消費者協會金品獎。</li>
+                    <li>12、民國九十年通過 GGM 羊乳標章。</li>
+                    <li>13、民國九十年榮獲中華民國消費者協會金牌獎。</li>
+                    <li>14、民國九十年榮獲第三屆全球品質保證商品金盤獎。</li>
+                    <li>15、民國九十一年榮獲中華民國第三屆優良商品消費者金字招牌獎。</li>
+                    <li>16、民國九十五年二月二十二日通過 HACCP 食品安全管制系統。</li>
+                    <li>17、民國九十五年三月十七日通過 ISO 22000 國際品質認證。</li>
+                  </ol>
+                </section>
+
+                <section aria-labelledby="about-features">
+                  <h2 id="about-features" class="about-heading">
+                    <img src="about-features.png" alt="豐富的羊乳資源・龐大的合作團隊" width="500" height="85">
+                  </h2>
+                  <ul class="about-list">
+                    <li>◆ 97 個社員牧場，每天為您提供源源不絕的純鮮羊乳。</li>
+                    <li>◆ 高屏羊乳品質百分百經得起檢驗，衛生安全值得您信賴。</li>
+                    <li>◆ 絕不添加黏稠劑、防腐劑、人工甘味料，絕非保久乳。</li>
+                    <li>◆ 擁有近百個社員牧場，乳源充足，為南台灣最大羊乳集散中心，本社以畜、產、銷三合一一貫作業管理來提升品質、管理、服務達到專業標準。</li>
+                  </ul>
+                </section>
+
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：關於我們／羊乳真好（#/goatmilk） ────────── -->
+    <section class="page-view" data-route="goatmilk" data-menu="about" data-title="羊乳真好-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="羊乳真好：羊乳含多量非蛋白態氮、葉酸與鈣質，脂肪球細小、短中鏈脂肪酸多，消化吸收佳；鈣吸收率可達 70~80%，每 100ml 約含鈣 124mg。附羊乳、牛乳、人乳營養分析比照表。" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">關於我們</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/about">關於我們</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">羊乳真好</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="view-column">
+
+              <div class="heading heading_main">
+                <h1 class="heading-text">羊乳真好</h1>
+              </div>
+
+              <div class="detailbox editor">
+
+                <section aria-labelledby="gm-benefit">
+                  <h2 id="gm-benefit" class="about-heading">
+                    <img src="goodmilk-1.png" alt="喝羊乳的好處" width="252" height="92">
+                  </h2>
+                  <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育，孕婦可藉由喝羊乳補充葉酸及鈣質，幫助維持胎兒的正常生長與發育，成人飲用羊乳可補充鈣質、幫助調節腸胃道機能。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中尚含有分解過敏原的酵素（Platelet-activating factor acetylhydrolase），以此或許可解釋羊乳對氣喘症狀有改善的功效，唯這些仍需更多科學方面的驗證。</p>
+                  <p class="about-source">上述部份資料摘錄自「建立國產乳品品牌計畫88農建-2.3-牧-03(3)國產鮮乳特色與創意調理手冊」</p>
+                </section>
+
+                <section aria-labelledby="gm-calcium">
+                  <h2 id="gm-calcium" class="about-heading">
+                    <img src="goodmilk-2.png" alt="羊乳中的鈣" width="250" height="76">
+                  </h2>
+                  <p>羊乳中的鈣消化吸收率極佳，據研究報告確實可達70~80%。為何有如此優良的吸收率？乃羊乳中的優質蛋白質（酪蛋白）結合存在，且羊乳中的乳糖能促進其吸收效果。每日膳食要注意營養均衡，每天攝取羊乳即有均衡營養的優點。羊乳每 100ml 中約含鈣 124mg，幼兒每天約需鈣 400mg，若每天飲用羊乳 400ml（約兩瓶）即可補足，20歲以上的成人每天約需 600mg，若飲用羊乳一瓶，亦可補充1/3。</p>
+                </section>
+
+                <section aria-labelledby="gm-table">
+                  <h2 id="gm-table" class="about-heading">
+                    <img src="goodmilk-3.png" alt="營養分析比照表" width="280" height="68">
+                  </h2>
+                  <figure>
+                    <img src="goodmilk-4.png" alt="羊乳、牛乳、人乳營養分析比照表（參考資料：食品資訊），詳細數值見下方表格" width="873" height="452" loading="lazy">
+                    <table class="visually-hidden">
+                      <caption>羊乳、牛乳、人乳營養分析比照表（參考資料：食品資訊）</caption>
+                      <thead><tr><th scope="col">項目</th><th scope="col">羊乳</th><th scope="col">牛乳</th><th scope="col">人乳</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">熱量</th><td>67</td><td>68</td><td>59</td></tr>
+                        <tr><th scope="row">水份</th><td>87.1</td><td>87.4</td><td>88.0</td></tr>
+                        <tr><th scope="row">蛋白</th><td>3.5</td><td>3.0</td><td>1.5</td></tr>
+                        <tr><th scope="row">脂質</th><td>3.5</td><td>3.4</td><td>2.8</td></tr>
+                        <tr><th scope="row">醣質</th><td>4.5</td><td>4.8</td><td>7.2</td></tr>
+                        <tr><th scope="row">灰質</th><td>0.8</td><td>0.7</td><td>0.2</td></tr>
+                        <tr><th scope="row">鈣</th><td>124</td><td>110</td><td>33</td></tr>
+                        <tr><th scope="row">磷</th><td>110</td><td>85</td><td>21</td></tr>
+                        <tr><th scope="row">鐵</th><td>0.1</td><td>0.1</td><td>0.2</td></tr>
+                        <tr><th scope="row">維生素 A</th><td>150</td><td>85</td><td>171</td></tr>
+                        <tr><th scope="row">維生素 B1</th><td>0.04</td><td>0.04</td><td>0.01</td></tr>
+                        <tr><th scope="row">維生素 B2</th><td>0.11</td><td>0.15</td><td>0.03</td></tr>
+                        <tr><th scope="row">維生素 B6</th><td>0.2</td><td>0.1</td><td>0.2</td></tr>
+                        <tr><th scope="row">維生素 C</th><td>2</td><td>+</td><td>4</td></tr>
+                        <tr><th scope="row">消化時間</th><td>20分</td><td>120分</td><td>30分</td></tr>
+                        <tr><th scope="row">飲用後經吸收到達肝臟</th><td>22小時</td><td>32小時</td><td>36小時</td></tr>
+                      </tbody>
+                    </table>
+                  </figure>
+                </section>
+
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：最新消息（#/news） ────────── -->
+    <section class="page-view" data-route="news" data-menu="news" data-title="最新消息-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="高屏羊乳運銷合作社最新消息：牧場產品紀實、捐贈醫護人員羊乳、社員大會生乳品質頒獎，以及林可黴素事件行政訴願成功與衛福部修正標準說明。" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">最新消息</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/news">最新消息</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">全部</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="heading heading_main">
+              <h1 class="heading-text">全部</h1>
+            </div>
+
+            <ul class="row row-cols-lg-2">
+
+                <li>
+                  <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                    <div class="row g-3 g-lg-4 align-center">
+                      <div class="col-lg-4">
+                        <div class="card-photo">
+                          <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=14962" tabindex="-1" aria-hidden="true">
+                            <div class="item-fitimg">
+                              <img src="altimg.png" alt="" width="800" height="800" loading="lazy" class="fitimg">
+                            </div>
+                            <div class="card-mask"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="col-lg-8">
+                        <div class="card-body">
+                          <h2 class="card-name">
+                            <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=14962"><span class="card-name-text">防疫期㊕溫暖情疫❣❣</span></a>
+                          </h2>
+                          <div class="card-date">
+                            <span class="iconsvg icon-date" aria-hidden="true"></span>
+                            <time class="card-date-text" datetime="2022-02-17">2022-02-17</time>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                    <div class="row g-3 g-lg-4 align-center">
+                      <div class="col-lg-4">
+                        <div class="card-photo">
+                          <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=6001" tabindex="-1" aria-hidden="true">
+                            <div class="item-fitimg">
+                              <img src="news-6001.jpg" alt="" width="1024" height="578" loading="lazy" class="fitimg">
+                            </div>
+                            <div class="card-mask"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="col-lg-8">
+                        <div class="card-body">
+                          <h2 class="card-name">
+                            <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=6001"><span class="card-name-text">牧場產品紀實</span></a>
+                          </h2>
+                          <div class="card-date">
+                            <span class="iconsvg icon-date" aria-hidden="true"></span>
+                            <time class="card-date-text" datetime="2021-04-15">2021-04-15</time>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                    <div class="row g-3 g-lg-4 align-center">
+                      <div class="col-lg-4">
+                        <div class="card-photo">
+                          <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=7294" tabindex="-1" aria-hidden="true">
+                            <div class="item-fitimg">
+                              <img src="news-7294.jpg" alt="" width="1024" height="768" loading="lazy" class="fitimg">
+                            </div>
+                            <div class="card-mask"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="col-lg-8">
+                        <div class="card-body">
+                          <h2 class="card-name">
+                            <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=7294"><span class="card-name-text">你守護病人，我們守護你</span></a>
+                          </h2>
+                          <div class="card-date">
+                            <span class="iconsvg icon-date" aria-hidden="true"></span>
+                            <time class="card-date-text" datetime="2021-07-06">2021-07-06</time>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                    <div class="row g-3 g-lg-4 align-center">
+                      <div class="col-lg-4">
+                        <div class="card-photo">
+                          <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4269" tabindex="-1" aria-hidden="true">
+                            <div class="item-fitimg">
+                              <img src="news-4269.jpg" alt="" width="1024" height="768" loading="lazy" class="fitimg">
+                            </div>
+                            <div class="card-mask"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="col-lg-8">
+                        <div class="card-body">
+                          <h2 class="card-name">
+                            <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4269"><span class="card-name-text">103年度生乳品質表現優良，於社員大會獲理事主席頒獎表揚</span></a>
+                          </h2>
+                          <div class="card-date">
+                            <span class="iconsvg icon-date" aria-hidden="true"></span>
+                            <time class="card-date-text" datetime="2015-02-02">2015-02-02</time>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                    <div class="row g-3 g-lg-4 align-center">
+                      <div class="col-lg-4">
+                        <div class="card-photo">
+                          <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4268" tabindex="-1" aria-hidden="true">
+                            <div class="item-fitimg">
+                              <img src="news-4268.jpg" alt="" width="1024" height="768" loading="lazy" class="fitimg">
+                            </div>
+                            <div class="card-mask"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="col-lg-8">
+                        <div class="card-body">
+                          <h2 class="card-name">
+                            <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4268"><span class="card-name-text">103年度冬夏乳比表現優良，於社員大會獲監事主席頒獎表揚</span></a>
+                          </h2>
+                          <div class="card-date">
+                            <span class="iconsvg icon-date" aria-hidden="true"></span>
+                            <time class="card-date-text" datetime="2015-02-02">2015-02-02</time>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                    <div class="row g-3 g-lg-4 align-center">
+                      <div class="col-lg-4">
+                        <div class="card-photo">
+                          <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4270" tabindex="-1" aria-hidden="true">
+                            <div class="item-fitimg">
+                              <img src="news-4270.png" alt="" width="1024" height="657" loading="lazy" class="fitimg">
+                            </div>
+                            <div class="card-mask"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="col-lg-8">
+                        <div class="card-body">
+                          <h2 class="card-name">
+                            <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4270"><span class="card-name-text">有關抗生素林可黴素事件已修正，我們行政訴願已成功，冤屈得以澄清；屬合法安全範圍，請安心飲用；攸關本社相關處理流程及衛福部最新修正內容</span></a>
+                          </h2>
+                          <div class="card-date">
+                            <span class="iconsvg icon-date" aria-hidden="true"></span>
+                            <time class="card-date-text" datetime="2015-05-11">2015-05-11</time>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+            </ul>
+
+            <nav class="page" aria-label="分頁">
+              <span aria-current="page">1</span>
+              <p>共 6 則，第 1 / 1 頁</p>
+            </nav>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：生產流程（#/article） ────────── -->
+    <section class="page-view" data-route="article" data-menu="article" data-title="生產流程-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="高屏羊乳運銷合作社生產流程與品管檢測說明：97 個社員牧場，畜、產、銷三合一一貫作業。" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">生產流程</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/article">生產流程</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">全部</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="heading heading_main">
+              <h1 class="heading-text">全部</h1>
+            </div>
+
+            <ul class="row row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
+
+                <li>
+                  <article class="card card_post clr_pale frm_frame eft_shift eft_symbolinfo img-43 img-cover">
+                    <div class="row g-3 align-center">
+                      <div class="col-4 col-lg-12">
+                        <div class="card-photo">
+                          <a href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1947" tabindex="-1" aria-hidden="true">
+                            <div class="item-fitimg">
+                              <img src="altimg.png" alt="" width="800" height="800" loading="lazy" class="fitimg">
+                            </div>
+                            <div class="card-mask"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="col-8 col-lg-12">
+                        <div class="card-body">
+                          <h2 class="card-name">
+                            <a href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1947"><span class="card-name-text">品管檢測</span></a>
+                          </h2>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_post clr_pale frm_frame eft_shift eft_symbolinfo img-43 img-cover">
+                    <div class="row g-3 align-center">
+                      <div class="col-4 col-lg-12">
+                        <div class="card-photo">
+                          <a href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1946" tabindex="-1" aria-hidden="true">
+                            <div class="item-fitimg">
+                              <img src="altimg.png" alt="" width="800" height="800" loading="lazy" class="fitimg">
+                            </div>
+                            <div class="card-mask"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="col-8 col-lg-12">
+                        <div class="card-body">
+                          <h2 class="card-name">
+                            <a href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1946"><span class="card-name-text">生產流程</span></a>
+                          </h2>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+            </ul>
+
+            <nav class="page" aria-label="分頁">
+              <span aria-current="page">1</span>
+              <p>共 2 則，第 1 / 1 頁</p>
+            </nav>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：如何訂購（#/location） ────────── -->
+    <section class="page-view" data-route="location" data-menu="location" data-title="如何訂購-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="如何訂購高屏羊乳：全台經銷據點與聯絡電話，涵蓋花蓮、新北、桃園、新竹、台中、彰化、南投、嘉義、台南、高雄。" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">如何訂購</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/location">如何訂購</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">全部</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="heading heading_main">
+              <h1 class="heading-text">全部</h1>
+            </div>
+
+            <!-- ===== 線上訂購區（新增） ===== -->
+            <div class="order-hub">
+
+              <!-- A. 電商平台 -->
+              <section class="order-block" aria-labelledby="ord-shop">
+                <h2 class="order-title" id="ord-shop"><span class="order-no">1</span>網路商城購買</h2>
+                <p class="order-lead">全台宅配，可直接在以下電商平台下單。</p>
+                <ul class="shop-list">
+                  <li>
+                    <a class="shop-card shop-pchome" href="https://24h.pchome.com.tw/prod/DBAB08-A900EVNX1" target="_blank" rel="noopener">
+                      <span class="shop-name">PChome 24h 購物</span>
+                      <span class="shop-desc">高屏羊乳商品頁</span>
+                      <span class="shop-btn">前往購買 ↗</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="shop-card shop-momo" href="https://www.momoshop.com.tw/product/11170535" target="_blank" rel="noopener">
+                      <span class="shop-name">momo 購物網</span>
+                      <span class="shop-desc">高屏羊乳商品頁</span>
+                      <span class="shop-btn">前往購買 ↗</span>
+                    </a>
+                  </li>
+                </ul>
+              </section>
+
+              <!-- B. Google 表單放置區 -->
+              <section class="order-block" aria-labelledby="ord-form">
+                <h2 class="order-title" id="ord-form"><span class="order-no">2</span>線上訂購表單</h2>
+                <p class="order-lead">填寫訂購資料，我們會轉交您所在地區的經銷商與您聯繫配送。</p>
+                <div class="form-slot">
+                  <!-- 表單完成後：把 Google 表單「傳送 → 嵌入 HTML」的 <iframe> 貼在這裡，取代下方佔位內容 -->
+                  <div class="slot-placeholder">
+                    <span class="slot-tag">Google 表單放置區</span>
+                    <strong>表單建置中</strong>
+                    <span>完成後將直接嵌入此處，可在本頁填寫訂單</span>
+                  </div>
+                </div>
+              </section>
+
+            </div>
+
+            <div class="heading heading_module text-center dealer-heading">
+              <h2 class="heading-text">全台經銷據點</h2>
+            </div>
+
+            <ul class="row row-cols-sm-2 row-cols-lg-3">
+
+                <li>
+                  <article class="card card_location clr_outline frm_frame eft_shift name-center">
+                    <div class="card-iframe card-iframe_map">
+                      <iframe src="https://maps.google.com/maps?q=%E8%8A%B1%E8%93%AE%E7%B8%A3&amp;z=10&amp;hl=zh-TW&amp;output=embed" title="花蓮縣地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=282"><span class="card-name-text">花蓮縣</span></a>
+                      </h2>
+                      <div class="card-text editor">
+                        <ul class="loc-list">
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>花蓮縣</dd>
+                              <dt>電話</dt><dd><a href="tel:038512155">038-512155</a></dd>
+                            </dl>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_location clr_outline frm_frame eft_shift name-center">
+                    <div class="card-iframe card-iframe_map">
+                      <iframe src="https://maps.google.com/maps?q=%E6%96%B0%E5%8C%97%E5%B8%82&amp;z=10&amp;hl=zh-TW&amp;output=embed" title="新北市地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=272"><span class="card-name-text">新北市</span></a>
+                      </h2>
+                      <div class="card-text editor">
+                        <ul class="loc-list">
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>中和區</dd>
+                              <dt>電話</dt><dd><a href="tel:0222256388">02-22256388</a></dd>
+                            </dl>
+                          </li>
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>新莊區</dd>
+                              <dt>電話</dt><dd><a href="tel:0229989491">02-29989491</a></dd>
+                            </dl>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_location clr_outline frm_frame eft_shift name-center">
+                    <div class="card-iframe card-iframe_map">
+                      <iframe src="https://maps.google.com/maps?q=%E6%A1%83%E5%9C%92%E5%B8%82&amp;z=10&amp;hl=zh-TW&amp;output=embed" title="桃園市地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=273"><span class="card-name-text">桃園市</span></a>
+                      </h2>
+                      <div class="card-text editor">
+                        <ul class="loc-list">
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>桃園市</dd>
+                              <dt>聯絡人</dt><dd><a href="tel:0921091005">0921-091005</a></dd>
+                            </dl>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_location clr_outline frm_frame eft_shift name-center">
+                    <div class="card-iframe card-iframe_map">
+                      <iframe src="https://maps.google.com/maps?q=%E6%96%B0%E7%AB%B9%E5%B8%82&amp;z=13&amp;hl=zh-TW&amp;output=embed" title="新竹市地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=274"><span class="card-name-text">新竹縣</span></a>
+                      </h2>
+                      <div class="card-text editor">
+                        <ul class="loc-list">
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>新竹市</dd>
+                              <dt>電話</dt><dd><a href="tel:035263372">03-5263372</a></dd>
+                            </dl>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_location clr_outline frm_frame eft_shift name-center">
+                    <div class="card-iframe card-iframe_map">
+                      <iframe src="https://maps.google.com/maps?q=%E5%8F%B0%E4%B8%AD%E5%B8%82&amp;z=10&amp;hl=zh-TW&amp;output=embed" title="台中市地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=275"><span class="card-name-text">台中市</span></a>
+                      </h2>
+                      <div class="card-text editor">
+                        <ul class="loc-list">
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>台中市</dd>
+                              <dt>電話</dt><dd><a href="tel:0424228468">04-24228468</a></dd>
+                            </dl>
+                          </li>
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>大雅區</dd>
+                              <dt>電話</dt><dd><a href="tel:0982241021">0982-241021</a></dd>
+                            </dl>
+                          </li>
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>豐原區</dd>
+                              <dt>電話</dt><dd><a href="tel:0425234448">04-25234448</a></dd>
+                            </dl>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_location clr_outline frm_frame eft_shift name-center">
+                    <div class="card-iframe card-iframe_map">
+                      <iframe src="https://maps.google.com/maps?q=%E5%BD%B0%E5%8C%96%E7%B8%A3&amp;z=10&amp;hl=zh-TW&amp;output=embed" title="彰化縣地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=276"><span class="card-name-text">彰化縣</span></a>
+                      </h2>
+                      <div class="card-text editor">
+                        <ul class="loc-list">
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>彰化市</dd>
+                              <dt>電話</dt><dd><a href="tel:047369228">04-7369228</a></dd>
+                            </dl>
+                          </li>
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>員林市</dd>
+                              <dt>電話</dt><dd><a href="tel:048317525">04-8317525</a></dd>
+                            </dl>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_location clr_outline frm_frame eft_shift name-center">
+                    <div class="card-iframe card-iframe_map">
+                      <iframe src="https://maps.google.com/maps?q=%E5%8D%97%E6%8A%95%E7%B8%A3%E5%8D%97%E6%8A%95%E5%B8%82&amp;z=13&amp;hl=zh-TW&amp;output=embed" title="南投縣南投市地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=277"><span class="card-name-text">南投縣</span></a>
+                      </h2>
+                      <div class="card-text editor">
+                        <ul class="loc-list">
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>南投市</dd>
+                              <dt>電話</dt><dd><a href="tel:0492310817">049-2310817</a></dd>
+                            </dl>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_location clr_outline frm_frame eft_shift name-center">
+                    <div class="card-iframe card-iframe_map">
+                      <iframe src="https://maps.google.com/maps?q=%E5%98%89%E7%BE%A9%E5%B8%82&amp;z=13&amp;hl=zh-TW&amp;output=embed" title="嘉義市地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=278"><span class="card-name-text">嘉義市</span></a>
+                      </h2>
+                      <div class="card-text editor">
+                        <ul class="loc-list">
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>嘉義市</dd>
+                              <dt>電話</dt><dd><a href="tel:052365808">05-2365808</a></dd>
+                            </dl>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_location clr_outline frm_frame eft_shift name-center">
+                    <div class="card-iframe card-iframe_map">
+                      <iframe src="https://maps.google.com/maps?q=%E5%8F%B0%E5%8D%97%E5%B8%82&amp;z=10&amp;hl=zh-TW&amp;output=embed" title="台南市地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=279"><span class="card-name-text">台南市</span></a>
+                      </h2>
+                      <div class="card-text editor">
+                        <ul class="loc-list">
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>永康區</dd>
+                              <dt>電話</dt><dd><a href="tel:062037669">06-2037669</a></dd>
+                            </dl>
+                          </li>
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>大灣區</dd>
+                              <dt>電話</dt><dd><a href="tel:063133945">06-3133945</a></dd>
+                            </dl>
+                          </li>
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>仁德區</dd>
+                              <dt>電話</dt><dd><a href="tel:062665992">06-2665992</a></dd>
+                            </dl>
+                          </li>
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>南區</dd>
+                              <dt>電話</dt><dd><a href="tel:062627416">06-2627416</a></dd>
+                            </dl>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_location clr_outline frm_frame eft_shift name-center">
+                    <div class="card-iframe card-iframe_map">
+                      <iframe src="https://maps.google.com/maps?q=%E9%AB%98%E9%9B%84%E5%B8%82%E9%BC%93%E5%B1%B1%E5%8D%80&amp;z=13&amp;hl=zh-TW&amp;output=embed" title="高雄市鼓山區地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=280"><span class="card-name-text">高雄市</span></a>
+                      </h2>
+                      <div class="card-text editor">
+                        <ul class="loc-list">
+                          <li>
+                            <dl class="loc-item">
+                              <dt>區域</dt><dd>鼓山區</dd>
+                              <dt>電話</dt><dd><a href="tel:075546000">07-5546000</a></dd>
+                            </dl>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+            </ul>
+
+            <nav class="page" aria-label="分頁">
+              <span aria-current="page">1</span>
+              <p>共 10 則，第 1 / 1 頁</p>
+            </nav>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：產品介紹（列表＋分類）（#/product） ────────── -->
+    <section class="page-view" data-route="product" data-menu="product" data-title="產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="高屏羊乳產品介紹：100%純鮮羊乳、營養強化與多種調味羊乳，以及鮮牛乳、調味牛乳與優酪乳系列。" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">產品介紹</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/product">產品介紹</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">表列</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="heading heading_main">
+              <h1 class="heading-text">表列</h1>
+            </div>
+
+            <div class="main-columns-wrap">
+              <aside class="main-columns-left">
+                <div class="searchbar">
+                  <div class="search">
+                    <form name="form1" method="post" role="search" action="#/product">
+                      <input type="text" class="search-input" name="sel_title" value="" placeholder="搜尋..." aria-label="搜尋產品" required>
+                      <input type="hidden" name="sel_check_id" value="1">
+                      <input type="hidden" name="this_page" value="1">
+                      <button type="submit" class="search-btn" title="搜尋"><img src="icon-search.png" width="25" height="25" alt="搜尋"></button>
+                    </form>
+                  </div>
+                </div>
+                <nav aria-label="產品分類">
+                  <ul class="jsmtree pdmenu">
+                    <li><a href="#/product/cat/6464">羊乳系列</a></li>
+                    <li><a href="#/product/cat/6466">鮮牛乳系列</a></li>
+                    <li><a href="#/product/cat/6467">優酪乳系列</a></li>
+                  </ul>
+                </nav>
+              </aside>
+              <div class="main-columns-right">
+                <ul class="row row-cols-2 row-cols-lg-3 row-cols-xl-4">
+
+                <li data-cat="6464">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25205" title="100%純鮮羊乳 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25205.png" alt="100%純鮮羊乳" width="504" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25205"><span class="card-name-text">100%純鮮羊乳</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價40元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6464">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25207" title="營養強化 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25207.jpg" alt="營養強化" width="460" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25207"><span class="card-name-text">營養強化</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價40元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6464">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25208" title="果汁調味 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25208.png" alt="果汁調味" width="504" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25208"><span class="card-name-text">果汁調味</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價40元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6464">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25210" title="草莓調味 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25210.png" alt="草莓調味" width="504" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25210"><span class="card-name-text">草莓調味</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價40元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6464">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25209" title="麥芽調味 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25209.png" alt="麥芽調味" width="504" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25209"><span class="card-name-text">麥芽調味</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價40元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6464">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25211" title="巧克力調味 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25211.png" alt="巧克力調味" width="504" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25211"><span class="card-name-text">巧克力調味</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價40元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6466">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25218" title="100%鮮牛乳 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25218.webp" alt="100%鮮牛乳" width="1024" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25218"><span class="card-name-text">100%鮮牛乳</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價45元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6466">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25215" title="蘋果調味牛乳 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25215.webp" alt="蘋果調味牛乳" width="1024" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25215"><span class="card-name-text">蘋果調味牛乳</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價45元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6466">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25216" title="巧克力調味牛乳 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25216.webp" alt="巧克力調味牛乳" width="1024" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25216"><span class="card-name-text">巧克力調味牛乳</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價45元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6467">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25217" title="辰記低脂優酪乳 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25217.png" alt="辰記低脂優酪乳" width="1024" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25217"><span class="card-name-text">辰記低脂優酪乳</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價40元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+                </ul>
+
+                <nav class="page" aria-label="分頁">
+                  <span aria-current="page">1</span>
+                  <p>共 10 則，第 1 / 1 頁</p>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：產品詳細：100%純鮮羊乳（#/product/25205） ────────── -->
+    <section class="page-view" data-route="product/25205" data-menu="product" data-title="100%純鮮羊乳-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="100%純鮮羊乳，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">產品介紹</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/product">產品介紹</a></li>
+                  <li class="breadcrumb-item"><a href="#/product/cat/6464">羊乳系列</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">100%純鮮羊乳</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="main-columns-wrap">
+              <aside class="main-columns-left">
+                <div class="searchbar">
+                  <div class="search">
+                    <form name="form1" method="post" role="search" action="#/product">
+                      <input type="text" class="search-input" name="sel_title" value="" placeholder="搜尋..." aria-label="搜尋產品" required>
+                      <input type="hidden" name="sel_check_id" value="1">
+                      <input type="hidden" name="this_page" value="1">
+                      <button type="submit" class="search-btn" title="搜尋"><img src="icon-search.png" width="25" height="25" alt="搜尋"></button>
+                    </form>
+                  </div>
+                </div>
+                <nav aria-label="產品分類">
+                  <ul class="jsmtree pdmenu">
+                    <li class="active"><a href="#/product/cat/6464" aria-current="true">羊乳系列</a></li>
+                    <li><a href="#/product/cat/6466">鮮牛乳系列</a></li>
+                    <li><a href="#/product/cat/6467">優酪乳系列</a></li>
+                  </ul>
+                </nav>
+              </aside>
+              <div class="main-columns-right">
+                <div class="pro-view-area">
+                  <div class="pro-view-row">
+                    <div class="pro-view-left">
+                      <div class="carousel-container">
+                        <div class="swiper carousel-main">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25205.png" class="fancybox-zoom" data-fancybox="gallery-25205" title="100%純鮮羊乳 圖片 1">
+                                <div class="item-fitimg"><img src="product-25205.png" width="504" height="1024" alt="100%純鮮羊乳 圖片 1" fetchpriority="high" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25205-2.png" class="fancybox-zoom" data-fancybox="gallery-25205" title="100%純鮮羊乳 圖片 2">
+                                <div class="item-fitimg"><img src="product-25205-2.png" width="1024" height="453" alt="100%純鮮羊乳 圖片 2" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25205-3.jpg" class="fancybox-zoom" data-fancybox="gallery-25205" title="100%純鮮羊乳 圖片 3">
+                                <div class="item-fitimg"><img src="product-25205-3.jpg" width="747" height="1024" alt="100%純鮮羊乳 圖片 3" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          </ul>
+                        </div>
+                        <div class="carousel-prev" role="button" aria-label="上一張"></div>
+                        <div class="carousel-next" role="button" aria-label="下一張"></div>
+                      </div>
+                      <div class="carousel-container thumbnail">
+                        <div class="swiper carousel-thumbnail">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25205.png" width="504" height="1024" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25205-2.png" width="1024" height="453" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25205-3.jpg" width="747" height="1024" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pro-view-right">
+                      <div class="view-column">
+                        <div class="heading heading_pageview heading_pageview_product">
+                          <h1 class="heading-text">100%純鮮羊乳</h1>
+                        </div>
+                        <div class="detailbox editor">建議售價40元（各區經銷有提供訂購優惠）</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="view-column">
+                  <div class="detailbox editor">
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
+                  </div>
+                <div class="btnbar btnbar_view_download">
+                  <a href="product-25205.pdf" target="_blank" rel="noopener" class="btn btn_download">
+                    <span class="iconsvg icon-download"></span>
+                    <span class="btn-text">附檔下載</span>
+                  </a>
+                </div>
+                  <div class="consult consult_view">
+                    <div class="btnbar btnbar_consult">
+                      <a href="#/contact" class="btn btn_consult">
+                        <span class="iconsvg icon-question"></span>
+                        <span class="btn-text">問題諮詢</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="mainbtm">
+                    <div class="btnbar btnbar_pageback">
+                      <a href="#/product" class="btn btn-pageback">
+                        <span class="iconsvg icon-pageback"></span>
+                        <span class="btn-text">返回列表</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：產品詳細：營養強化（#/product/25207） ────────── -->
+    <section class="page-view" data-route="product/25207" data-menu="product" data-title="營養強化-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="營養強化，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">產品介紹</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/product">產品介紹</a></li>
+                  <li class="breadcrumb-item"><a href="#/product/cat/6464">羊乳系列</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">營養強化</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="main-columns-wrap">
+              <aside class="main-columns-left">
+                <div class="searchbar">
+                  <div class="search">
+                    <form name="form1" method="post" role="search" action="#/product">
+                      <input type="text" class="search-input" name="sel_title" value="" placeholder="搜尋..." aria-label="搜尋產品" required>
+                      <input type="hidden" name="sel_check_id" value="1">
+                      <input type="hidden" name="this_page" value="1">
+                      <button type="submit" class="search-btn" title="搜尋"><img src="icon-search.png" width="25" height="25" alt="搜尋"></button>
+                    </form>
+                  </div>
+                </div>
+                <nav aria-label="產品分類">
+                  <ul class="jsmtree pdmenu">
+                    <li class="active"><a href="#/product/cat/6464" aria-current="true">羊乳系列</a></li>
+                    <li><a href="#/product/cat/6466">鮮牛乳系列</a></li>
+                    <li><a href="#/product/cat/6467">優酪乳系列</a></li>
+                  </ul>
+                </nav>
+              </aside>
+              <div class="main-columns-right">
+                <div class="pro-view-area">
+                  <div class="pro-view-row">
+                    <div class="pro-view-left">
+                      <div class="carousel-container">
+                        <div class="swiper carousel-main">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25207.jpg" class="fancybox-zoom" data-fancybox="gallery-25207" title="營養強化 圖片 1">
+                                <div class="item-fitimg"><img src="product-25207.jpg" width="460" height="1024" alt="營養強化 圖片 1" fetchpriority="high" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25207-2.png" class="fancybox-zoom" data-fancybox="gallery-25207" title="營養強化 圖片 2">
+                                <div class="item-fitimg"><img src="product-25207-2.png" width="1024" height="443" alt="營養強化 圖片 2" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25207-3.jpg" class="fancybox-zoom" data-fancybox="gallery-25207" title="營養強化 圖片 3">
+                                <div class="item-fitimg"><img src="product-25207-3.jpg" width="768" height="1024" alt="營養強化 圖片 3" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          </ul>
+                        </div>
+                        <div class="carousel-prev" role="button" aria-label="上一張"></div>
+                        <div class="carousel-next" role="button" aria-label="下一張"></div>
+                      </div>
+                      <div class="carousel-container thumbnail">
+                        <div class="swiper carousel-thumbnail">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25207.jpg" width="460" height="1024" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25207-2.png" width="1024" height="443" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25207-3.jpg" width="768" height="1024" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pro-view-right">
+                      <div class="view-column">
+                        <div class="heading heading_pageview heading_pageview_product">
+                          <h1 class="heading-text">營養強化</h1>
+                        </div>
+                        <div class="detailbox editor">建議售價40元（各區經銷有提供訂購優惠）</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="view-column">
+                  <div class="detailbox editor">
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
+                    <p>羊乳調味乳含量在50%以上</p>
+                  </div>
+                  <div class="consult consult_view">
+                    <div class="btnbar btnbar_consult">
+                      <a href="#/contact" class="btn btn_consult">
+                        <span class="iconsvg icon-question"></span>
+                        <span class="btn-text">問題諮詢</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="mainbtm">
+                    <div class="btnbar btnbar_pageback">
+                      <a href="#/product" class="btn btn-pageback">
+                        <span class="iconsvg icon-pageback"></span>
+                        <span class="btn-text">返回列表</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：產品詳細：果汁調味（#/product/25208） ────────── -->
+    <section class="page-view" data-route="product/25208" data-menu="product" data-title="果汁調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="果汁調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">產品介紹</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/product">產品介紹</a></li>
+                  <li class="breadcrumb-item"><a href="#/product/cat/6464">羊乳系列</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">果汁調味</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="main-columns-wrap">
+              <aside class="main-columns-left">
+                <div class="searchbar">
+                  <div class="search">
+                    <form name="form1" method="post" role="search" action="#/product">
+                      <input type="text" class="search-input" name="sel_title" value="" placeholder="搜尋..." aria-label="搜尋產品" required>
+                      <input type="hidden" name="sel_check_id" value="1">
+                      <input type="hidden" name="this_page" value="1">
+                      <button type="submit" class="search-btn" title="搜尋"><img src="icon-search.png" width="25" height="25" alt="搜尋"></button>
+                    </form>
+                  </div>
+                </div>
+                <nav aria-label="產品分類">
+                  <ul class="jsmtree pdmenu">
+                    <li class="active"><a href="#/product/cat/6464" aria-current="true">羊乳系列</a></li>
+                    <li><a href="#/product/cat/6466">鮮牛乳系列</a></li>
+                    <li><a href="#/product/cat/6467">優酪乳系列</a></li>
+                  </ul>
+                </nav>
+              </aside>
+              <div class="main-columns-right">
+                <div class="pro-view-area">
+                  <div class="pro-view-row">
+                    <div class="pro-view-left">
+                      <div class="carousel-container">
+                        <div class="swiper carousel-main">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25208.png" class="fancybox-zoom" data-fancybox="gallery-25208" title="果汁調味 圖片 1">
+                                <div class="item-fitimg"><img src="product-25208.png" width="504" height="1024" alt="果汁調味 圖片 1" fetchpriority="high" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25208-2.png" class="fancybox-zoom" data-fancybox="gallery-25208" title="果汁調味 圖片 2">
+                                <div class="item-fitimg"><img src="product-25208-2.png" width="1024" height="432" alt="果汁調味 圖片 2" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25208-3.jpg" class="fancybox-zoom" data-fancybox="gallery-25208" title="果汁調味 圖片 3">
+                                <div class="item-fitimg"><img src="product-25208-3.jpg" width="750" height="1024" alt="果汁調味 圖片 3" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          </ul>
+                        </div>
+                        <div class="carousel-prev" role="button" aria-label="上一張"></div>
+                        <div class="carousel-next" role="button" aria-label="下一張"></div>
+                      </div>
+                      <div class="carousel-container thumbnail">
+                        <div class="swiper carousel-thumbnail">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25208.png" width="504" height="1024" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25208-2.png" width="1024" height="432" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25208-3.jpg" width="750" height="1024" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pro-view-right">
+                      <div class="view-column">
+                        <div class="heading heading_pageview heading_pageview_product">
+                          <h1 class="heading-text">果汁調味</h1>
+                        </div>
+                        <div class="detailbox editor">建議售價40元（各區經銷有提供訂購優惠）</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="view-column">
+                  <div class="detailbox editor">
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)<br><br>羊乳調味乳含量在50%以上</p>
+                  </div>
+                  <div class="consult consult_view">
+                    <div class="btnbar btnbar_consult">
+                      <a href="#/contact" class="btn btn_consult">
+                        <span class="iconsvg icon-question"></span>
+                        <span class="btn-text">問題諮詢</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="mainbtm">
+                    <div class="btnbar btnbar_pageback">
+                      <a href="#/product" class="btn btn-pageback">
+                        <span class="iconsvg icon-pageback"></span>
+                        <span class="btn-text">返回列表</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：產品詳細：草莓調味（#/product/25210） ────────── -->
+    <section class="page-view" data-route="product/25210" data-menu="product" data-title="草莓調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="草莓調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">產品介紹</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/product">產品介紹</a></li>
+                  <li class="breadcrumb-item"><a href="#/product/cat/6464">羊乳系列</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">草莓調味</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="main-columns-wrap">
+              <aside class="main-columns-left">
+                <div class="searchbar">
+                  <div class="search">
+                    <form name="form1" method="post" role="search" action="#/product">
+                      <input type="text" class="search-input" name="sel_title" value="" placeholder="搜尋..." aria-label="搜尋產品" required>
+                      <input type="hidden" name="sel_check_id" value="1">
+                      <input type="hidden" name="this_page" value="1">
+                      <button type="submit" class="search-btn" title="搜尋"><img src="icon-search.png" width="25" height="25" alt="搜尋"></button>
+                    </form>
+                  </div>
+                </div>
+                <nav aria-label="產品分類">
+                  <ul class="jsmtree pdmenu">
+                    <li class="active"><a href="#/product/cat/6464" aria-current="true">羊乳系列</a></li>
+                    <li><a href="#/product/cat/6466">鮮牛乳系列</a></li>
+                    <li><a href="#/product/cat/6467">優酪乳系列</a></li>
+                  </ul>
+                </nav>
+              </aside>
+              <div class="main-columns-right">
+                <div class="pro-view-area">
+                  <div class="pro-view-row">
+                    <div class="pro-view-left">
+                      <div class="carousel-container">
+                        <div class="swiper carousel-main">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25210.png" class="fancybox-zoom" data-fancybox="gallery-25210" title="草莓調味 圖片 1">
+                                <div class="item-fitimg"><img src="product-25210.png" width="504" height="1024" alt="草莓調味 圖片 1" fetchpriority="high" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25210-2.png" class="fancybox-zoom" data-fancybox="gallery-25210" title="草莓調味 圖片 2">
+                                <div class="item-fitimg"><img src="product-25210-2.png" width="1024" height="430" alt="草莓調味 圖片 2" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25210-3.jpg" class="fancybox-zoom" data-fancybox="gallery-25210" title="草莓調味 圖片 3">
+                                <div class="item-fitimg"><img src="product-25210-3.jpg" width="739" height="1024" alt="草莓調味 圖片 3" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          </ul>
+                        </div>
+                        <div class="carousel-prev" role="button" aria-label="上一張"></div>
+                        <div class="carousel-next" role="button" aria-label="下一張"></div>
+                      </div>
+                      <div class="carousel-container thumbnail">
+                        <div class="swiper carousel-thumbnail">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25210.png" width="504" height="1024" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25210-2.png" width="1024" height="430" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25210-3.jpg" width="739" height="1024" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pro-view-right">
+                      <div class="view-column">
+                        <div class="heading heading_pageview heading_pageview_product">
+                          <h1 class="heading-text">草莓調味</h1>
+                        </div>
+                        <div class="detailbox editor">建議售價40元（各區經銷有提供訂購優惠）</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="view-column">
+                  <div class="detailbox editor">
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
+                    <p>羊乳調味乳含量在50%以上</p>
+                  </div>
+                <div class="btnbar btnbar_view_download">
+                  <a href="product-25210.jpg" target="_blank" rel="noopener" class="btn btn_download">
+                    <span class="iconsvg icon-download"></span>
+                    <span class="btn-text">附檔下載</span>
+                  </a>
+                </div>
+                  <div class="consult consult_view">
+                    <div class="btnbar btnbar_consult">
+                      <a href="#/contact" class="btn btn_consult">
+                        <span class="iconsvg icon-question"></span>
+                        <span class="btn-text">問題諮詢</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="mainbtm">
+                    <div class="btnbar btnbar_pageback">
+                      <a href="#/product" class="btn btn-pageback">
+                        <span class="iconsvg icon-pageback"></span>
+                        <span class="btn-text">返回列表</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：產品詳細：麥芽調味（#/product/25209） ────────── -->
+    <section class="page-view" data-route="product/25209" data-menu="product" data-title="麥芽調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="麥芽調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">產品介紹</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/product">產品介紹</a></li>
+                  <li class="breadcrumb-item"><a href="#/product/cat/6464">羊乳系列</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">麥芽調味</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="main-columns-wrap">
+              <aside class="main-columns-left">
+                <div class="searchbar">
+                  <div class="search">
+                    <form name="form1" method="post" role="search" action="#/product">
+                      <input type="text" class="search-input" name="sel_title" value="" placeholder="搜尋..." aria-label="搜尋產品" required>
+                      <input type="hidden" name="sel_check_id" value="1">
+                      <input type="hidden" name="this_page" value="1">
+                      <button type="submit" class="search-btn" title="搜尋"><img src="icon-search.png" width="25" height="25" alt="搜尋"></button>
+                    </form>
+                  </div>
+                </div>
+                <nav aria-label="產品分類">
+                  <ul class="jsmtree pdmenu">
+                    <li class="active"><a href="#/product/cat/6464" aria-current="true">羊乳系列</a></li>
+                    <li><a href="#/product/cat/6466">鮮牛乳系列</a></li>
+                    <li><a href="#/product/cat/6467">優酪乳系列</a></li>
+                  </ul>
+                </nav>
+              </aside>
+              <div class="main-columns-right">
+                <div class="pro-view-area">
+                  <div class="pro-view-row">
+                    <div class="pro-view-left">
+                      <div class="carousel-container">
+                        <div class="swiper carousel-main">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25209.png" class="fancybox-zoom" data-fancybox="gallery-25209" title="麥芽調味 圖片 1">
+                                <div class="item-fitimg"><img src="product-25209.png" width="504" height="1024" alt="麥芽調味 圖片 1" fetchpriority="high" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25209-2.png" class="fancybox-zoom" data-fancybox="gallery-25209" title="麥芽調味 圖片 2">
+                                <div class="item-fitimg"><img src="product-25209-2.png" width="1024" height="434" alt="麥芽調味 圖片 2" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25209-3.jpg" class="fancybox-zoom" data-fancybox="gallery-25209" title="麥芽調味 圖片 3">
+                                <div class="item-fitimg"><img src="product-25209-3.jpg" width="798" height="1024" alt="麥芽調味 圖片 3" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          </ul>
+                        </div>
+                        <div class="carousel-prev" role="button" aria-label="上一張"></div>
+                        <div class="carousel-next" role="button" aria-label="下一張"></div>
+                      </div>
+                      <div class="carousel-container thumbnail">
+                        <div class="swiper carousel-thumbnail">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25209.png" width="504" height="1024" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25209-2.png" width="1024" height="434" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25209-3.jpg" width="798" height="1024" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pro-view-right">
+                      <div class="view-column">
+                        <div class="heading heading_pageview heading_pageview_product">
+                          <h1 class="heading-text">麥芽調味</h1>
+                        </div>
+                        <div class="detailbox editor">建議售價40元（各區經銷有提供訂購優惠）</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="view-column">
+                  <div class="detailbox editor">
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
+                    <p>羊乳調味乳含量在50%以上</p>
+                  </div>
+                  <div class="consult consult_view">
+                    <div class="btnbar btnbar_consult">
+                      <a href="#/contact" class="btn btn_consult">
+                        <span class="iconsvg icon-question"></span>
+                        <span class="btn-text">問題諮詢</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="mainbtm">
+                    <div class="btnbar btnbar_pageback">
+                      <a href="#/product" class="btn btn-pageback">
+                        <span class="iconsvg icon-pageback"></span>
+                        <span class="btn-text">返回列表</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：產品詳細：巧克力調味（#/product/25211） ────────── -->
+    <section class="page-view" data-route="product/25211" data-menu="product" data-title="巧克力調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="巧克力調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">產品介紹</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/product">產品介紹</a></li>
+                  <li class="breadcrumb-item"><a href="#/product/cat/6464">羊乳系列</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">巧克力調味</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="main-columns-wrap">
+              <aside class="main-columns-left">
+                <div class="searchbar">
+                  <div class="search">
+                    <form name="form1" method="post" role="search" action="#/product">
+                      <input type="text" class="search-input" name="sel_title" value="" placeholder="搜尋..." aria-label="搜尋產品" required>
+                      <input type="hidden" name="sel_check_id" value="1">
+                      <input type="hidden" name="this_page" value="1">
+                      <button type="submit" class="search-btn" title="搜尋"><img src="icon-search.png" width="25" height="25" alt="搜尋"></button>
+                    </form>
+                  </div>
+                </div>
+                <nav aria-label="產品分類">
+                  <ul class="jsmtree pdmenu">
+                    <li class="active"><a href="#/product/cat/6464" aria-current="true">羊乳系列</a></li>
+                    <li><a href="#/product/cat/6466">鮮牛乳系列</a></li>
+                    <li><a href="#/product/cat/6467">優酪乳系列</a></li>
+                  </ul>
+                </nav>
+              </aside>
+              <div class="main-columns-right">
+                <div class="pro-view-area">
+                  <div class="pro-view-row">
+                    <div class="pro-view-left">
+                      <div class="carousel-container">
+                        <div class="swiper carousel-main">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25211.png" class="fancybox-zoom" data-fancybox="gallery-25211" title="巧克力調味 圖片 1">
+                                <div class="item-fitimg"><img src="product-25211.png" width="504" height="1024" alt="巧克力調味 圖片 1" fetchpriority="high" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25211-2.png" class="fancybox-zoom" data-fancybox="gallery-25211" title="巧克力調味 圖片 2">
+                                <div class="item-fitimg"><img src="product-25211-2.png" width="1024" height="432" alt="巧克力調味 圖片 2" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25211-3.jpg" class="fancybox-zoom" data-fancybox="gallery-25211" title="巧克力調味 圖片 3">
+                                <div class="item-fitimg"><img src="product-25211-3.jpg" width="764" height="1024" alt="巧克力調味 圖片 3" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          </ul>
+                        </div>
+                        <div class="carousel-prev" role="button" aria-label="上一張"></div>
+                        <div class="carousel-next" role="button" aria-label="下一張"></div>
+                      </div>
+                      <div class="carousel-container thumbnail">
+                        <div class="swiper carousel-thumbnail">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25211.png" width="504" height="1024" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25211-2.png" width="1024" height="432" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25211-3.jpg" width="764" height="1024" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pro-view-right">
+                      <div class="view-column">
+                        <div class="heading heading_pageview heading_pageview_product">
+                          <h1 class="heading-text">巧克力調味</h1>
+                        </div>
+                        <div class="detailbox editor">建議售價40元（各區經銷有提供訂購優惠）</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="view-column">
+                  <div class="detailbox editor">
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
+                    <p>羊乳調味乳含量在50%以上</p>
+                  </div>
+                  <div class="consult consult_view">
+                    <div class="btnbar btnbar_consult">
+                      <a href="#/contact" class="btn btn_consult">
+                        <span class="iconsvg icon-question"></span>
+                        <span class="btn-text">問題諮詢</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="mainbtm">
+                    <div class="btnbar btnbar_pageback">
+                      <a href="#/product" class="btn btn-pageback">
+                        <span class="iconsvg icon-pageback"></span>
+                        <span class="btn-text">返回列表</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：產品詳細：100%鮮牛乳（#/product/25218） ────────── -->
+    <section class="page-view" data-route="product/25218" data-menu="product" data-title="100%鮮牛乳-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="100%鮮牛乳，建議售價45元（各區經銷有提供訂購優惠）。200cc 玻璃瓶 100%鮮乳，純濃香❤！ 在地乳源新鮮看得見喝得到！ 宅配服務快又省，享受健康不用等！" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">產品介紹</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/product">產品介紹</a></li>
+                  <li class="breadcrumb-item"><a href="#/product/cat/6466">鮮牛乳系列</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">100%鮮牛乳</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="main-columns-wrap">
+              <aside class="main-columns-left">
+                <div class="searchbar">
+                  <div class="search">
+                    <form name="form1" method="post" role="search" action="#/product">
+                      <input type="text" class="search-input" name="sel_title" value="" placeholder="搜尋..." aria-label="搜尋產品" required>
+                      <input type="hidden" name="sel_check_id" value="1">
+                      <input type="hidden" name="this_page" value="1">
+                      <button type="submit" class="search-btn" title="搜尋"><img src="icon-search.png" width="25" height="25" alt="搜尋"></button>
+                    </form>
+                  </div>
+                </div>
+                <nav aria-label="產品分類">
+                  <ul class="jsmtree pdmenu">
+                    <li><a href="#/product/cat/6464">羊乳系列</a></li>
+                    <li class="active"><a href="#/product/cat/6466" aria-current="true">鮮牛乳系列</a></li>
+                    <li><a href="#/product/cat/6467">優酪乳系列</a></li>
+                  </ul>
+                </nav>
+              </aside>
+              <div class="main-columns-right">
+                <div class="pro-view-area">
+                  <div class="pro-view-row">
+                    <div class="pro-view-left">
+                      <div class="carousel-container">
+                        <div class="swiper carousel-main">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25218.webp" class="fancybox-zoom" data-fancybox="gallery-25218" title="100%鮮牛乳 圖片 1">
+                                <div class="item-fitimg"><img src="product-25218.webp" width="1024" height="1024" alt="100%鮮牛乳 圖片 1" fetchpriority="high" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25218-2.webp" class="fancybox-zoom" data-fancybox="gallery-25218" title="100%鮮牛乳 圖片 2">
+                                <div class="item-fitimg"><img src="product-25218-2.webp" width="1024" height="534" alt="100%鮮牛乳 圖片 2" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25218-3.webp" class="fancybox-zoom" data-fancybox="gallery-25218" title="100%鮮牛乳 圖片 3">
+                                <div class="item-fitimg"><img src="product-25218-3.webp" width="1024" height="567" alt="100%鮮牛乳 圖片 3" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          </ul>
+                        </div>
+                        <div class="carousel-prev" role="button" aria-label="上一張"></div>
+                        <div class="carousel-next" role="button" aria-label="下一張"></div>
+                      </div>
+                      <div class="carousel-container thumbnail">
+                        <div class="swiper carousel-thumbnail">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25218.webp" width="1024" height="1024" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25218-2.webp" width="1024" height="534" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25218-3.webp" width="1024" height="567" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pro-view-right">
+                      <div class="view-column">
+                        <div class="heading heading_pageview heading_pageview_product">
+                          <h1 class="heading-text">100%鮮牛乳</h1>
+                        </div>
+                        <div class="detailbox editor">建議售價45元（各區經銷有提供訂購優惠）</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="view-column">
+                  <div class="detailbox editor">
+                    <p>200cc 玻璃瓶</p>
+                    <p>100%鮮乳，純濃香<span aria-label="愛心">❤！</span><br>在地乳源新鮮看得見喝得到！<br>宅配服務快又省，享受健康不用等！</p>
+                  </div>
+                <div class="btnbar btnbar_view_download">
+                  <a href="product-25218.gif" target="_blank" rel="noopener" class="btn btn_download">
+                    <span class="iconsvg icon-download"></span>
+                    <span class="btn-text">附檔下載</span>
+                  </a>
+                </div>
+                  <div class="consult consult_view">
+                    <div class="btnbar btnbar_consult">
+                      <a href="#/contact" class="btn btn_consult">
+                        <span class="iconsvg icon-question"></span>
+                        <span class="btn-text">問題諮詢</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="mainbtm">
+                    <div class="btnbar btnbar_pageback">
+                      <a href="#/product" class="btn btn-pageback">
+                        <span class="iconsvg icon-pageback"></span>
+                        <span class="btn-text">返回列表</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：產品詳細：蘋果調味牛乳（#/product/25215） ────────── -->
+    <section class="page-view" data-route="product/25215" data-menu="product" data-title="蘋果調味牛乳-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="蘋果調味牛乳，建議售價45元（各區經銷有提供訂購優惠）。200cc 玻璃瓶 100%鮮乳，純濃香❤！ 在地乳源新鮮看得見喝得到！ 宅配服務快又省，享受健康不用等！" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">產品介紹</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/product">產品介紹</a></li>
+                  <li class="breadcrumb-item"><a href="#/product/cat/6466">鮮牛乳系列</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">蘋果調味牛乳</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="main-columns-wrap">
+              <aside class="main-columns-left">
+                <div class="searchbar">
+                  <div class="search">
+                    <form name="form1" method="post" role="search" action="#/product">
+                      <input type="text" class="search-input" name="sel_title" value="" placeholder="搜尋..." aria-label="搜尋產品" required>
+                      <input type="hidden" name="sel_check_id" value="1">
+                      <input type="hidden" name="this_page" value="1">
+                      <button type="submit" class="search-btn" title="搜尋"><img src="icon-search.png" width="25" height="25" alt="搜尋"></button>
+                    </form>
+                  </div>
+                </div>
+                <nav aria-label="產品分類">
+                  <ul class="jsmtree pdmenu">
+                    <li><a href="#/product/cat/6464">羊乳系列</a></li>
+                    <li class="active"><a href="#/product/cat/6466" aria-current="true">鮮牛乳系列</a></li>
+                    <li><a href="#/product/cat/6467">優酪乳系列</a></li>
+                  </ul>
+                </nav>
+              </aside>
+              <div class="main-columns-right">
+                <div class="pro-view-area">
+                  <div class="pro-view-row">
+                    <div class="pro-view-left">
+                      <div class="carousel-container">
+                        <div class="swiper carousel-main">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25215.webp" class="fancybox-zoom" data-fancybox="gallery-25215" title="蘋果調味牛乳 圖片 1">
+                                <div class="item-fitimg"><img src="product-25215.webp" width="1024" height="1024" alt="蘋果調味牛乳 圖片 1" fetchpriority="high" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25215-2.webp" class="fancybox-zoom" data-fancybox="gallery-25215" title="蘋果調味牛乳 圖片 2">
+                                <div class="item-fitimg"><img src="product-25215-2.webp" width="1024" height="617" alt="蘋果調味牛乳 圖片 2" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25215-3.webp" class="fancybox-zoom" data-fancybox="gallery-25215" title="蘋果調味牛乳 圖片 3">
+                                <div class="item-fitimg"><img src="product-25215-3.webp" width="1024" height="563" alt="蘋果調味牛乳 圖片 3" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          </ul>
+                        </div>
+                        <div class="carousel-prev" role="button" aria-label="上一張"></div>
+                        <div class="carousel-next" role="button" aria-label="下一張"></div>
+                      </div>
+                      <div class="carousel-container thumbnail">
+                        <div class="swiper carousel-thumbnail">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25215.webp" width="1024" height="1024" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25215-2.webp" width="1024" height="617" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25215-3.webp" width="1024" height="563" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pro-view-right">
+                      <div class="view-column">
+                        <div class="heading heading_pageview heading_pageview_product">
+                          <h1 class="heading-text">蘋果調味牛乳</h1>
+                        </div>
+                        <div class="detailbox editor">建議售價45元（各區經銷有提供訂購優惠）</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="view-column">
+                  <div class="detailbox editor">
+                    <p>200cc 玻璃瓶</p>
+                    <p>100%鮮乳，純濃香<span aria-label="愛心">❤！</span><br>在地乳源新鮮看得見喝得到！<br>宅配服務快又省，享受健康不用等！</p>
+                  </div>
+                <div class="btnbar btnbar_view_download">
+                  <a href="product-25215.gif" target="_blank" rel="noopener" class="btn btn_download">
+                    <span class="iconsvg icon-download"></span>
+                    <span class="btn-text">附檔下載</span>
+                  </a>
+                </div>
+                  <div class="consult consult_view">
+                    <div class="btnbar btnbar_consult">
+                      <a href="#/contact" class="btn btn_consult">
+                        <span class="iconsvg icon-question"></span>
+                        <span class="btn-text">問題諮詢</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="mainbtm">
+                    <div class="btnbar btnbar_pageback">
+                      <a href="#/product" class="btn btn-pageback">
+                        <span class="iconsvg icon-pageback"></span>
+                        <span class="btn-text">返回列表</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：產品詳細：巧克力調味牛乳（#/product/25216） ────────── -->
+    <section class="page-view" data-route="product/25216" data-menu="product" data-title="巧克力調味牛乳-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="巧克力調味牛乳，建議售價45元（各區經銷有提供訂購優惠）。200cc 玻璃瓶 100%鮮乳，純濃香❤！ 在地乳源新鮮看得見喝得到！ 宅配服務快又省，享受健康不用等！" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">產品介紹</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/product">產品介紹</a></li>
+                  <li class="breadcrumb-item"><a href="#/product/cat/6466">鮮牛乳系列</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">巧克力調味牛乳</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="main-columns-wrap">
+              <aside class="main-columns-left">
+                <div class="searchbar">
+                  <div class="search">
+                    <form name="form1" method="post" role="search" action="#/product">
+                      <input type="text" class="search-input" name="sel_title" value="" placeholder="搜尋..." aria-label="搜尋產品" required>
+                      <input type="hidden" name="sel_check_id" value="1">
+                      <input type="hidden" name="this_page" value="1">
+                      <button type="submit" class="search-btn" title="搜尋"><img src="icon-search.png" width="25" height="25" alt="搜尋"></button>
+                    </form>
+                  </div>
+                </div>
+                <nav aria-label="產品分類">
+                  <ul class="jsmtree pdmenu">
+                    <li><a href="#/product/cat/6464">羊乳系列</a></li>
+                    <li class="active"><a href="#/product/cat/6466" aria-current="true">鮮牛乳系列</a></li>
+                    <li><a href="#/product/cat/6467">優酪乳系列</a></li>
+                  </ul>
+                </nav>
+              </aside>
+              <div class="main-columns-right">
+                <div class="pro-view-area">
+                  <div class="pro-view-row">
+                    <div class="pro-view-left">
+                      <div class="carousel-container">
+                        <div class="swiper carousel-main">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25216.webp" class="fancybox-zoom" data-fancybox="gallery-25216" title="巧克力調味牛乳 圖片 1">
+                                <div class="item-fitimg"><img src="product-25216.webp" width="1024" height="1024" alt="巧克力調味牛乳 圖片 1" fetchpriority="high" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25216-2.webp" class="fancybox-zoom" data-fancybox="gallery-25216" title="巧克力調味牛乳 圖片 2">
+                                <div class="item-fitimg"><img src="product-25216-2.webp" width="1024" height="573" alt="巧克力調味牛乳 圖片 2" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25216-3.webp" class="fancybox-zoom" data-fancybox="gallery-25216" title="巧克力調味牛乳 圖片 3">
+                                <div class="item-fitimg"><img src="product-25216-3.webp" width="1024" height="553" alt="巧克力調味牛乳 圖片 3" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          </ul>
+                        </div>
+                        <div class="carousel-prev" role="button" aria-label="上一張"></div>
+                        <div class="carousel-next" role="button" aria-label="下一張"></div>
+                      </div>
+                      <div class="carousel-container thumbnail">
+                        <div class="swiper carousel-thumbnail">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25216.webp" width="1024" height="1024" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25216-2.webp" width="1024" height="573" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25216-3.webp" width="1024" height="553" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pro-view-right">
+                      <div class="view-column">
+                        <div class="heading heading_pageview heading_pageview_product">
+                          <h1 class="heading-text">巧克力調味牛乳</h1>
+                        </div>
+                        <div class="detailbox editor">建議售價45元（各區經銷有提供訂購優惠）</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="view-column">
+                  <div class="detailbox editor">
+                    <p>200cc 玻璃瓶</p>
+                    <p>100%鮮乳，純濃香<span aria-label="愛心">❤！</span><br>在地乳源新鮮看得見喝得到！<br>宅配服務快又省，享受健康不用等！</p>
+                  </div>
+                <div class="btnbar btnbar_view_download">
+                  <a href="product-25216.gif" target="_blank" rel="noopener" class="btn btn_download">
+                    <span class="iconsvg icon-download"></span>
+                    <span class="btn-text">附檔下載</span>
+                  </a>
+                </div>
+                  <div class="consult consult_view">
+                    <div class="btnbar btnbar_consult">
+                      <a href="#/contact" class="btn btn_consult">
+                        <span class="iconsvg icon-question"></span>
+                        <span class="btn-text">問題諮詢</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="mainbtm">
+                    <div class="btnbar btnbar_pageback">
+                      <a href="#/product" class="btn btn-pageback">
+                        <span class="iconsvg icon-pageback"></span>
+                        <span class="btn-text">返回列表</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：產品詳細：辰記低脂優酪乳（#/product/25217） ────────── -->
+    <section class="page-view" data-route="product/25217" data-menu="product" data-title="辰記低脂優酪乳-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="辰記低脂優酪乳，建議售價40元（各區經銷有提供訂購優惠）。原味優酪乳首獲機能性食品認證 原味認證編號：26015 180CC PP瓶 「高屏優酪羊乳」含有： 嗜熱性乳酸鏈菌(S菌) 保加利亞乳酸桿菌…" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">產品介紹</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/product">產品介紹</a></li>
+                  <li class="breadcrumb-item"><a href="#/product/cat/6467">優酪乳系列</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">辰記低脂優酪乳</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="main-columns-wrap">
+              <aside class="main-columns-left">
+                <div class="searchbar">
+                  <div class="search">
+                    <form name="form1" method="post" role="search" action="#/product">
+                      <input type="text" class="search-input" name="sel_title" value="" placeholder="搜尋..." aria-label="搜尋產品" required>
+                      <input type="hidden" name="sel_check_id" value="1">
+                      <input type="hidden" name="this_page" value="1">
+                      <button type="submit" class="search-btn" title="搜尋"><img src="icon-search.png" width="25" height="25" alt="搜尋"></button>
+                    </form>
+                  </div>
+                </div>
+                <nav aria-label="產品分類">
+                  <ul class="jsmtree pdmenu">
+                    <li><a href="#/product/cat/6464">羊乳系列</a></li>
+                    <li><a href="#/product/cat/6466">鮮牛乳系列</a></li>
+                    <li class="active"><a href="#/product/cat/6467" aria-current="true">優酪乳系列</a></li>
+                  </ul>
+                </nav>
+              </aside>
+              <div class="main-columns-right">
+                <div class="pro-view-area">
+                  <div class="pro-view-row">
+                    <div class="pro-view-left">
+                      <div class="carousel-container">
+                        <div class="swiper carousel-main">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25217.png" class="fancybox-zoom" data-fancybox="gallery-25217" title="辰記低脂優酪乳 圖片 1">
+                                <div class="item-fitimg"><img src="product-25217.png" width="1024" height="1024" alt="辰記低脂優酪乳 圖片 1" fetchpriority="high" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25217-2.jpg" class="fancybox-zoom" data-fancybox="gallery-25217" title="辰記低脂優酪乳 圖片 2">
+                                <div class="item-fitimg"><img src="product-25217-2.jpg" width="1024" height="953" alt="辰記低脂優酪乳 圖片 2" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          <li class="swiper-slide">
+                            <div class="slide-photo">
+                              <a href="product-25217-3.jpg" class="fancybox-zoom" data-fancybox="gallery-25217" title="辰記低脂優酪乳 圖片 3">
+                                <div class="item-fitimg"><img src="product-25217-3.jpg" width="1024" height="592" alt="辰記低脂優酪乳 圖片 3" loading="lazy" class="fitimg"></div>
+                              </a>
+                            </div>
+                          </li>
+                          </ul>
+                        </div>
+                        <div class="carousel-prev" role="button" aria-label="上一張"></div>
+                        <div class="carousel-next" role="button" aria-label="下一張"></div>
+                      </div>
+                      <div class="carousel-container thumbnail">
+                        <div class="swiper carousel-thumbnail">
+                          <ul class="swiper-wrapper">
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25217.png" width="1024" height="1024" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25217-2.jpg" width="1024" height="953" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          <li class="swiper-slide"><div class="slide-photo"><div class="item-fitimg"><img src="product-25217-3.jpg" width="1024" height="592" alt="" loading="lazy" class="fitimg"></div></div></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="pro-view-right">
+                      <div class="view-column">
+                        <div class="heading heading_pageview heading_pageview_product">
+                          <h1 class="heading-text">辰記低脂優酪乳</h1>
+                        </div>
+                        <div class="detailbox editor">建議售價40元（各區經銷有提供訂購優惠）</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="view-column">
+                  <div class="detailbox editor">
+                    <p>原味優酪乳首獲機能性食品認證</p>
+                    <p>原味認證編號：26015</p>
+                    <p>180CC PP瓶</p>
+                    <p>「高屏優酪羊乳」含有：<br>▪ 嗜熱性乳酸鏈菌(S菌)<br>▪ 保加利亞乳酸桿菌(L菌)<br>▪ 亞斯菲德菌(A菌)<br>▪ 比菲德氏菌(B菌)</p>
+                  </div>
+                  <div class="consult consult_view">
+                    <div class="btnbar btnbar_consult">
+                      <a href="#/contact" class="btn btn_consult">
+                        <span class="iconsvg icon-question"></span>
+                        <span class="btn-text">問題諮詢</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="mainbtm">
+                    <div class="btnbar btnbar_pageback">
+                      <a href="#/product" class="btn btn-pageback">
+                        <span class="iconsvg icon-pageback"></span>
+                        <span class="btn-text">返回列表</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ────────── 頁面：聯絡我們（#/contact） ────────── -->
+    <section class="page-view" data-route="contact" data-menu="contact" data-title="聯絡我們-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="聯絡高屏羊乳：電話 06-6534656、傳真 06-6534646、LINE ID @076irpwn，地址台南市新營區五福路134號，或線上填表諮詢。" hidden>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading heading_module">
+                <h1 class="heading-text">聯絡我們</h1>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">聯絡我們</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+
+        <div class="secwrap secwrap_contact">
+          <section id="secbox_contact_info" class="secbox secbox_contact" aria-label="聯絡資訊">
+            <div class="secbox_bg">
+              <div class="container">
+                <div class="secbox_inner">
+                  <ul class="row">
+                    <li class="col-lg-4 contact-info-left">
+                      <div class="mapbox_contact">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3664.2697158775177!2d120.27506131485393!3d23.305970911525254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346e869e4d53f373%3A0x6cfc48a91ac39296!2zNzMw5Y-w5Y2X5biC5paw54ef5Y2A5LqU56aP6LevMTM06Jmf!5e0!3m2!1szh-TW!2stw!4v1595399532465!5m2!1szh-TW!2stw" title="玖霖生技股份有限公司 Google 地圖位置" width="100%" height="100%" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                      </div>
+                    </li>
+                    <li class="col-lg-8 contact-info-right">
+                      <div class="contact-infobox">
+                        <ul class="row g-0 row-cols-md-2 infolist_contact_company">
+                          <li class="infoline infoline_phone">
+                            <div class="info info_phone">
+                              <span class="info-icon iconsvg icon-phone"></span>
+                              <span class="info-title">電話</span>
+                              <span class="info-text"><a href="tel:06-6534656">06-6534656</a></span>
+                            </div>
+                          </li>
+                          <li class="infoline infoline_mail">
+                            <div class="info info_mail">
+                              <span class="info-icon iconsvg icon-mail"></span>
+                              <span class="info-title">信箱</span>
+                              <span class="info-text"><a href="mailto:joline6534656@gmail.com">joline6534656@gmail.com</a></span>
+                            </div>
+                          </li>
+                          <li class="infoline infoline_fax">
+                            <div class="info info_fax">
+                              <span class="info-icon iconsvg icon-fax"></span>
+                              <span class="info-title">傳真</span>
+                              <span class="info-text">06-6534646</span>
+                            </div>
+                          </li>
+                          <li class="infoline infoline_line">
+                            <div class="info info_line">
+                              <span class="info-icon iconsvg icon-line"></span>
+                              <span class="info-title">LINE ID</span>
+                              <span class="info-text"><a href="https://line.me/R/ti/p/@076irpwn" target="_blank" rel="noopener">@076irpwn</a></span>
+                            </div>
+                          </li>
+                          <li class="infoline infoline_address">
+                            <div class="info info_address">
+                              <span class="info-icon iconsvg icon-address"></span>
+                              <span class="info-title">地址</span>
+                              <span class="info-text"><a href="https://www.google.com/maps?q=%E5%8F%B0%E5%8D%97%E5%B8%82%E6%96%B0%E7%87%9F%E5%8D%80%E4%BA%94%E7%A6%8F%E8%B7%AF134%E8%99%9F" target="_blank" rel="noopener">台南市新營區五福路134號</a></span>
+                            </div>
+                          </li>
+                        </ul>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="secbox_contact_inquire" class="secbox secbox_contact secbox_inquire" aria-labelledby="inq-heading">
+            <div class="secbox_bg">
+              <div class="container">
+                <div class="secbox_inner">
+                  <div class="heading heading_module text-center">
+                    <h2 class="heading-text" id="inq-heading">填表諮詢</h2>
+                  </div>
+                  <div class="secbox_main">
+                    <div class="formbox formbox_inquire formbox_dec">
+                      <p class="form-describe">
+                        請詳細填寫以下表單並清楚告訴我們訴求，當本公司收到這封信時，我們會盡快回覆您。
+                        <span class="data_required">(*)必填</span>
+                      </p>
+                      <form class="formset" method="post" action="contact_mail.php" name="my_form">
+                        <ul class="formlist formlist_inquire">
+                          <li class="formline name">
+                            <div class="inputbar">
+                              <label for="inq-name" class="form-label">
+                                <span class="form-require data_required" aria-hidden="true">*</span>
+                                <span class="form-title">姓名</span>
+                              </label>
+                              <div class="inputbar-main width-icon">
+                                <span class="iconsvg icon-person"></span>
+                                <input id="inq-name" type="text" name="name" class="form-control" placeholder="姓名..." autocomplete="name" required>
+                              </div>
+                            </div>
+                          </li>
+                          <li class="formline mobile">
+                            <div class="inputbar">
+                              <label for="inq-mobile" class="form-label">
+                                <span class="form-require data_required" aria-hidden="true">*</span>
+                                <span class="form-title">連絡電話</span>
+                              </label>
+                              <div class="inputbar-main width-icon">
+                                <span class="iconsvg icon-mobile"></span>
+                                <input id="inq-mobile" type="tel" name="mobile" class="form-control" placeholder="連絡電話..." autocomplete="tel" pattern="[0-9+\-#() ]{7,20}" title="請輸入有效的電話號碼" required>
+                              </div>
+                            </div>
+                          </li>
+                          <li class="formline message">
+                            <div class="inputbar">
+                              <label for="inq-msg" class="form-label">
+                                <span class="form-require data_required" aria-hidden="true">*</span>
+                                <span class="form-title">內容</span>
+                              </label>
+                              <div class="inputbar-main">
+                                <textarea id="inq-msg" name="message" class="form-control" rows="6" placeholder="留言內容..." required></textarea>
+                              </div>
+                            </div>
+                          </li>
+                          <li class="formline verifycode">
+                            <div class="inputbar">
+                              <label for="inq-code" class="form-label">
+                                <span class="form-require data_required" aria-hidden="true">*</span>
+                                <span class="form-title">驗證碼</span>
+                              </label>
+                              <div class="inputbar-main">
+                                <div class="form-verifybox">
+                                  <div class="verify-row">
+                                    <input id="inq-code" name="code" class="form-control" maxlength="5" type="text" inputmode="numeric" autocomplete="off" required>
+                                    <img id="verify-img" src="contact.php?code_image=1" alt="驗證碼圖片" width="100" height="40">
+                                    <button type="button" class="verify-refresh" onclick="document.getElementById('verify-img').src='contact.php?code_image='+Date.now()">更換</button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </li>
+                          <li class="formline submit">
+                            <div class="form-btnbar">
+                              <button type="submit" class="formbtn formbtn_submit">確認送出</button>
+                            </div>
+                          </li>
+                        </ul>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ▣ 5. 頁尾 ================================================ -->
+  <footer class="footer">
+    <div class="footer_main">
+      <div class="container">
+        <ul class="row row-cols-1 row-cols-lg-3">
+
+          <li class="footer-brand">
+            <h4 class="heading-footer"><span class="heading-text">玖霖生技股份有限公司</span></h4>
+            <div class="footer-about">
+              <ul>
+                <li>97 個社員牧場，每天為您提供源源不絕的純鮮羊乳。</li>
+                <li>品質百分百經得起檢驗，衛生安全值得您信賴。</li>
+                <li>絕不添加黏稠劑、防腐劑、人工甘味料，絕非保久乳。</li>
+                <li>乳源充足，為南台灣最大羊乳集散中心，畜、產、銷三合一一貫作業。</li>
+              </ul>
+            </div>
+            <address>
+              <ul class="infolist infolist_footer_company">
+                <li>
+                  <div class="info phone">
+                    <span class="info-title">電話</span>：
+                    <span class="info-text"><a href="tel:+88666534656">06-6534656</a></span>
+                  </div>
+                </li>
+                <li>
+                  <div class="info mail">
+                    <span class="info-title">信箱</span>：
+                    <span class="info-text"><a href="mailto:joline6534656@gmail.com">joline6534656@gmail.com</a></span>
+                  </div>
+                </li>
+                <li>
+                  <div class="info address">
+                    <span class="info-title">地址</span>：
+                    <span class="info-text"><a href="https://www.google.com/maps?q=台南市新營區五福路134號" target="_blank" rel="noopener noreferrer">台南市新營區五福路134號</a></span>
+                  </div>
+                </li>
+              </ul>
+            </address>
+
+            <ul class="flexbar gap-2 navbar_social justify-center justify-lg-start">
+              <li class="navline navline_mail">
+                <div class="navlink_social navlink_mail">
+                  <a href="mailto:joline6534656@gmail.com" title="玖霖生技股份有限公司 - E-Mail">
+                    <span class="navlink-icon iconsvg icon-mail" aria-hidden="true"></span>
+                    <span class="navlink-text">E-Mail</span>
+                  </a>
+                </div>
+              </li>
+              <li class="navline navline_home">
+                <div class="navlink_social navlink_home">
+                  <a href="#/" title="玖霖生技股份有限公司 - 回首頁">
+                    <span class="navlink-icon iconsvg icon-home" aria-hidden="true"></span>
+                    <span class="navlink-text">回首頁</span>
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </li>
+
+          <li class="footer-nav hidden lg-block">
+            <h4 class="heading-footer"><span class="heading-text">Menu</span></h4>
+            <nav aria-label="頁尾選單">
+              <ul class="row g-1 row-cols-3 footer_menu">
+                <li><div class="menulink"><a href="#/"><span class="menu-text">首頁</span><span class="menu-subtext">Home</span></a></div></li>
+                <li><div class="menulink"><a href="#/about"><span class="menu-text">關於我們</span><span class="menu-subtext">About</span></a></div></li>
+                <li><div class="menulink"><a href="#/news"><span class="menu-text">最新消息</span><span class="menu-subtext">News</span></a></div></li>
+                <li><div class="menulink"><a href="#/article"><span class="menu-text">生產流程</span><span class="menu-subtext">Process</span></a></div></li>
+                <li><div class="menulink"><a href="#/location"><span class="menu-text">如何訂購</span><span class="menu-subtext">How to Order</span></a></div></li>
+                <li><div class="menulink"><a href="#/product"><span class="menu-text">產品介紹</span><span class="menu-subtext">Products</span></a></div></li>
+                <li><div class="menulink"><a href="#/contact"><span class="menu-text">聯絡我們</span><span class="menu-subtext">Contact</span></a></div></li>
+              </ul>
+            </nav>
+          </li>
+
+          <li class="footer-map">
+            <h4 class="heading-footer"><span class="heading-text">Map</span></h4>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3664.2697158775177!2d120.27506131485393!3d23.305970911525254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346e869e4d53f373%3A0x6cfc48a91ac39296!2zNzMw5Y-w5Y2X5biC5paw54ef5Y2A5LqU56aP6LevMTM06Jmf!5e0!3m2!1szh-TW!2stw!4v1595399532465!5m2!1szh-TW!2stw"
+              title="玖霖生技股份有限公司 Google 地圖位置"
+              width="100%" height="100%" style="border:0;"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer_btm">
+      <div class="container">
+        <ul class="row row-cols-1 row-cols-xl-2 align-lg-end">
+          <li class="footer-copy">
+            <ul class="row g-1 web-foot text-center text-lg-left">
+              <li>© 玖霖生技股份有限公司 <br>All rights reserved. <a href="https://www.gau-pyng.com.tw/privacy.php">隱私權政策</a></li>
+            </ul>
+          </li>
+          <li class="footer-credit">
+            <ul class="row g-1 web-foot text-center text-lg-right">
+              <li>Design by <a href="https://posu.tw" target="_blank" rel="noopener">POSU</a> &amp; <a href="https://sys.posu.tw" target="_blank" rel="noopener nofollow">後台管理</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== 浮動按鈕 ===== -->
+  <div class="sticky-fab">
+    <div class="fabbox">
+      <div class="fab-menu"></div>
+      <button type="button" class="fablink fab-trigger" aria-label="分享選單">
+        <span class="iconsvg icon-share" aria-hidden="true"></span>
+        <span class="iconsvg icon-close" aria-hidden="true"></span>
+      </button>
+    </div>
+    <a href="#" class="fablink fablink_top scrolltop" title="玖霖生技股份有限公司 - 回頂端" aria-label="回頂端">
+      <span class="iconsvg icon-scrolltop" aria-hidden="true"></span>
+    </a>
+  </div>
+
+  <!-- ===== 行動版底部工具列 ===== -->
+  <div class="sticky-btmbar">
+    <div class="sticky-btmbar-container">
+      <a href="#sidebar" class="sticky-actbtn actbtn_menu menu_switchon" role="button" aria-controls="sidebar">
+        <span class="sidelink-icon iconsvg icon-hamburger" aria-hidden="true"></span>
+        <span class="actbtn-text">選單</span>
+      </a>
+      <div class="divider"></div>
+      <a href="#" class="sticky-actbtn actbtn_top scrolltop">
+        <span class="sidelink-icon iconsvg icon-scrolltop-mobile" aria-hidden="true"></span>
+        <span class="actbtn-text">TOP</span>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ▣ 6. 路由腳本 ============================================== -->
+<!-- 依網址的 #/路由 顯示對應的 section；只處理以 "#/" 開頭的連結，
+     #main、#sidebar 等頁內錨點不受影響。 -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var views = Array.prototype.slice.call(document.querySelectorAll('.page-view'));
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var CATS = { '6464': '羊乳系列', '6466': '鮮牛乳系列', '6467': '優酪乳系列' };
+
+  function parse() {
+    var h = location.hash;
+    if (h.indexOf('#/') !== 0) return null;              // 非路由錨點
+    var path = h.slice(2).replace(/\/+$/, '');
+    var m = path.match(/^product\/cat\/(\d+)$/);
+    if (m) return { route: 'product', cat: m[1] };
+    return { route: path || 'home' };
+  }
+
+  // 產品列表：依分類篩選
+  function filterProducts(view, cat) {
+    var items = view.querySelectorAll('li[data-cat]'), n = 0;
+    items.forEach(function (li) {
+      var show = !cat || li.getAttribute('data-cat') === cat;
+      li.hidden = !show; if (show) n++;
+    });
+    var name = cat ? CATS[cat] : '表列';
+    view.querySelector('.heading_main .heading-text').textContent = name;
+    view.querySelector('.breadcrumb-item.active').textContent = name;
+    var pg = view.querySelector('.page p');
+    if (pg) pg.textContent = '共 ' + n + ' 則，第 1 / 1 頁';
+    view.querySelectorAll('.pdmenu > li').forEach(function (li) {
+      var on = !!cat && li.querySelector('a').getAttribute('href') === '#/product/cat/' + cat;
+      li.classList.toggle('active', on);
+      var a = li.querySelector('a');
+      on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    });
+  }
+
+  // 產品詳細：第一次顯示時建立該頁自己的相簿輪播
+  function initCarousel(view) {
+    if (view._carousel || typeof Swiper === 'undefined') return;
+    var thumbEl = view.querySelector('.carousel-thumbnail'), mainEl = view.querySelector('.carousel-main');
+    if (!mainEl) return;
+    var thumbs = new Swiper(thumbEl, { spaceBetween: 10, slidesPerView: 4, freeMode: true, watchSlidesProgress: true });
+    view._carousel = new Swiper(mainEl, {
+      navigation: { nextEl: view.querySelector('.carousel-next'), prevEl: view.querySelector('.carousel-prev') },
+      thumbs: { swiper: thumbs }
+    });
+  }
+
+  // 選單：標示目前所在頁
+  function markMenu(menu, route) {
+    var target = menu === 'index' ? '#/' : '#/' + menu;
+    document.querySelectorAll('.header a[href^="#/"], .sidebar a[href^="#/"], .footer a[href^="#/"]').forEach(function (a) {
+      var href = a.getAttribute('href');
+      var top = a.querySelector('.menu-text');               // 第一層選單項目
+      var on = top ? href === target : href === '#/' + route;
+      on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    });
+  }
+
+  function render() {
+    var r = parse();
+    if (!r) return;
+    var view = views.filter(function (v) { return v.getAttribute('data-route') === r.route; })[0];
+    if (!view) { r = { route: 'home' }; view = views[0]; }
+    views.forEach(function (v) { v.hidden = v !== view; });
+    document.title = view.getAttribute('data-title');
+    if (metaDesc) metaDesc.setAttribute('content', view.getAttribute('data-description'));
+    if (r.route === 'product') filterProducts(view, r.cat);
+    if (r.route.indexOf('product/') === 0) initCarousel(view);
+    markMenu(view.getAttribute('data-menu'), r.route);
+    if (window.jQuery) jQuery('#sidebar-close').trigger('click');   // 手機側欄自動收合
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', render);
+  if (location.hash.indexOf('#/') !== 0) {
+    history.replaceState(null, '', '#/');
+  }
+  render();
+});
+</script>
+</body>
+</html>
