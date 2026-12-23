@@ -352,6 +352,15 @@
     .hm .hm-dealers .card_location { background: #fff; border: 1px solid var(--hm-line) !important; border-radius: 20px; overflow: hidden; box-shadow: none !important; transform: none !important; }
     .hm .hm-dealers .card_location::before, .hm .hm-dealers .card_location::after { display: none !important; }
     .hm .hm-dealers .card-name a { color: var(--hm-dark); }
+    /* 首頁導覽卡 */
+    .hm-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .hm-tile { position: relative; display: flex; flex-direction: column; gap: 4px; height: 100%; background: #fff; border: 1px solid var(--hm-line); border-radius: 20px; padding: 24px 76px 24px 26px; transition: border-color .2s, transform .2s; }
+    .hm-tile:hover { border-color: var(--hm-green); transform: translateY(-3px); }
+    .hm-tile b { font-size: 21px; color: var(--hm-dark); }
+    .hm-tile small { color: var(--hm-muted); font-size: 14px; }
+    .hm-tile .hm-go { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); }
+    @media (max-width: 991px) { .hm-tiles { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .hm-tiles { grid-template-columns: 1fr; } }
     .banner-container { display: none; }
     .detailbox.editor { font-size: 18px; }
     .detailbox.editor .about-heading { margin: 0 0 1rem; }
@@ -639,273 +648,17 @@
               <li><span class="hm-num">♡</span><b>健康日常</b><small>不添加黏稠劑、防腐劑</small></li>
             </ul>
           </div>
-
-          <!-- 產品 -->
-          <section class="hm-sec hm-wrap" aria-labelledby="hm-products-title">
-            <div class="hm-head">
-              <div>
-                <div class="hm-eyebrow">Our Milk</div>
-                <h2 id="hm-products-title">找到你的日常口味</h2>
-                <p>從經典純鮮羊乳，到調味羊乳、鮮牛乳與優酪乳。</p>
-              </div>
-              <a href="#/product" class="hm-more">看全部產品 →</a>
-            </div>
-            <div class="hm-filters" role="group" aria-label="產品分類">
-              <button type="button" class="hm-filter" data-hm-filter="all" aria-pressed="true">全部產品</button>
-              <button type="button" class="hm-filter" data-hm-filter="6464" aria-pressed="false">羊乳系列</button>
-              <button type="button" class="hm-filter" data-hm-filter="6466" aria-pressed="false">鮮牛乳系列</button>
-              <button type="button" class="hm-filter" data-hm-filter="6467" aria-pressed="false">優酪乳系列</button>
-            </div>
-            <ul class="hm-products">
-              <li data-cat="6464">
-                <a class="hm-product" href="#/product/25205">
-                  <div class="hm-product-img"><img src="product-25205.png" alt="100%純鮮羊乳" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">羊乳系列</span>
-                    <h3>100%純鮮羊乳</h3>
-                    <p>不添加黏稠劑、防腐劑，最經典的原味。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 40 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6464">
-                <a class="hm-product" href="#/product/25207">
-                  <div class="hm-product-img"><img src="product-25207.jpg" alt="營養強化" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">羊乳系列</span>
-                    <h3>營養強化</h3>
-                    <p>營養強化配方，羊乳含量 50% 以上。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 40 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6464">
-                <a class="hm-product" href="#/product/25208">
-                  <div class="hm-product-img"><img src="product-25208.png" alt="果汁調味" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">羊乳系列</span>
-                    <h3>果汁調味</h3>
-                    <p>清爽果汁風味，羊乳含量 50% 以上。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 40 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6464">
-                <a class="hm-product" href="#/product/25210">
-                  <div class="hm-product-img"><img src="product-25210.png" alt="草莓調味" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">羊乳系列</span>
-                    <h3>草莓調味</h3>
-                    <p>酸甜草莓風味，羊乳含量 50% 以上。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 40 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6464">
-                <a class="hm-product" href="#/product/25209">
-                  <div class="hm-product-img"><img src="product-25209.png" alt="麥芽調味" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">羊乳系列</span>
-                    <h3>麥芽調味</h3>
-                    <p>香濃麥芽風味，羊乳含量 50% 以上。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 40 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6464">
-                <a class="hm-product" href="#/product/25211">
-                  <div class="hm-product-img"><img src="product-25211.png" alt="巧克力調味" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">羊乳系列</span>
-                    <h3>巧克力調味</h3>
-                    <p>濃郁巧克力風味，羊乳含量 50% 以上。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 40 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6466">
-                <a class="hm-product" href="#/product/25218">
-                  <div class="hm-product-img"><img src="product-25218.webp" alt="100%鮮牛乳" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">鮮牛乳系列</span>
-                    <h3>100%鮮牛乳</h3>
-                    <p>200cc 玻璃瓶，在地乳源純濃香。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 45 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6466">
-                <a class="hm-product" href="#/product/25215">
-                  <div class="hm-product-img"><img src="product-25215.webp" alt="蘋果調味牛乳" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">鮮牛乳系列</span>
-                    <h3>蘋果調味牛乳</h3>
-                    <p>200cc 玻璃瓶，清甜蘋果風味。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 45 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6466">
-                <a class="hm-product" href="#/product/25216">
-                  <div class="hm-product-img"><img src="product-25216.webp" alt="巧克力調味牛乳" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">鮮牛乳系列</span>
-                    <h3>巧克力調味牛乳</h3>
-                    <p>200cc 玻璃瓶，香濃巧克力風味。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 45 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6467">
-                <a class="hm-product" href="#/product/25217">
-                  <div class="hm-product-img"><img src="product-25217.png" alt="辰記低脂優酪乳" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">優酪乳系列</span>
-                    <h3>辰記低脂優酪乳</h3>
-                    <p>原味獲機能性食品認證，含 S、L、A、B 四種好菌。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 40 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
+          <section class="hm-sec hm-wrap" aria-label="網站導覽">
+            <ul class="hm-tiles">
+              <li><a class="hm-tile" href="#/about"><span class="hm-eyebrow">About</span><b>關於我們</b><small>合作社沿革、品牌故事與羊乳知識。</small><span class="hm-go" aria-hidden="true">→</span></a></li>
+              <li><a class="hm-tile" href="#/product"><span class="hm-eyebrow">Our Milk</span><b>產品介紹</b><small>羊乳、鮮牛乳與優酪乳系列。</small><span class="hm-go" aria-hidden="true">→</span></a></li>
+              <li><a class="hm-tile" href="#/news"><span class="hm-eyebrow">News</span><b>最新消息</b><small>品牌活動與最新公告。</small><span class="hm-go" aria-hidden="true">→</span></a></li>
+              <li><a class="hm-tile" href="#/article"><span class="hm-eyebrow">Process</span><b>生產流程</b><small>畜、產、銷三合一一貫作業。</small><span class="hm-go" aria-hidden="true">→</span></a></li>
+              <li><a class="hm-tile" href="#/location"><span class="hm-eyebrow">How to Order</span><b>如何訂購</b><small>網路商城、線上表單與全台經銷商。</small><span class="hm-go" aria-hidden="true">→</span></a></li>
+              <li><a class="hm-tile" href="#/contact"><span class="hm-eyebrow">Contact</span><b>聯絡我們</b><small>電話、LINE 與線上諮詢表單。</small><span class="hm-go" aria-hidden="true">→</span></a></li>
             </ul>
-            <p class="hm-fine">建議售價，各區經銷商另有訂購優惠。</p>
-          </section>
-
-          <!-- 品牌故事 -->
-          <section class="hm-sec hm-story" aria-labelledby="hm-story-title">
-            <div class="hm-wrap hm-storygrid">
-              <img class="hm-storyphoto" src="news-6001.jpg" alt="高屏羊乳牧場產品紀實" width="1024" height="578" loading="lazy">
-              <div>
-                <div class="hm-eyebrow">Rooted in Taiwan</div>
-                <h2 id="hm-story-title">從在地牧場出發，<br>陪伴每一個日常。</h2>
-                <p>民國八十年成立的高屏羊乳運銷合作社，從高雄、屏東一路擴展到台南、嘉義、雲林、南投、彰化，集合 97 個社員牧場，以畜、產、銷三合一一貫作業，守護每一瓶羊乳的品質。</p>
-                <ul class="hm-certs" aria-label="認證">
-                  <li>GMP 認證</li><li>HACCP</li><li>ISO 22000</li><li>GGM 羊乳標章</li>
-                </ul>
-                <div class="hm-actions">
-                  <a href="#/about" class="hm-btn hm-btn-primary">認識高屏羊乳 →</a>
-                  <a href="#/goatmilk" class="hm-btn hm-btn-ghost">羊乳真好</a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- 最新消息 -->
-          <section class="hm-sec hm-wrap" aria-labelledby="hm-news-title">
-            <div class="hm-head">
-              <div>
-                <div class="hm-eyebrow">Latest News</div>
-                <h2 id="hm-news-title">最新消息</h2>
-                <p>牧場動態與品質榮譽。</p>
-              </div>
-              <a href="#/news" class="hm-more">更多消息 →</a>
-            </div>
-            <ul class="hm-news">
-              <li><a class="hm-newscard" href="https://www.gau-pyng.com.tw/news_view.php?new_sn=7294"><img src="news-7294.jpg" alt="" width="1024" height="768" loading="lazy"><div><span class="hm-tag">公益活動</span><time datetime="2021-07-06">2021-07-06</time><h3>你守護病人，我們守護你</h3><small>閱讀更多 →</small></div></a></li>
-              <li><a class="hm-newscard" href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4269"><img src="news-4269.jpg" alt="" width="1024" height="768" loading="lazy"><div><span class="hm-tag">品質榮譽</span><time datetime="2015-02-02">2015-02-02</time><h3>103年度生乳品質表現優良，於社員大會獲理事主席頒獎表揚</h3><small>閱讀更多 →</small></div></a></li>
-              <li><a class="hm-newscard" href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4268"><img src="news-4268.jpg" alt="" width="1024" height="768" loading="lazy"><div><span class="hm-tag">品質榮譽</span><time datetime="2015-02-02">2015-02-02</time><h3>103年度冬夏乳比表現優良，於社員大會獲監事主席頒獎表揚</h3><small>閱讀更多 →</small></div></a></li>
-            </ul>
-          </section>
-
-          <!-- 生產流程 -->
-          <section class="hm-sec hm-wrap" style="padding-top:8px" aria-labelledby="hm-process-title">
-            <div class="hm-head">
-              <div>
-                <div class="hm-eyebrow">Our Process</div>
-                <h2 id="hm-process-title">從牧場到你手中</h2>
-                <p>每一瓶羊乳，都經過完整的生產與品管流程。</p>
-              </div>
-            </div>
-            <div class="hm-process">
-              <div class="hm-proc">
-                <span class="hm-tag">生產流程</span>
-                <h3>畜、產、銷三合一</h3>
-                <p>社員牧場每日收乳，從飼養、生產到配銷一貫作業，讓品質、管理與服務都達到專業標準。</p>
-                <a href="#/article" class="hm-btn hm-btn-ghost">了解生產流程</a>
-              </div>
-              <div class="hm-proc">
-                <span class="hm-tag">品管檢測</span>
-                <h3>經得起檢驗的品質</h3>
-                <p>通過 GMP、HACCP 食品安全管制系統與 ISO 22000 國際品質認證，衛生安全值得您信賴。</p>
-                <a href="#/article" class="hm-btn hm-btn-ghost">了解品管檢測</a>
-              </div>
-            </div>
-          </section>
-
-          <!-- 如何訂購 -->
-          <section class="hm-sec hm-order" aria-labelledby="hm-order-title">
-            <div class="hm-wrap">
-              <div class="hm-head">
-                <div>
-                  <div class="hm-eyebrow">How to Order</div>
-                  <h2 id="hm-order-title">如何訂購</h2>
-                  <p>網路商城、線上表單或在地經銷商，選一個最方便的方式。</p>
-                </div>
-              </div>
-              <ul class="hm-ways">
-                <li class="hm-way"><span>01</span><b>網路商城</b><small>全台宅配，直接在電商平台下單。</small>
-                  <div class="hm-way-links">
-                    <a href="https://24h.pchome.com.tw/prod/DBAB08-A900EVNX1" target="_blank" rel="noopener">PChome 24h ↗</a>
-                    <a href="https://www.momoshop.com.tw/product/11170535" target="_blank" rel="noopener">momo 購物網 ↗</a>
-                  </div>
-                </li>
-                <li class="hm-way"><span>02</span><b>線上訂購表單</b><small>填寫訂購資料，由您所在地區的經銷商聯繫配送。（表單建置中）</small>
-                  <div class="hm-way-links"><a href="#/location">前往訂購頁</a></div>
-                </li>
-                <li class="hm-way"><span>03</span><b>聯絡在地經銷商</b><small>全台 10 個縣市都有經銷據點，選擇縣市即可查詢電話。</small>
-                  <div class="hm-way-links"><a href="#hm-lookup">查詢經銷商 ↓</a></div>
-                </li>
-              </ul>
-              <div class="hm-lookup" id="hm-lookup">
-                <label>選擇縣市
-                  <select id="hm-city">
-                    <option value="">請選擇縣市</option>
-                    <option>新北市</option>
-                    <option>桃園市</option>
-                    <option>新竹縣</option>
-                    <option>台中市</option>
-                    <option>彰化縣</option>
-                    <option>南投縣</option>
-                    <option>嘉義市</option>
-                    <option>台南市</option>
-                    <option>高雄市</option>
-                    <option>花蓮縣</option>
-                  </select>
-                </label>
-                <div class="hm-result" id="hm-result" aria-live="polite">選擇縣市後，這裡會顯示當地經銷商的聯絡電話。</div>
-              </div>
-            </div>
           </section>
         </div>
-
-        <script>
-  /* 原型風格區塊：產品分類篩選、經銷商查詢（每個 .hm 區塊各自運作，重複載入也只綁定一次） */
-  document.addEventListener('DOMContentLoaded', function () {
-    var DEALERS = {"花蓮縣": [["花蓮縣", "電話", "038-512155"]], "新北市": [["中和區", "電話", "02-22256388"], ["新莊區", "電話", "02-29989491"]], "桃園市": [["桃園市", "聯絡人", "0921-091005"]], "新竹縣": [["新竹市", "電話", "03-5263372"]], "台中市": [["台中市", "電話", "04-24228468"], ["大雅區", "電話", "0982-241021"], ["豐原區", "電話", "04-25234448"]], "彰化縣": [["彰化市", "電話", "04-7369228"], ["員林市", "電話", "04-8317525"]], "南投縣": [["南投市", "電話", "049-2310817"]], "嘉義市": [["嘉義市", "電話", "05-2365808"]], "台南市": [["永康區", "電話", "06-2037669"], ["大灣區", "電話", "06-3133945"], ["仁德區", "電話", "06-2665992"], ["南區", "電話", "06-2627416"]], "高雄市": [["鼓山區", "電話", "07-5546000"]]};
-    var m = location.search.match(/new_csn=(\d+)/);
-    document.querySelectorAll('.hm').forEach(function (root) {
-      if (root.getAttribute('data-hm-init')) return;
-      root.setAttribute('data-hm-init', '1');
-      function apply(f) {
-        root.querySelectorAll('.hm-filter').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hm-filter') === f)); });
-        root.querySelectorAll('.hm-products > li').forEach(function (li) { li.hidden = f !== 'all' && li.getAttribute('data-cat') !== f; });
-      }
-      root.querySelectorAll('.hm-filter').forEach(function (btn) {
-        btn.addEventListener('click', function () { apply(btn.getAttribute('data-hm-filter')); });
-      });
-      if (m && root.querySelector('.hm-filter')) apply(m[1]);
-      var sel = root.querySelector('.hm-lookup select'), out = root.querySelector('.hm-result');
-      if (!sel || !out) return;
-      sel.addEventListener('change', function () {
-        var d = DEALERS[sel.value];
-        if (!d) { out.textContent = '選擇縣市後，這裡會顯示當地經銷商的聯絡電話。'; return; }
-        out.innerHTML = '<ul>' + d.map(function (x) {
-          return '<li>' + x[0] + '：<a href="tel:' + x[2] + '">' + x[2] + '</a>' + (x[1] === '聯絡人' ? '（聯絡人）' : '') + '</li>';
-        }).join('') + '</ul>';
-      });
-    });
-  });
-  </script>
     </section>
 
     <!-- ────────── 頁面：關於我們／公司簡介（#/about） ────────── -->
