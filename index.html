@@ -137,7 +137,7 @@
     .loc-item dd { margin: 0; }
     /* ===== 線上訂購區 ===== */
     .order-hub { display: grid; gap: 28px; margin: 0 auto 64px; max-width: 1100px; }
-    .order-block { background: #fff; border: 1px solid var(--brand-paper-border, #fde1a6); border-top: 6px solid var(--brand-main, #FCB421); border-radius: 10px; padding: 28px 32px; box-shadow: 0 4px 14px rgba(151,108,20,.08); }
+    .order-block { background: #fff; border: 1px solid var(--brand-paper-border, #fde1a6); border-top: 6px solid var(--brand-main, #FCB421); border-radius: 10px; padding: 28px 32px; box-shadow: 0 4px 14px rgba(38,60,44,.08); }
     .order-title { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 6px; font-size: 1.35rem; color: var(--brand-light-main, #976c14); }
     .order-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand-light-main, #976c14); color: #fff; font-size: 1rem; flex: none; }
     .order-lead { margin: 0 0 20px 46px; color: #666; }
@@ -151,7 +151,7 @@
     .shop-btn { justify-self: start; margin-top: 10px; background: #fff; color: #333; font-weight: 700; padding: 6px 16px; border-radius: 99px; font-size: .95rem; }
     .form-slot { min-height: 320px; border: 2px dashed var(--brand-main, #FCB421); border-radius: 10px; background: var(--brand-soft, #fffbf4); display: grid; place-items: center; overflow: hidden; }
     .form-slot iframe { width: 100%; min-height: 900px; border: 0; display: block; }
-    .slot-placeholder { display: grid; gap: 6px; text-align: center; color: #8f5010; padding: 24px; }
+    .slot-placeholder { display: grid; gap: 6px; text-align: center; color: var(--brand-light-ink, #263c2c); padding: 24px; }
     .slot-placeholder strong { font-size: 1.4rem; }
     .slot-tag { justify-self: center; font-size: .8rem; letter-spacing: .1em; border: 1px solid currentColor; border-radius: 99px; padding: 2px 12px; }
     .dealer-heading { margin-bottom: 32px; }
@@ -3326,7 +3326,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // 選單：標示目前所在頁
   function markMenu(menu, route) {
     var target = menu === 'index' ? '#/' : '#/' + menu;
-    document.querySelectorAll('.header a[href^="#/"], .sidebar a[href^="#/"], .footer a[href^="#/"]').forEach(function (a) {
+    document.querySelectorAll('.header a[href^="#/"], .header_fixed a[href^="#/"], .sidebar a[href^="#/"], .footer a[href^="#/"]').forEach(function (a) {
       var href = a.getAttribute('href');
       var top = a.querySelector('.menu-text');               // 第一層選單項目
       var on = top ? href === target : href === '#/' + route;
