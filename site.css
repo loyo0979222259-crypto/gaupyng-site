@@ -2,28 +2,28 @@
 
 /* ===== css/color/yellow.css ===== */
 
-/*綠色系（原 yellow，配色改為牧場綠＋米白＋金）*/
+/*yellow*/
 
 :root {
 
 	/* ==== 1. 主色 ==== */
-	--brand-main: #3e5d43;
-	--brand-main-rgb:62,93,67;
+	--brand-main: #FCB421;
+	--brand-main-rgb:252,180,33;
 
 
 	/* ==== 2. 字組（色碼只寫在這裡） ==== */
 	/* 淺底用的字：paper、soft 共用 */
-	--brand-light-ink: #263c2c;  /*標題*/
+	--brand-light-ink: #8f5010;  /*標題*/
 	--brand-light-text: #666; /*內文*/
 	--brand-light-meta: #333; /*輔助資訊*/
 	--brand-light-icon: var(--brand-light-meta); /*圖示*/
 
-	--brand-light-main: #3e5d43;   /*淺底上的主色字（標題、選單、分頁等卡片外元素）*/
-	--brand-light-accent: #8b793f; /*淺底上的強調字（hover 等）*/
+	--brand-light-main: #976c14;   /*淺底上的主色字（標題、選單、分頁等卡片外元素）*/
+	--brand-light-accent: #067ea2; /*淺底上的強調字（hover 等）*/
 
 	/* 深底用的字：fill、deep 共用 */
 	--brand-dark-ink: #fff;      /*標題*/
-	--brand-dark-text: #faf7ef;  /*內文*/
+	--brand-dark-text: #fffbf4;  /*內文*/
 	--brand-dark-meta: #fffdf8;  /*輔助資訊*/
 	--brand-dark-icon: var(--brand-dark-meta); /*圖示*/
 
@@ -34,23 +34,23 @@
 	/* paper 白底 */
 	--brand-paper: #fff;
 	--brand-paper-on: var(--brand-light-main);
-	--brand-paper-border: #dce6d3;
+	--brand-paper-border: #fde1a6;
 	--brand-paper-ink: var(--brand-light-ink);
 	--brand-paper-text: var(--brand-light-text);
 	--brand-paper-meta: var(--brand-light-meta);
 	--brand-paper-icon: var(--brand-light-icon);
 
 	/* soft 淡底 */
-	--brand-soft: #faf7ef;
+	--brand-soft: #fffbf4;
 	--brand-soft-on: var(--brand-light-main);
-	--brand-soft-border: #e1e2d7;
+	--brand-soft-border: #fee9bc;
 	--brand-soft-ink: var(--brand-light-ink);
 	--brand-soft-text: var(--brand-light-text);
 	--brand-soft-meta: var(--brand-light-meta);
 	--brand-soft-icon: var(--brand-light-icon);
 
 	/* pale 淡主色底（文章、相簿等雙層卡片） */
-	--brand-pale: #dce6d3;
+	--brand-pale: #fde1a6;
 	--brand-pale-on: var(--brand-light-ink);
 	--brand-pale-border: var(--brand-pale);
 	--brand-pale-ink: var(--brand-light-ink);
@@ -59,7 +59,7 @@
 	--brand-pale-icon: var(--brand-light-icon);
 
 	/* fill 實色底 */
-	--brand-fill: #3e5d43; /*主色配白字對比不足時加深*/
+	--brand-fill: #976c14; /*主色配白字對比不足時加深*/
 	--brand-fill-on: #fff;
 	--brand-fill-border: var(--brand-fill);
 	--brand-fill-ink: var(--brand-dark-ink);
@@ -68,7 +68,7 @@
 	--brand-fill-icon: var(--brand-dark-icon);
 
 	/* deep 深底 */
-	--brand-deep: #263c2c;
+	--brand-deep: #8f5010;
 	--brand-deep-on: #fff;
 	--brand-deep-border: var(--brand-deep);
 	--brand-deep-ink: var(--brand-dark-ink);
@@ -77,26 +77,26 @@
 	--brand-deep-icon: var(--brand-dark-icon);
 
 	/* accent 強調（目前只當按鈕／小區塊用，不給字組） */
-	--brand-accent: #d5b36b;
-	--brand-accent-on: #263c2c;
+	--brand-accent: #0794BF;
+	--brand-accent-on: #2A1705;
 	--brand-accent-border: var(--brand-accent);
 
 
 	/* ==== 4. 非卡片區 ==== */
 	/* 頁首、頁尾依各款設計定色，不跟 --brand 體系 */
-	--page-border-dec: #dce6d3;
+	--page-border-dec: #fde1a6;
 
-	--header-bg: #faf7ef; /*頁首底*/
-	--header-text-rgb: 38,60,44; /*選單字*/
-	--header-main: #3e5d43; /*選單捲軸*/
-	--header-deep: #263c2c; /*下層選單底、標誌外框線*/
-	--header-logo-bg: #dce6d3; /*標誌底圓*/
-	--header-accent: #8b793f; /*選單滑過字*/
+	--header-bg: #FDD341; /*頁首底*/
+	--header-text-rgb: 62,39,17; /*選單字*/
+	--header-main: #FCB421; /*選單捲軸*/
+	--header-deep: #8f5010; /*下層選單底、標誌外框線*/
+	--header-logo-bg: #fde1a6; /*標誌底圓*/
+	--header-accent: #0794BF; /*選單滑過字*/
 
-	--footer-bg: #263c2c; /*頁尾底*/
-	--footer-main: #3e5d43; /*社群圖示底*/
-	--footer-accent: #d5b36b; /*頁尾連結滑過*/
-	--footer-bottom-accent: #d5b36b; /*頁尾底部資訊連結滑過*/
+	--footer-bg: #f27019; /*頁尾底*/
+	--footer-main: #FCB421; /*社群圖示底*/
+	--footer-accent: #0794BF; /*頁尾連結滑過*/
+	--footer-bottom-accent: #0794BF; /*頁尾底部資訊連結滑過*/
 
 }
 

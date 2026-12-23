@@ -49,7 +49,7 @@
 
   【注意】
     - 尚未整合的頁面（新聞內文、生產流程內文、品質保證、牧場設施、隱私權…）會連回原站。
-    - 聯絡我們與如何訂購的 Google 表單放置區：表單做好後，把「嵌入 HTML」的 <iframe> 貼進 class="form-slot" 取代佔位內容。
+    - 聯絡表單送到 contact_mail.php、驗證碼來自 contact.php，都需要 PHP 主機才能運作。
   ================================================================
 -->
 <html lang="zh-Hant-TW">
@@ -113,284 +113,6 @@
   <style>
     .skip-link { position: absolute; left: -9999px; top: 0; z-index: 10000; padding: .5em 1em; background: #fff; color: #000; }
     .skip-link:focus { left: 0; }
-    /* ===== 首頁（新版設計）===== */
-    .hm { --hm-green:#3e5d43; --hm-dark:#263c2c; --hm-cream:#faf7ef; --hm-sage:#dce6d3; --hm-gold:#d5b36b; --hm-ink:#2c392e; --hm-muted:#687267; --hm-line:#e1e2d7;
-          background: var(--hm-cream); color: var(--hm-ink); line-height: 1.7; font-family: "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
-    .hm *, .hm *::before, .hm *::after { box-sizing: border-box; }
-    .hm a { color: inherit; text-decoration: none; }
-    .hm img { display: block; max-width: 100%; }
-    .hm-wrap { width: min(1160px, 92%); margin: 0 auto; }
-    .hm-sec { padding: 64px 0; }
-    .hm-eyebrow { font-size: 12px; letter-spacing: 3px; font-weight: 700; color: var(--hm-green); text-transform: uppercase; }
-    .hm-btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 11px 24px; font-weight: 700; border: 1px solid var(--hm-green); transition: background .2s, color .2s; }
-    .hm-btn-primary { background: var(--hm-green); color: #fff !important; }
-    .hm-btn-primary:hover { background: #2c4831; }
-    .hm-btn-ghost { background: transparent; color: var(--hm-green) !important; }
-    .hm-btn-ghost:hover { background: var(--hm-green); color: #fff !important; }
-    .hm a:focus-visible, .hm button:focus-visible, .hm select:focus-visible { outline: 3px solid #b88f3a; outline-offset: 3px; }
-    /* Hero */
-    .hm-hero { margin-top: 28px; display: grid; grid-template-columns: 1.05fr 1fr; min-height: 480px; border-radius: 25px; overflow: hidden; background: #eeeadd; }
-    .hm-hero-text { padding: 60px 52px; align-self: center; }
-    .hm-hero h1 { font-family: "Noto Serif TC","Songti TC","PMingLiU",serif; font-size: clamp(38px, 5vw, 64px); line-height: 1.28; letter-spacing: 3px; margin: 16px 0 20px; color: var(--hm-dark); font-weight: 700; }
-    .hm-hero h1 em { font-style: normal; color: var(--hm-green); }
-    .hm-hero p { color: #596458; font-size: 17px; margin: 0 0 28px; }
-    .hm-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hm-hero-art { position: relative; background: radial-gradient(circle at 50% 70%, #fff 0, #f4f1e6 45%, #e6e0cc 100%); display: flex; align-items: flex-end; justify-content: center; gap: 4%; padding: 40px 6% 0; }
-    .hm-hero-art::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: 0; height: 18%; background: linear-gradient(transparent, rgba(62,93,67,.10)); border-radius: 50% 50% 0 0; }
-    .hm-hero-art img { width: 27%; height: auto; filter: drop-shadow(0 18px 18px rgba(38,60,44,.18)); position: relative; z-index: 1; }
-    .hm-hero-art img:nth-child(2) { width: 32%; }
-    /* 價值列 */
-    .hm-values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 34px 0; border-bottom: 1px solid var(--hm-line); text-align: center; }
-    .hm-values b { display: block; font-size: 18px; color: var(--hm-dark); }
-    .hm-values small { color: var(--hm-muted); font-size: 14px; }
-    .hm-values .hm-num { display: block; font-family: "Noto Serif TC",serif; font-size: 30px; font-weight: 700; color: var(--hm-green); line-height: 1.2; margin-bottom: 4px; }
-    /* 區塊標題 */
-    .hm-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 26px; }
-    .hm-head h2 { font-size: 32px; margin: 5px 0 0; letter-spacing: 2px; color: var(--hm-dark); font-weight: 700; }
-    .hm-head p { margin: 5px 0 0; color: var(--hm-muted); }
-    .hm-more { color: var(--hm-green) !important; font-weight: 700; white-space: nowrap; border-bottom: 1px solid currentColor; }
-    /* 產品 */
-    .hm-filters { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
-    .hm-filter { padding: 8px 18px; border: 1px solid var(--hm-line); background: #fff; border-radius: 99px; color: var(--hm-green); font-weight: 600; cursor: pointer; }
-    .hm-filter[aria-pressed="true"] { background: var(--hm-green); color: #fff; border-color: var(--hm-green); }
-    .hm-products { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-    .hm-product { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--hm-line); border-radius: 20px; overflow: hidden; transition: border-color .2s, transform .2s, box-shadow .2s; }
-    .hm-product:hover { border-color: var(--hm-green); transform: translateY(-3px); box-shadow: 0 10px 24px rgba(38,60,44,.08); }
-    .hm-product-img { height: 230px; overflow: hidden; background: linear-gradient(#fbfaf5, #f1eee3); display: flex; align-items: center; justify-content: center; padding: 18px; }
-    .hm-product-img img { height: 194px !important; width: auto !important; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; }
-    .hm-product-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
-    .hm-tag { align-self: flex-start; font-size: 12px; background: var(--hm-sage); color: var(--hm-green); padding: 3px 11px; border-radius: 50px; font-weight: 600; }
-    .hm-product h3 { margin: 9px 0 4px; font-size: 19px; color: var(--hm-ink); font-weight: 700; }
-    .hm-product p { margin: 0 0 14px; font-size: 14px; color: var(--hm-muted); flex: 1; }
-    .hm-pricebar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .hm-price { font-size: 21px; font-weight: 800; color: var(--hm-ink); }
-    .hm-price small { font-size: 12px; font-weight: 400; color: var(--hm-muted); }
-    .hm-go { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--hm-green); color: #fff; font-size: 18px; }
-    .hm-product:hover .hm-go { background: var(--hm-dark); }
-    .hm-fine { font-size: 13px; color: var(--hm-muted); margin-top: 16px; }
-    /* 故事 */
-    .hm-story { background: #e7ebdd; }
-    .hm-storygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-    .hm-storyphoto { width: 100% !important; height: 340px !important; object-fit: cover; border-radius: 20px; }
-    .hm-story h2 { font-size: 34px; line-height: 1.4; margin: 10px 0; color: var(--hm-dark); font-weight: 700; }
-    .hm-story p { color: #526052; margin: 0 0 18px; }
-    .hm-certs { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-    .hm-certs li { background: #fff; border: 1px solid #cfd8c6; color: var(--hm-green); border-radius: 8px; padding: 4px 12px; font-size: 13px; font-weight: 700; }
-    /* 最新消息 */
-    .hm-news { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .hm-newscard { display: block; height: 100%; background: #fff; border: 1px solid var(--hm-line); border-radius: 18px; overflow: hidden; transition: border-color .2s; }
-    .hm-newscard:hover { border-color: var(--hm-green); }
-    .hm-newscard img { width: 100% !important; height: 190px !important; object-fit: cover; }
-    .hm-newscard div { padding: 18px; }
-    .hm-newscard time { font-size: 13px; color: var(--hm-muted); margin-left: 8px; }
-    .hm-newscard h3 { margin: 8px 0 6px; font-size: 18px; line-height: 1.5; color: var(--hm-ink); font-weight: 700; }
-    .hm-newscard small { color: var(--hm-green); font-weight: 600; }
-    /* 生產流程 */
-    .hm-process { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .hm-proc { padding: 28px; border-radius: 18px; background: #e9e2ca; }
-    .hm-proc:nth-child(2) { background: var(--hm-sage); }
-    .hm-proc h3 { font-size: 23px; margin: 8px 0; color: var(--hm-dark); font-weight: 700; }
-    .hm-proc p { margin: 0 0 16px; color: #4f5a4f; }
-    /* 如何訂購 */
-    .hm-order { background: var(--hm-dark); color: #fff; }
-    .hm-order .hm-eyebrow, .hm-order .hm-head p { color: #cbd8c4; }
-    .hm-order .hm-head h2 { color: #fff; }
-    .hm-ways { list-style: none; margin: 32px 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .hm-way { border: 1px solid #ffffff35; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 6px; }
-    .hm-way > span { color: #e4c686; font-size: 26px; font-weight: 800; }
-    .hm-way b { font-size: 18px; }
-    .hm-way small { color: #d5dfd1; flex: 1; }
-    .hm-way-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .hm-way-links a { border-radius: 99px; padding: 7px 16px; font-weight: 700; font-size: 14px; background: #fff; color: var(--hm-dark) !important; }
-    .hm-way-links a:hover { background: #e2c47c; }
-    .hm-lookup { background: #ffffff10; border-radius: 16px; padding: 22px; display: grid; grid-template-columns: 1fr 2fr; gap: 18px; align-items: start; }
-    .hm-lookup label { font-size: 14px; display: block; }
-    .hm-lookup select { display: block; width: 100%; margin-top: 6px; height: 44px; padding: 0 10px; border: 1px solid #ccc; border-radius: 8px; background: #fff; color: #283a2d; }
-    .hm-result { min-height: 72px; border-radius: 12px; background: #ffffff0d; padding: 14px 18px; color: #f0d99d; }
-    .hm-result ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 18px; }
-    .hm-result li { color: #fff; }
-    .hm-result a { color: #f0d99d !important; font-weight: 700; }
-    @media (max-width: 991px) {
-      .hm-products { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (max-width: 800px) {
-      .hm-sec { padding: 44px 0; }
-      .hm-hero { grid-template-columns: 1fr; margin-top: 14px; }
-      .hm-hero-text { padding: 34px 26px; }
-      .hm-hero-art { min-height: 280px; order: -1; }
-      .hm-values { grid-template-columns: repeat(2, 1fr); row-gap: 22px; }
-      .hm-products { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-      .hm-product-img { height: 190px; }
-      .hm-product-img img { height: 154px !important; }
-      .hm-price small { display: block; }
-      .hm-br { display: none; }
-      .hm-product-body { padding: 14px; }
-      .hm-product h3 { font-size: 17px; }
-      .hm-price { font-size: 18px; }
-      .hm-storygrid, .hm-process { grid-template-columns: 1fr; gap: 22px; }
-      .hm-storyphoto { height: 230px; }
-      .hm-news { grid-template-columns: 1fr; }
-      .hm-ways { grid-template-columns: 1fr; }
-      .hm-lookup { grid-template-columns: 1fr; }
-      .hm-head h2 { font-size: 27px; }
-      .hm-story h2 { font-size: 28px; }
-    }
-    @media (max-width: 430px) {
-      .hm-hero h1 { font-size: 38px; }
-      .hm-head { flex-direction: column; align-items: flex-start; }
-    }
-    /* ===== 內頁（原型風格）===== */
-    .hm-page { padding-bottom: 20px; }
-    .hm-pagehead { padding: 34px 0 30px; border-bottom: 1px solid var(--hm-line); margin-bottom: 8px; }
-    .hm-crumb { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--hm-muted); }
-    .hm-crumb li + li::before { content: "/"; margin-right: 6px; color: #b9bdb0; }
-    .hm-crumb a:hover { color: var(--hm-green); }
-    .hm-crumb [aria-current] { color: var(--hm-green); font-weight: 600; }
-    .hm-pagehead h1 { font-family: "Noto Serif TC","Songti TC","PMingLiU",serif; font-size: clamp(32px, 4vw, 46px); letter-spacing: 3px; margin: 10px 0 8px; color: var(--hm-dark); font-weight: 700; line-height: 1.3; }
-    .hm-pagehead p { margin: 0; color: var(--hm-muted); font-size: 17px; }
-    .hm-sub { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-    .hm-sub a { padding: 7px 18px; border: 1px solid var(--hm-line); background: #fff; border-radius: 99px; color: var(--hm-green); font-weight: 600; font-size: 14px; }
-    .hm-sub a[aria-current] { background: var(--hm-green); border-color: var(--hm-green); color: #fff; }
-    .hm-sub a:hover { border-color: var(--hm-green); }
-    .hm-card { background: #fff; border: 1px solid var(--hm-line); border-radius: 20px; padding: 28px; }
-    .hm-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-    .hm-grid3 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .hm-grid4 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .hm-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--hm-sage); color: var(--hm-green); font-size: 21px; font-weight: 700; margin-bottom: 12px; }
-    .hm-feature h3 { margin: 0 0 6px; font-size: 18px; color: var(--hm-dark); font-weight: 700; }
-    .hm-feature p { margin: 0; color: var(--hm-muted); font-size: 15px; }
-    /* 時間軸 */
-    .hm-timeline { list-style: none; margin: 0; padding: 0 0 0 28px; position: relative; display: grid; gap: 14px; }
-    .hm-timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--hm-sage); }
-    .hm-timeline li { position: relative; background: #fff; border: 1px solid var(--hm-line); border-radius: 14px; padding: 14px 18px; display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: baseline; }
-    .hm-timeline li::before { content: ""; position: absolute; left: -27px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid var(--hm-green); }
-    .hm-timeline li.is-cert::before { background: var(--hm-gold); border-color: var(--hm-gold); }
-    .hm-timeline time { font-weight: 800; color: var(--hm-green); font-size: 15px; white-space: nowrap; }
-    .hm-timeline p { margin: 0; color: #4f5a4f; }
-    /* 文章卡（可展開） */
-    .hm-journal { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; }
-    .hm-jcard { background: #fff; border: 1px solid var(--hm-line); border-radius: 20px; overflow: hidden; }
-    .hm-jcard-img { height: 170px; background: linear-gradient(#fbfaf5, #eae6d6); display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .hm-jcard-img img.cover { width: 100% !important; height: 100% !important; object-fit: cover; }
-    .hm-jcard-img img.bottle { height: 150px !important; width: auto !important; mix-blend-mode: multiply; }
-    .hm-jcard details { padding: 18px 20px 20px; }
-    .hm-jcard summary { list-style: none; cursor: pointer; }
-    .hm-jcard summary::-webkit-details-marker { display: none; }
-    .hm-jcard h3 { margin: 9px 0 6px; font-size: 19px; color: var(--hm-ink); font-weight: 700; }
-    .hm-jcard summary small { color: var(--hm-green); font-weight: 700; }
-    .hm-jcard details[open] summary small::after { content: "（收合）"; }
-    .hm-jcard details p { margin: 12px 0 0; color: #4f5a4f; font-size: 15px; }
-    /* 數字亮點 */
-    .hm-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .hm-stats li { background: var(--hm-sage); border-radius: 18px; padding: 22px; }
-    .hm-stats b { display: block; font-family: "Noto Serif TC",serif; font-size: 34px; color: var(--hm-green); line-height: 1.2; }
-    .hm-stats span { color: #4f5a4f; font-size: 15px; }
-    .hm-prose p { color: #4f5a4f; margin: 0 0 14px; }
-    .hm-note { font-size: 13px; color: var(--hm-muted); }
-    .hm-table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--hm-line); background: #fff; }
-    .hm-table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 460px; }
-    .hm-table th, .hm-table td { padding: 10px 16px; text-align: center; border-bottom: 1px solid var(--hm-line); }
-    .hm-table thead th { background: var(--hm-green); color: #fff; font-weight: 700; }
-    .hm-table tbody th { text-align: left; color: var(--hm-ink); font-weight: 600; }
-    .hm-table td:nth-child(2) { background: #f1f5ec; color: var(--hm-green); font-weight: 700; }
-    .hm-table tbody tr:last-child th, .hm-table tbody tr:last-child td { border-bottom: 0; }
-    /* 活動 */
-    .hm-event { background: #fff; border: 1px solid var(--hm-line); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 6px; }
-    .hm-event h3 { margin: 6px 0 0; font-size: 22px; color: var(--hm-dark); font-weight: 700; }
-    .hm-event p { margin: 0; color: #4f5a4f; }
-    .hm-tag-soon { background: #f3e7c6; color: #7a6223; }
-    /* 步驟 */
-    .hm-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: s; }
-    .hm-steps li { background: #fff; border: 1px solid var(--hm-line); border-radius: 18px; padding: 22px; position: relative; }
-    .hm-steps li > span { display: block; font-size: 28px; font-weight: 800; color: var(--hm-gold); line-height: 1; margin-bottom: 10px; }
-    .hm-steps b { display: block; font-size: 18px; color: var(--hm-dark); }
-    .hm-steps small { color: var(--hm-muted); font-size: 14px; }
-    .hm-steps li:not(:last-child)::after { content: "→"; position: absolute; right: -13px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--hm-green); color: #fff; font-size: 13px; z-index: 1; }
-    /* 三合一 */
-    .hm-trio { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .hm-trio li { border-radius: 20px; padding: 28px; background: #e9e2ca; }
-    .hm-trio li:nth-child(2) { background: var(--hm-sage); }
-    .hm-trio li:nth-child(3) { background: #e4e9e0; }
-    .hm-trio .big { font-family: "Noto Serif TC",serif; font-size: 44px; font-weight: 700; color: var(--hm-green); line-height: 1; }
-    .hm-trio h3 { margin: 12px 0 6px; font-size: 20px; color: var(--hm-dark); font-weight: 700; }
-    .hm-trio p { margin: 0; color: #4f5a4f; }
-    .hm-linkcard { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: #fff; border: 1px solid var(--hm-line); border-radius: 18px; padding: 22px 24px; transition: border-color .2s; }
-    .hm-linkcard:hover { border-color: var(--hm-green); }
-    .hm-linkcard h3 { margin: 6px 0 0; font-size: 20px; color: var(--hm-ink); font-weight: 700; }
-    /* CTA */
-    .hm-cta { background: var(--hm-dark); color: #fff; border-radius: 24px; padding: 34px 38px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
-    .hm-cta h2 { margin: 0 0 4px; font-size: 26px; color: #fff; font-weight: 700; }
-    .hm-cta p { margin: 0; color: #cbd8c4; }
-    .hm-cta .hm-btn-primary { background: #fff; color: var(--hm-dark) !important; border-color: #fff; }
-    .hm-cta .hm-btn-primary:hover { background: #e2c47c; border-color: #e2c47c; }
-    /* 聯絡 */
-    .hm-contact { display: grid; grid-template-columns: 1fr 1.4fr; gap: 26px; align-items: start; }
-    .hm-info { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    .hm-info li { background: #fff; border: 1px solid var(--hm-line); border-radius: 16px; padding: 16px 20px; display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: center; }
-    .hm-info .hm-icon { margin: 0; }
-    .hm-info small { display: block; color: var(--hm-muted); font-size: 13px; }
-    .hm-info b, .hm-info a { color: var(--hm-ink); font-size: 17px; font-weight: 700; word-break: break-all; }
-    .hm-info a:hover { color: var(--hm-green); }
-    .hm-form .secbox_bg, .hm-form .container { padding: 0 !important; background: none !important; width: auto !important; max-width: none !important; }
-    .hm-form input[type=text], .hm-form input[type=tel], .hm-form input[type=email], .hm-form textarea { border-radius: 10px !important; border: 1px solid var(--hm-line) !important; background: #fbfaf6 !important; }
-    .hm-form button[type=submit], .hm-form .btn { border-radius: 99px !important; background: var(--hm-green) !important; border-color: var(--hm-green) !important; color: #fff !important; }
-    .hm-section-title { font-size: 26px; margin: 0 0 18px; color: var(--hm-dark); font-weight: 700; letter-spacing: 1px; }
-    .hm-light { background: #fff; }
-    @media (max-width: 991px) {
-      .hm-grid4, .hm-steps { grid-template-columns: repeat(2, 1fr); }
-      .hm-steps li:nth-child(2)::after { display: none; }
-      .hm-journal, .hm-grid3 { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 800px) {
-      .hm-grid2, .hm-contact, .hm-trio, .hm-stats { grid-template-columns: 1fr; }
-      .hm-journal, .hm-grid3 { grid-template-columns: 1fr; }
-      .hm-timeline li { grid-template-columns: 1fr; gap: 2px; }
-      .hm-steps li:not(:last-child)::after { display: none; }
-      .hm-storyphoto { height: 230px !important; }
-      .hm-cta { padding: 26px; }
-    }
-    @media (max-width: 430px) {
-      .hm-grid4, .hm-steps { grid-template-columns: 1fr; }
-    }
-    /* 如何訂購：沿用的區塊調整 */
-    .hm .shop-card, .hm .shop-card:hover { color: #fff; }
-    .hm .shop-btn { color: #263c2c; }
-    .hm .hm-orderhub { max-width: none; margin: 0; }
-    .hm .order-block { border-radius: 20px; border-color: var(--hm-line); border-top-color: var(--hm-green); }
-    .hm .hm-dealers .card_location { background: #fff; border: 1px solid var(--hm-line) !important; border-radius: 20px; overflow: hidden; box-shadow: none !important; transform: none !important; }
-    .hm .hm-dealers .card_location::before, .hm .hm-dealers .card_location::after { display: none !important; }
-    .hm .hm-dealers .card-name a { color: var(--hm-dark); }
-    /* 首頁導覽卡 */
-    .hm-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .hm-tile { position: relative; display: flex; flex-direction: column; gap: 4px; height: 100%; background: #fff; border: 1px solid var(--hm-line); border-radius: 20px; padding: 24px 76px 24px 26px; transition: border-color .2s, transform .2s; }
-    .hm-tile:hover { border-color: var(--hm-green); transform: translateY(-3px); }
-    .hm-tile b { font-size: 21px; color: var(--hm-dark); }
-    .hm-tile small { color: var(--hm-muted); font-size: 14px; }
-    .hm-tile .hm-go { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); }
-    @media (max-width: 991px) { .hm-tiles { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) { .hm-tiles { grid-template-columns: 1fr; } }
-    /* 如何訂購：三種方式 */
-    .lo-ways { align-items: stretch; }
-    .lo-way { display: flex; flex-direction: column; gap: 8px; }
-    .lo-way h3 { margin: 4px 0 0; font-size: 22px; color: var(--hm-dark); font-weight: 700; }
-    .lo-way > p { margin: 0; color: #4f5a4f; }
-    .lo-facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 6px 0 4px; padding: 12px 14px; background: var(--hm-cream); border-radius: 12px; font-size: 14px; }
-    .lo-facts dt { color: var(--hm-muted); margin: 0; }
-    .lo-facts dd { margin: 0; color: var(--hm-ink); font-weight: 600; }
-    .lo-way .shop-list { grid-template-columns: 1fr; gap: 10px; margin-top: 4px; }
-    .lo-way .shop-card { padding: 14px 18px; }
-    .lo-alert { margin: 4px 0 0; padding: 10px 14px; border-radius: 12px; background: #f6edd3; color: #5f4b17; font-size: 14px; }
-    .lo-alert b { display: block; }
-    .lo-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
-    .hm .form-slot { min-height: 280px; border: 2px dashed var(--hm-green); border-radius: 20px; background: #fff; display: grid; place-items: center; overflow: hidden; }
-    .hm .form-slot iframe { width: 100%; min-height: 900px; border: 0; display: block; }
-    .hm .slot-placeholder { display: grid; gap: 6px; text-align: center; color: var(--hm-dark); padding: 24px; }
-    .hm .slot-placeholder strong { font-size: 1.3rem; }
-    .hm .slot-tag { justify-self: center; font-size: .8rem; letter-spacing: .1em; border: 1px solid currentColor; border-radius: 99px; padding: 2px 12px; }
-    .hm-result .hm-none { color: #fff; }
-    .hm-result .hm-none a { margin-right: 10px; }
-    .hm-dealers .card-name .card-name-text { color: var(--hm-dark); }
-    .banner-container { display: none; }
     .detailbox.editor { font-size: 18px; }
     .detailbox.editor .about-heading { margin: 0 0 1rem; }
     .detailbox.editor .about-heading img { display: block; max-width: 100%; height: auto; }
@@ -415,7 +137,7 @@
     .loc-item dd { margin: 0; }
     /* ===== 線上訂購區 ===== */
     .order-hub { display: grid; gap: 28px; margin: 0 auto 64px; max-width: 1100px; }
-    .order-block { background: #fff; border: 1px solid var(--brand-paper-border, #fde1a6); border-top: 6px solid var(--brand-main, #FCB421); border-radius: 10px; padding: 28px 32px; box-shadow: 0 4px 14px rgba(38,60,44,.08); }
+    .order-block { background: #fff; border: 1px solid var(--brand-paper-border, #fde1a6); border-top: 6px solid var(--brand-main, #FCB421); border-radius: 10px; padding: 28px 32px; box-shadow: 0 4px 14px rgba(151,108,20,.08); }
     .order-title { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 6px; font-size: 1.35rem; color: var(--brand-light-main, #976c14); }
     .order-no { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand-light-main, #976c14); color: #fff; font-size: 1rem; flex: none; }
     .order-lead { margin: 0 0 20px 46px; color: #666; }
@@ -429,7 +151,7 @@
     .shop-btn { justify-self: start; margin-top: 10px; background: #fff; color: #333; font-weight: 700; padding: 6px 16px; border-radius: 99px; font-size: .95rem; }
     .form-slot { min-height: 320px; border: 2px dashed var(--brand-main, #FCB421); border-radius: 10px; background: var(--brand-soft, #fffbf4); display: grid; place-items: center; overflow: hidden; }
     .form-slot iframe { width: 100%; min-height: 900px; border: 0; display: block; }
-    .slot-placeholder { display: grid; gap: 6px; text-align: center; color: var(--brand-light-ink, #263c2c); padding: 24px; }
+    .slot-placeholder { display: grid; gap: 6px; text-align: center; color: #8f5010; padding: 24px; }
     .slot-placeholder strong { font-size: 1.4rem; }
     .slot-tag { justify-self: center; font-size: .8rem; letter-spacing: .1em; border: 1px solid currentColor; border-radius: 99px; padding: 2px 12px; }
     .dealer-heading { margin-bottom: 32px; }
@@ -649,398 +371,770 @@
 
     <!-- ────────── 頁面：首頁（#/） ────────── -->
     <section class="page-view" data-route="home" data-menu="index" data-title="高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="高屏羊乳擁有 97 個社員牧場，乳源充足，為南台灣最大羊乳集散中心。畜、產、銷三合一一貫作業，品質百分百經得起檢驗；純鮮羊乳絕不添加黏稠劑、防腐劑與人工甘味料，絕非保久乳。" hidden>
-        <!-- ===== 首頁（新版設計） ===== -->
-        <div class="hm">
-          <div class="hm-wrap">
-            <!-- Hero -->
-            <div class="hm-hero">
-              <div class="hm-hero-text">
-                <div class="hm-eyebrow">Local · Fresh · Everyday</div>
-                <h1>今天，<br><em>有點羊不一樣。</em></h1>
-                <p>97 個社員牧場、南台灣最大羊乳集散中心，<br class="hm-br">每天把新鮮羊乳送進你的日常。</p>
-                <div class="hm-actions">
-                  <a href="#/product" class="hm-btn hm-btn-primary">探索產品　→</a>
-                  <a href="#/location" class="hm-btn hm-btn-ghost">如何訂購</a>
+      <div class="main_inner">
+        <div class="secwrap secwrap_idx">
+          <div class="secwrap_idxsub">
+
+            <!-- 最新消息 -->
+            <section id="secbox_idx_news" class="secbox secbox_idx" aria-labelledby="news-heading">
+              <div class="secbox_bg">
+                <div class="container">
+                  <div class="secbox_inner">
+
+                    <div class="itembox_sectop">
+                      <div class="heading heading_sec">
+                        <h2 id="news-heading" class="heading-text">最新消息</h2>
+                        <span class="heading-subtext">News</span>
+                      </div>
+                    </div>
+
+                    <div class="secbox_main">
+                      <ul class="row row-cols-lg-2">
+
+                        <li>
+                          <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                            <div class="row g-3 g-lg-4 align-center">
+                              <div class="col-lg-4">
+                                <div class="card-photo">
+                                  <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=14962" tabindex="-1" aria-hidden="true">
+                                    <div class="item-fitimg">
+                                      <img src="altimg.png" alt="" width="800" height="800" loading="lazy" class="fitimg">
+                                    </div>
+                                    <div class="card-mask"></div>
+                                  </a>
+                                </div>
+                              </div>
+                              <div class="col-lg-8">
+                                <div class="card-body">
+                                  <h3 class="card-name">
+                                    <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=14962"><span class="card-name-text">防疫期㊕溫暖情疫❣❣</span></a>
+                                  </h3>
+                                  <div class="card-date">
+                                    <span class="iconsvg icon-date" aria-hidden="true"></span>
+                                    <time class="card-date-text" datetime="2022-02-17">2022-02-17</time>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </article>
+                        </li>
+
+                        <li>
+                          <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                            <div class="row g-3 g-lg-4 align-center">
+                              <div class="col-lg-4">
+                                <div class="card-photo">
+                                  <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=6001" tabindex="-1" aria-hidden="true">
+                                    <div class="item-fitimg">
+                                      <img src="news-6001.jpg" alt="" width="1024" height="578" loading="lazy" class="fitimg">
+                                    </div>
+                                    <div class="card-mask"></div>
+                                  </a>
+                                </div>
+                              </div>
+                              <div class="col-lg-8">
+                                <div class="card-body">
+                                  <h3 class="card-name">
+                                    <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=6001"><span class="card-name-text">牧場產品紀實</span></a>
+                                  </h3>
+                                  <div class="card-date">
+                                    <span class="iconsvg icon-date" aria-hidden="true"></span>
+                                    <time class="card-date-text" datetime="2021-04-15">2021-04-15</time>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </article>
+                        </li>
+
+                        <li>
+                          <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                            <div class="row g-3 g-lg-4 align-center">
+                              <div class="col-lg-4">
+                                <div class="card-photo">
+                                  <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=7294" tabindex="-1" aria-hidden="true">
+                                    <div class="item-fitimg">
+                                      <img src="news-7294.jpg" alt="" width="1024" height="768" loading="lazy" class="fitimg">
+                                    </div>
+                                    <div class="card-mask"></div>
+                                  </a>
+                                </div>
+                              </div>
+                              <div class="col-lg-8">
+                                <div class="card-body">
+                                  <h3 class="card-name">
+                                    <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=7294"><span class="card-name-text">你守護病人，我們守護你</span></a>
+                                  </h3>
+                                  <div class="card-date">
+                                    <span class="iconsvg icon-date" aria-hidden="true"></span>
+                                    <time class="card-date-text" datetime="2021-07-06">2021-07-06</time>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </article>
+                        </li>
+
+                        <li>
+                          <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                            <div class="row g-3 g-lg-4 align-center">
+                              <div class="col-lg-4">
+                                <div class="card-photo">
+                                  <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4269" tabindex="-1" aria-hidden="true">
+                                    <div class="item-fitimg">
+                                      <img src="news-4269.jpg" alt="" width="1024" height="768" loading="lazy" class="fitimg">
+                                    </div>
+                                    <div class="card-mask"></div>
+                                  </a>
+                                </div>
+                              </div>
+                              <div class="col-lg-8">
+                                <div class="card-body">
+                                  <h3 class="card-name">
+                                    <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4269"><span class="card-name-text">103年度生乳品質表現優良，於社員大會獲理事主席頒獎表揚</span></a>
+                                  </h3>
+                                  <div class="card-date">
+                                    <span class="iconsvg icon-date" aria-hidden="true"></span>
+                                    <time class="card-date-text" datetime="2015-02-02">2015-02-02</time>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </article>
+                        </li>
+
+                      </ul>
+
+                      <div class="btnbar btnbar_idxmore">
+                        <a href="#/news" class="btn btn_idxmore">
+                          <span class="btn-text">更多最新消息</span>
+                          <span class="iconsvg icon-go" aria-hidden="true"></span>
+                        </a>
+                      </div>
+                    </div>
+
+                  </div>
                 </div>
               </div>
-              <div class="hm-hero-art" aria-hidden="true">
-                <img src="product-25210.png" alt="" width="504" height="1024">
-                <img src="product-25205.png" alt="" width="504" height="1024">
-                <img src="product-25211.png" alt="" width="504" height="1024">
-              </div>
-            </div>
+            </section>
 
-            <!-- 價值列 -->
-            <ul class="hm-values" style="list-style:none;margin:0;padding-left:0">
-              <li><span class="hm-num">⌖</span><b>在地乳源</b><small>97 個社員牧場，支持台灣羊農</small></li>
-              <li><span class="hm-num">♧</span><b>新鮮直送</b><small>從牧場到日常，絕非保久乳</small></li>
-              <li><span class="hm-num">✓</span><b>安心品質</b><small>GMP・HACCP・ISO 22000</small></li>
-              <li><span class="hm-num">♡</span><b>健康日常</b><small>不添加黏稠劑、防腐劑</small></li>
-            </ul>
+            <!-- 生產流程 -->
+            <section id="secbox_idx_article" class="secbox secbox_idx" aria-labelledby="article-heading">
+              <div class="secbox_bg">
+                <div class="container">
+                  <div class="secbox_inner">
+
+                    <div class="itembox_sectop">
+                      <div class="heading heading_sec">
+                        <h2 id="article-heading" class="heading-text">生產流程</h2>
+                        <span class="heading-subtext">Process</span>
+                      </div>
+                    </div>
+
+                    <div class="secbox_main">
+                      <ul class="row row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
+
+                        <li>
+                          <article class="card card_post clr_pale frm_frame eft_shift eft_symbolinfo img-43 img-cover">
+                            <div class="row g-3 align-center">
+                              <div class="col-4 col-lg-12">
+                                <div class="card-photo">
+                                  <a href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1947&amp;lang=TS" tabindex="-1" aria-hidden="true">
+                                    <div class="item-fitimg">
+                                      <img src="altimg.png" alt="" width="800" height="800" loading="lazy" class="fitimg">
+                                    </div>
+                                    <div class="card-mask"></div>
+                                  </a>
+                                </div>
+                              </div>
+                              <div class="col-8 col-lg-12">
+                                <div class="card-body">
+                                  <h3 class="card-name">
+                                    <a href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1947&amp;lang=TS"><span class="card-name-text">品管檢測</span></a>
+                                  </h3>
+                                </div>
+                              </div>
+                            </div>
+                          </article>
+                        </li>
+
+                        <li>
+                          <article class="card card_post clr_pale frm_frame eft_shift eft_symbolinfo img-43 img-cover">
+                            <div class="row g-3 align-center">
+                              <div class="col-4 col-lg-12">
+                                <div class="card-photo">
+                                  <a href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1946&amp;lang=TS" tabindex="-1" aria-hidden="true">
+                                    <div class="item-fitimg">
+                                      <img src="altimg.png" alt="" width="800" height="800" loading="lazy" class="fitimg">
+                                    </div>
+                                    <div class="card-mask"></div>
+                                  </a>
+                                </div>
+                              </div>
+                              <div class="col-8 col-lg-12">
+                                <div class="card-body">
+                                  <h3 class="card-name">
+                                    <a href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1946&amp;lang=TS"><span class="card-name-text">生產流程</span></a>
+                                  </h3>
+                                </div>
+                              </div>
+                            </div>
+                          </article>
+                        </li>
+
+                      </ul>
+
+                      <div class="btnbar btnbar_idxmore">
+                        <a href="#/article" class="btn btn_idxmore">
+                          <span class="btn-text">更多生產流程</span>
+                          <span class="iconsvg icon-go" aria-hidden="true"></span>
+                        </a>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </section>
+
           </div>
-          <section class="hm-sec hm-wrap" aria-label="網站導覽">
-            <ul class="hm-tiles">
-              <li><a class="hm-tile" href="#/about"><span class="hm-eyebrow">About</span><b>關於我們</b><small>合作社沿革、品牌故事與羊乳知識。</small><span class="hm-go" aria-hidden="true">→</span></a></li>
-              <li><a class="hm-tile" href="#/product"><span class="hm-eyebrow">Our Milk</span><b>產品介紹</b><small>羊乳、鮮牛乳與優酪乳系列。</small><span class="hm-go" aria-hidden="true">→</span></a></li>
-              <li><a class="hm-tile" href="#/news"><span class="hm-eyebrow">News</span><b>最新消息</b><small>品牌活動與最新公告。</small><span class="hm-go" aria-hidden="true">→</span></a></li>
-              <li><a class="hm-tile" href="#/article"><span class="hm-eyebrow">Process</span><b>生產流程</b><small>畜、產、銷三合一一貫作業。</small><span class="hm-go" aria-hidden="true">→</span></a></li>
-              <li><a class="hm-tile" href="#/location"><span class="hm-eyebrow">How to Order</span><b>如何訂購</b><small>網路商城、線上表單與全台經銷商。</small><span class="hm-go" aria-hidden="true">→</span></a></li>
-              <li><a class="hm-tile" href="#/contact"><span class="hm-eyebrow">Contact</span><b>聯絡我們</b><small>電話、LINE 與線上諮詢表單。</small><span class="hm-go" aria-hidden="true">→</span></a></li>
-            </ul>
-          </section>
         </div>
+      </div>
     </section>
 
     <!-- ────────── 頁面：關於我們／公司簡介（#/about） ────────── -->
     <section class="page-view" data-route="about" data-menu="about" data-title="公司簡介-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="高屏羊乳運銷合作社沿革：民國八十年發起成立，八十三年正式營運，社員遍及南台灣七縣市共 97 個牧場；歷年通過 GMP、HACCP、ISO 22000 認證並獲多項消費者肯定。" hidden>
-        <div class="hm hm-page">
-          <div class="hm-pagehead">
-            <div class="hm-wrap">
-              <ol class="hm-crumb" aria-label="導覽路徑"><li><a href="#/">首頁</a></li><li><a href="#/about">關於我們</a></li><li aria-current="page">公司簡介</li></ol>
-              <div class="hm-eyebrow">About Us</div>
-              <h1>公司簡介</h1>
-              <p>以合作社與在地羊農為基礎，重視乳源、品質與新鮮。</p>
-              <nav class="hm-sub" aria-label="關於我們"><a href="#/about" aria-current="page">公司簡介</a><a href="#/goatmilk">羊乳真好</a><a href="https://www.gau-pyng.com.tw/about.php?new_sn=1820">品質保證</a><a href="https://www.gau-pyng.com.tw/about.php?new_sn=1821">牧場設施</a></nav>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">關於我們</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/about">關於我們</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">公司簡介</li>
+                </ol>
+              </nav>
             </div>
           </div>
-          <section class="hm-sec hm-story" aria-labelledby="ab-story">
-            <div class="hm-wrap hm-storygrid">
-              <img class="hm-storyphoto" src="news-6001.jpg" alt="高屏羊乳牧場與產品" width="1024" height="578" loading="lazy">
-              <div>
-                <div class="hm-eyebrow">Rooted in Taiwan</div>
-                <h2 id="ab-story">從在地牧場出發，<br>陪伴每一個日常。</h2>
-                <p>高屏羊乳運銷合作社以在地羊乳產業為發展基礎，民國八十年由高雄、屏東的羊農共同發起，本著回饋社員、共創利潤的非營利精神，逐步擴大到七個縣市、97 個社員牧場。</p>
-                <p>我們在保留國產乳源及品質價值的同時，也希望透過更生活化的方式，讓新鮮羊乳走進新世代的日常。</p>
-                <ul class="hm-certs"><li>GMP 認證</li><li>HACCP</li><li>ISO 22000</li><li>GGM 羊乳標章</li></ul>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="view-column">
+
+              <div class="heading heading_main">
+                <h1 class="heading-text">公司簡介</h1>
               </div>
-            </div>
-          </section>
-          <section class="hm-sec hm-wrap" aria-labelledby="ab-feat">
-            <div class="hm-head">
-              <div>
-                <div class="hm-eyebrow">Our Promise</div>
-                <h2 id="ab-feat">我們的堅持</h2>
+
+              <div class="detailbox editor">
+
+                <section aria-labelledby="about-history">
+                  <h2 id="about-history" class="about-heading">
+                    <img src="about-intro.png" alt="高屏羊乳運銷合作社沿革" width="385" height="92">
+                  </h2>
+                  <ol class="about-list">
+                    <li>01、民國八十年發起成立合作社的理念，成立之初業務範圍原訂於高雄及屏東等地區，但見於合作社成立之宗旨在於回饋社員，共創利潤，本著非營利的服務本質，於是參加者愈眾逐漸擴大至屏東、高雄、台南、嘉義、雲林、南投、彰化等七個縣市，合計共 97 個社員。為達到平衡市場價格，保障社員及消費者之利益而共同努力。</li>
+                    <li>02、民國八十年十月二日核准成立省級輔導合作社。（省、縣合作之區分）</li>
+                    <li>03、民國八十三年三月二十五日正式營運。</li>
+                    <li>04、民國八十四年獲台灣省合作社事業管理處甲等獎。</li>
+                    <li>05、民國八十五、八十六連續兩年獲選為台灣區運動會指定飲用乳品。</li>
+                    <li>06、民國八十六年七月擴建新營廠。</li>
+                    <li>07、民國八十六年榮獲顧客滿意度金質獎。</li>
+                    <li>08、民國八十六年榮獲中華民國消費者協會金商獎。</li>
+                    <li>09、民國八十八年四月十五日通過 GMP 認證。</li>
+                    <li>10、民國八十九年榮獲全國消費者值得信賴標章。</li>
+                    <li>11、民國八十九年榮獲中華民國消費者協會金品獎。</li>
+                    <li>12、民國九十年通過 GGM 羊乳標章。</li>
+                    <li>13、民國九十年榮獲中華民國消費者協會金牌獎。</li>
+                    <li>14、民國九十年榮獲第三屆全球品質保證商品金盤獎。</li>
+                    <li>15、民國九十一年榮獲中華民國第三屆優良商品消費者金字招牌獎。</li>
+                    <li>16、民國九十五年二月二十二日通過 HACCP 食品安全管制系統。</li>
+                    <li>17、民國九十五年三月十七日通過 ISO 22000 國際品質認證。</li>
+                  </ol>
+                </section>
+
+                <section aria-labelledby="about-features">
+                  <h2 id="about-features" class="about-heading">
+                    <img src="about-features.png" alt="豐富的羊乳資源・龐大的合作團隊" width="500" height="85">
+                  </h2>
+                  <ul class="about-list">
+                    <li>◆ 97 個社員牧場，每天為您提供源源不絕的純鮮羊乳。</li>
+                    <li>◆ 高屏羊乳品質百分百經得起檢驗，衛生安全值得您信賴。</li>
+                    <li>◆ 絕不添加黏稠劑、防腐劑、人工甘味料，絕非保久乳。</li>
+                    <li>◆ 擁有近百個社員牧場，乳源充足，為南台灣最大羊乳集散中心，本社以畜、產、銷三合一一貫作業管理來提升品質、管理、服務達到專業標準。</li>
+                  </ul>
+                </section>
 
               </div>
+
             </div>
-            <ul class="hm-grid4">
-              <li class="hm-card hm-feature"><span class="hm-icon">97</span><h3>97 個社員牧場</h3><p>每天為您提供源源不絕的純鮮羊乳。</p></li>
-              <li class="hm-card hm-feature"><span class="hm-icon">✓</span><h3>經得起檢驗</h3><p>高屏羊乳品質百分百經得起檢驗，衛生安全值得您信賴。</p></li>
-              <li class="hm-card hm-feature"><span class="hm-icon">0</span><h3>絕不添加</h3><p>絕不添加黏稠劑、防腐劑、人工甘味料，絕非保久乳。</p></li>
-              <li class="hm-card hm-feature"><span class="hm-icon">3</span><h3>畜、產、銷三合一</h3><p>乳源充足，為南台灣最大羊乳集散中心，一貫作業提升品質、管理與服務。</p></li>
-            </ul>
-          </section>
-          <section class="hm-sec hm-wrap" style="padding-top:8px" aria-labelledby="ab-tl">
-            <div class="hm-head">
-              <div>
-                <div class="hm-eyebrow">Our Story</div>
-                <h2 id="ab-tl">高屏羊乳運銷合作社沿革</h2>
-                <p>從八十年發起到國際品質認證，一路走來的里程碑。</p>
-              </div>
-            </div>
-            <ol class="hm-timeline">
-              <li><time>民國 80 年</time><p>民國八十年發起成立合作社的理念，成立之初業務範圍原訂於高雄及屏東等地區，但見於合作社成立之宗旨在於回饋社員，共創利潤，本著非營利的服務本質，於是參加者愈眾逐漸擴大至屏東、高雄、台南、嘉義、雲林、南投、彰化等七個縣市，合計共 97 個社員。為達到平衡市場價格，保障社員及消費者之利益而共同努力。</p></li>
-              <li><time>80.10.02</time><p>核准成立省級輔導合作社。（省、縣合作之區分）</p></li>
-              <li><time>83.03.25</time><p>正式營運。</p></li>
-              <li><time>民國 84 年</time><p>獲台灣省合作社事業管理處甲等獎。</p></li>
-              <li><time>民國 85–86 年</time><p>連續兩年獲選為台灣區運動會指定飲用乳品。</p></li>
-              <li><time>86.07</time><p>擴建新營廠。</p></li>
-              <li><time>民國 86 年</time><p>榮獲顧客滿意度金質獎。</p></li>
-              <li><time>民國 86 年</time><p>榮獲中華民國消費者協會金商獎。</p></li>
-              <li class="is-cert"><time>88.04.15</time><p>通過 GMP 認證。</p></li>
-              <li><time>民國 89 年</time><p>榮獲全國消費者值得信賴標章。</p></li>
-              <li><time>民國 89 年</time><p>榮獲中華民國消費者協會金品獎。</p></li>
-              <li class="is-cert"><time>民國 90 年</time><p>通過 GGM 羊乳標章。</p></li>
-              <li><time>民國 90 年</time><p>榮獲中華民國消費者協會金牌獎。</p></li>
-              <li><time>民國 90 年</time><p>榮獲第三屆全球品質保證商品金盤獎。</p></li>
-              <li><time>民國 91 年</time><p>榮獲中華民國第三屆優良商品消費者金字招牌獎。</p></li>
-              <li class="is-cert"><time>95.02.22</time><p>通過 HACCP 食品安全管制系統。</p></li>
-              <li class="is-cert"><time>95.03.17</time><p>通過 ISO 22000 國際品質認證。</p></li>
-            </ol>
-          </section>
-        </div>
+          </div>
+        </section>
+
+      </div>
     </section>
 
     <!-- ────────── 頁面：關於我們／羊乳真好（#/goatmilk） ────────── -->
     <section class="page-view" data-route="goatmilk" data-menu="about" data-title="羊乳真好-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="羊乳真好：羊乳含多量非蛋白態氮、葉酸與鈣質，脂肪球細小、短中鏈脂肪酸多，消化吸收佳；鈣吸收率可達 70~80%，每 100ml 約含鈣 124mg。附羊乳、牛乳、人乳營養分析比照表。" hidden>
-        <div class="hm hm-page">
-          <div class="hm-pagehead">
-            <div class="hm-wrap">
-              <ol class="hm-crumb" aria-label="導覽路徑"><li><a href="#/">首頁</a></li><li><a href="#/about">關於我們</a></li><li aria-current="page">羊乳真好</li></ol>
-              <div class="hm-eyebrow">Milk Journal</div>
-              <h1>羊乳真好</h1>
-              <p>重新認識羊奶，發現日常的更多可能。</p>
-              <nav class="hm-sub" aria-label="關於我們"><a href="#/about">公司簡介</a><a href="#/goatmilk" aria-current="page">羊乳真好</a><a href="https://www.gau-pyng.com.tw/about.php?new_sn=1820">品質保證</a><a href="https://www.gau-pyng.com.tw/about.php?new_sn=1821">牧場設施</a></nav>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">關於我們</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/about">關於我們</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">羊乳真好</li>
+                </ol>
+              </nav>
             </div>
           </div>
-          <section class="hm-sec hm-wrap" aria-labelledby="gm-j">
-            <div class="hm-head">
-              <div>
-                <div class="hm-eyebrow">Milk Journal</div>
-                <h2 id="gm-j">羊奶生活誌</h2>
-
-              </div>
-            </div>
-            <ul class="hm-journal">
-              <li class="hm-jcard">
-                <div class="hm-jcard-img"><img class="cover" src="journal-goat.jpg" alt="" loading="lazy"></div>
-                <details>
-                  <summary><span class="hm-tag">羊奶知識</span><h3>羊奶與牛奶有什麼不同？</h3><small>閱讀文章 →</small></summary>
-                  <p>羊乳與牛乳在乳成分、風味及營養組成上有所差異（可參考下方營養比照表）。選購時可依個人喜好、產品成分及營養標示判斷；有乳品過敏者應依專業醫療建議選擇。</p>
-                </details>
-              </li>
-              <li class="hm-jcard">
-                <div class="hm-jcard-img"><img class="bottle" src="product-25205.png" alt="" loading="lazy"></div>
-                <details>
-                  <summary><span class="hm-tag">飲品食譜</span><h3>在家自製羊奶拿鐵</h3><small>閱讀文章 →</small></summary>
-                  <p>先準備一份濃縮咖啡或較濃的黑咖啡，加入適量的 100% 純鮮羊乳，依喜好選擇冰飲或溫熱飲用。</p>
-                </details>
-              </li>
-              <li class="hm-jcard">
-                <div class="hm-jcard-img"><img class="bottle" src="product-25207.jpg" alt="" loading="lazy"></div>
-                <details>
-                  <summary><span class="hm-tag">生活提案</span><h3>早餐搭配，從羊奶開始</h3><small>閱讀文章 →</small></summary>
-                  <p>試著把羊奶搭配燕麥、吐司或水果，依照自己的喜好找到適合的早餐組合。</p>
-                </details>
-              </li>
-            </ul>
-          </section>
-          <section class="hm-sec hm-wrap" aria-labelledby="gm-n">
-            <div class="hm-head">
-              <div>
-                <div class="hm-eyebrow">Nutrition</div>
-                <h2 id="gm-n">羊乳的營養</h2>
-
-              </div>
-            </div>
-            <div class="hm-grid2">
-              <div class="hm-card hm-prose">
-                <h3 class="hm-section-title" style="font-size:20px">好消化、好吸收</h3>
-                <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育，孕婦可藉由喝羊乳補充葉酸及鈣質，幫助維持胎兒的正常生長與發育，成人飲用羊乳可補充鈣質、幫助調節腸胃道機能。</p>
-                <p>羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中尚含有分解過敏原的酵素（Platelet-activating factor acetylhydrolase）。</p>
-                <p class="hm-note">上述部份資料摘錄自「建立國產乳品品牌計畫88農建-2.3-牧-03(3)國產鮮乳特色與創意調理手冊」</p>
-              </div>
-              <div class="hm-card hm-prose">
-                <h3 class="hm-section-title" style="font-size:20px">優質鈣質來源</h3>
-                <p>羊乳中的鈣消化吸收率極佳，據研究報告確實可達 70~80%。為何有如此優良的吸收率？乃羊乳中的優質蛋白質（酪蛋白）結合存在，且羊乳中的乳糖能促進其吸收效果。</p>
-                <p>每日膳食要注意營養均衡，每天攝取羊乳即有均衡營養的優點。羊乳每 100ml 中約含鈣 124mg，幼兒每天約需鈣 400mg，若每天飲用羊乳 400ml（約兩瓶）即可補足；20 歲以上的成人每天約需 600mg，若飲用羊乳一瓶，亦可補充 1/3。</p>
-              </div>
-            </div>
-            <ul class="hm-stats" style="margin-top:22px">
-              <li><b>70~80%</b><span>羊乳鈣質消化吸收率</span></li>
-              <li><b>124mg</b><span>每 100ml 羊乳約含鈣量</span></li>
-              <li><b>20 分</b><span>羊乳消化時間（牛乳約 120 分）</span></li>
-            </ul>
-          </section>
-          <section class="hm-sec hm-wrap" style="padding-top:8px" aria-labelledby="gm-t">
-            <div class="hm-head">
-              <div>
-                <div class="hm-eyebrow">Compare</div>
-                <h2 id="gm-t">羊乳、牛乳、人乳營養分析比照表</h2>
-
-              </div>
-            </div>
-            <div class="hm-table-wrap"><table class="hm-table"><caption class="sr-only" style="position:absolute;left:-9999px">羊乳、牛乳、人乳營養分析比照表</caption><thead><tr><th scope="col">項目</th><th scope="col">羊乳</th><th scope="col">牛乳</th><th scope="col">人乳</th></tr></thead><tbody>
-              <tr><th scope="row">熱量</th><td>67</td><td>68</td><td>59</td></tr>
-              <tr><th scope="row">水份</th><td>87.1</td><td>87.4</td><td>88.0</td></tr>
-              <tr><th scope="row">蛋白</th><td>3.5</td><td>3.0</td><td>1.5</td></tr>
-              <tr><th scope="row">脂質</th><td>3.5</td><td>3.4</td><td>2.8</td></tr>
-              <tr><th scope="row">醣質</th><td>4.5</td><td>4.8</td><td>7.2</td></tr>
-              <tr><th scope="row">灰質</th><td>0.8</td><td>0.7</td><td>0.2</td></tr>
-              <tr><th scope="row">鈣</th><td>124</td><td>110</td><td>33</td></tr>
-              <tr><th scope="row">磷</th><td>110</td><td>85</td><td>21</td></tr>
-              <tr><th scope="row">鐵</th><td>0.1</td><td>0.1</td><td>0.2</td></tr>
-              <tr><th scope="row">維生素 A</th><td>150</td><td>85</td><td>171</td></tr>
-              <tr><th scope="row">維生素 B1</th><td>0.04</td><td>0.04</td><td>0.01</td></tr>
-              <tr><th scope="row">維生素 B2</th><td>0.11</td><td>0.15</td><td>0.03</td></tr>
-              <tr><th scope="row">維生素 B6</th><td>0.2</td><td>0.1</td><td>0.2</td></tr>
-              <tr><th scope="row">維生素 C</th><td>2</td><td>+</td><td>4</td></tr>
-              <tr><th scope="row">消化時間</th><td>20分</td><td>120分</td><td>30分</td></tr>
-              <tr><th scope="row">飲用後經吸收到達肝臟</th><td>22小時</td><td>32小時</td><td>36小時</td></tr>
-            </tbody></table></div>
-            <p class="hm-note" style="margin-top:10px">參考資料：食品資訊</p>
-          </section>
         </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="view-column">
+
+              <div class="heading heading_main">
+                <h1 class="heading-text">羊乳真好</h1>
+              </div>
+
+              <div class="detailbox editor">
+
+                <section aria-labelledby="gm-benefit">
+                  <h2 id="gm-benefit" class="about-heading">
+                    <img src="goodmilk-1.png" alt="喝羊乳的好處" width="252" height="92">
+                  </h2>
+                  <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育，孕婦可藉由喝羊乳補充葉酸及鈣質，幫助維持胎兒的正常生長與發育，成人飲用羊乳可補充鈣質、幫助調節腸胃道機能。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中尚含有分解過敏原的酵素（Platelet-activating factor acetylhydrolase），以此或許可解釋羊乳對氣喘症狀有改善的功效，唯這些仍需更多科學方面的驗證。</p>
+                  <p class="about-source">上述部份資料摘錄自「建立國產乳品品牌計畫88農建-2.3-牧-03(3)國產鮮乳特色與創意調理手冊」</p>
+                </section>
+
+                <section aria-labelledby="gm-calcium">
+                  <h2 id="gm-calcium" class="about-heading">
+                    <img src="goodmilk-2.png" alt="羊乳中的鈣" width="250" height="76">
+                  </h2>
+                  <p>羊乳中的鈣消化吸收率極佳，據研究報告確實可達70~80%。為何有如此優良的吸收率？乃羊乳中的優質蛋白質（酪蛋白）結合存在，且羊乳中的乳糖能促進其吸收效果。每日膳食要注意營養均衡，每天攝取羊乳即有均衡營養的優點。羊乳每 100ml 中約含鈣 124mg，幼兒每天約需鈣 400mg，若每天飲用羊乳 400ml（約兩瓶）即可補足，20歲以上的成人每天約需 600mg，若飲用羊乳一瓶，亦可補充1/3。</p>
+                </section>
+
+                <section aria-labelledby="gm-table">
+                  <h2 id="gm-table" class="about-heading">
+                    <img src="goodmilk-3.png" alt="營養分析比照表" width="280" height="68">
+                  </h2>
+                  <figure>
+                    <img src="goodmilk-4.png" alt="羊乳、牛乳、人乳營養分析比照表（參考資料：食品資訊），詳細數值見下方表格" width="873" height="452" loading="lazy">
+                    <table class="visually-hidden">
+                      <caption>羊乳、牛乳、人乳營養分析比照表（參考資料：食品資訊）</caption>
+                      <thead><tr><th scope="col">項目</th><th scope="col">羊乳</th><th scope="col">牛乳</th><th scope="col">人乳</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">熱量</th><td>67</td><td>68</td><td>59</td></tr>
+                        <tr><th scope="row">水份</th><td>87.1</td><td>87.4</td><td>88.0</td></tr>
+                        <tr><th scope="row">蛋白</th><td>3.5</td><td>3.0</td><td>1.5</td></tr>
+                        <tr><th scope="row">脂質</th><td>3.5</td><td>3.4</td><td>2.8</td></tr>
+                        <tr><th scope="row">醣質</th><td>4.5</td><td>4.8</td><td>7.2</td></tr>
+                        <tr><th scope="row">灰質</th><td>0.8</td><td>0.7</td><td>0.2</td></tr>
+                        <tr><th scope="row">鈣</th><td>124</td><td>110</td><td>33</td></tr>
+                        <tr><th scope="row">磷</th><td>110</td><td>85</td><td>21</td></tr>
+                        <tr><th scope="row">鐵</th><td>0.1</td><td>0.1</td><td>0.2</td></tr>
+                        <tr><th scope="row">維生素 A</th><td>150</td><td>85</td><td>171</td></tr>
+                        <tr><th scope="row">維生素 B1</th><td>0.04</td><td>0.04</td><td>0.01</td></tr>
+                        <tr><th scope="row">維生素 B2</th><td>0.11</td><td>0.15</td><td>0.03</td></tr>
+                        <tr><th scope="row">維生素 B6</th><td>0.2</td><td>0.1</td><td>0.2</td></tr>
+                        <tr><th scope="row">維生素 C</th><td>2</td><td>+</td><td>4</td></tr>
+                        <tr><th scope="row">消化時間</th><td>20分</td><td>120分</td><td>30分</td></tr>
+                        <tr><th scope="row">飲用後經吸收到達肝臟</th><td>22小時</td><td>32小時</td><td>36小時</td></tr>
+                      </tbody>
+                    </table>
+                  </figure>
+                </section>
+
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </div>
     </section>
 
     <!-- ────────── 頁面：最新消息（#/news） ────────── -->
     <section class="page-view" data-route="news" data-menu="news" data-title="最新消息-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="高屏羊乳運銷合作社最新消息：牧場產品紀實、捐贈醫護人員羊乳、社員大會生乳品質頒獎，以及林可黴素事件行政訴願成功與衛福部修正標準說明。" hidden>
-        <div class="hm hm-page">
-          <div class="hm-pagehead">
-            <div class="hm-wrap">
-              <ol class="hm-crumb" aria-label="導覽路徑"><li><a href="#/">首頁</a></li><li aria-current="page">最新消息</li></ol>
-              <div class="hm-eyebrow">News</div>
-              <h1>最新消息</h1>
-              <p>品牌動態、活動與公告。</p>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">最新消息</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/news">最新消息</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">全部</li>
+                </ol>
+              </nav>
             </div>
           </div>
-          <section class="hm-sec hm-wrap" aria-labelledby="nw-ev">
-            <div class="hm-head">
-              <div>
-                <div class="hm-eyebrow">Meet Us</div>
-                <h2 id="nw-ev">和羊奶見個面</h2>
-                <p>把品牌帶進校園、咖啡廳與你的生活。</p>
-              </div>
-            </div>
-            <ul class="hm-grid2" style="list-style:none;margin:0;padding:0">
-              <li class="hm-event"><span class="hm-tag hm-tag-soon">活動籌備中</span><h3>校園巡迴試飲</h3><p>規劃與大專院校合作，設置品牌試飲攤位，搭配口味票選與社群互動，讓更多人重新認識羊奶。日期及地點確認後會在此公告。</p></li>
-              <li class="hm-event"><span class="hm-tag hm-tag-soon">活動籌備中</span><h3>咖啡廳限定羊奶拿鐵</h3><p>規劃與咖啡廳合作開發羊奶拿鐵及限定飲品，讓熟悉的咖啡日常，多一種風味選擇。合作店家確認後會在此公告。</p></li>
-            </ul>
-          </section>
-          <section class="hm-sec hm-wrap" style="padding-top:8px" aria-labelledby="nw-list">
-            <div class="hm-head">
-              <div>
-                <div class="hm-eyebrow">Announcements</div>
-                <h2 id="nw-list">最新公告</h2>
-
-              </div>
-            </div>
-            <ul class="hm-news">
-              <li><a class="hm-newscard" href="https://www.gau-pyng.com.tw/news_view.php?new_sn=14962"><img src="altimg.png" alt="" loading="lazy"><div><span class="hm-tag">最新公告</span><time datetime="2022-02-17">2022-02-17</time><h3>防疫期㊕溫暖情疫❣❣</h3><small>閱讀更多 →</small></div></a></li>
-              <li><a class="hm-newscard" href="https://www.gau-pyng.com.tw/news_view.php?new_sn=6001"><img src="news-6001.jpg" alt="" loading="lazy"><div><span class="hm-tag">最新公告</span><time datetime="2021-04-15">2021-04-15</time><h3>牧場產品紀實</h3><small>閱讀更多 →</small></div></a></li>
-              <li><a class="hm-newscard" href="https://www.gau-pyng.com.tw/news_view.php?new_sn=7294"><img src="news-7294.jpg" alt="" loading="lazy"><div><span class="hm-tag">最新公告</span><time datetime="2021-07-06">2021-07-06</time><h3>你守護病人，我們守護你</h3><small>閱讀更多 →</small></div></a></li>
-              <li><a class="hm-newscard" href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4269"><img src="news-4269.jpg" alt="" loading="lazy"><div><span class="hm-tag">最新公告</span><time datetime="2015-02-02">2015-02-02</time><h3>103年度生乳品質表現優良，於社員大會獲理事主席頒獎表揚</h3><small>閱讀更多 →</small></div></a></li>
-              <li><a class="hm-newscard" href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4268"><img src="news-4268.jpg" alt="" loading="lazy"><div><span class="hm-tag">最新公告</span><time datetime="2015-02-02">2015-02-02</time><h3>103年度冬夏乳比表現優良，於社員大會獲監事主席頒獎表揚</h3><small>閱讀更多 →</small></div></a></li>
-              <li><a class="hm-newscard" href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4270"><img src="news-4270.png" alt="" loading="lazy"><div><span class="hm-tag">最新公告</span><time datetime="2015-05-11">2015-05-11</time><h3>有關抗生素林可黴素事件已修正，我們行政訴願已成功，冤屈得以澄清；屬合法安全範圍，請安心飲用；攸關本社相關處理流程及衛福部最新修正內容</h3><small>閱讀更多 →</small></div></a></li>
-            </ul>
-          </section>
         </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="heading heading_main">
+              <h1 class="heading-text">全部</h1>
+            </div>
+
+            <ul class="row row-cols-lg-2">
+
+                <li>
+                  <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                    <div class="row g-3 g-lg-4 align-center">
+                      <div class="col-lg-4">
+                        <div class="card-photo">
+                          <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=14962" tabindex="-1" aria-hidden="true">
+                            <div class="item-fitimg">
+                              <img src="altimg.png" alt="" width="800" height="800" loading="lazy" class="fitimg">
+                            </div>
+                            <div class="card-mask"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="col-lg-8">
+                        <div class="card-body">
+                          <h2 class="card-name">
+                            <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=14962"><span class="card-name-text">防疫期㊕溫暖情疫❣❣</span></a>
+                          </h2>
+                          <div class="card-date">
+                            <span class="iconsvg icon-date" aria-hidden="true"></span>
+                            <time class="card-date-text" datetime="2022-02-17">2022-02-17</time>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                    <div class="row g-3 g-lg-4 align-center">
+                      <div class="col-lg-4">
+                        <div class="card-photo">
+                          <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=6001" tabindex="-1" aria-hidden="true">
+                            <div class="item-fitimg">
+                              <img src="news-6001.jpg" alt="" width="1024" height="578" loading="lazy" class="fitimg">
+                            </div>
+                            <div class="card-mask"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="col-lg-8">
+                        <div class="card-body">
+                          <h2 class="card-name">
+                            <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=6001"><span class="card-name-text">牧場產品紀實</span></a>
+                          </h2>
+                          <div class="card-date">
+                            <span class="iconsvg icon-date" aria-hidden="true"></span>
+                            <time class="card-date-text" datetime="2021-04-15">2021-04-15</time>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                    <div class="row g-3 g-lg-4 align-center">
+                      <div class="col-lg-4">
+                        <div class="card-photo">
+                          <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=7294" tabindex="-1" aria-hidden="true">
+                            <div class="item-fitimg">
+                              <img src="news-7294.jpg" alt="" width="1024" height="768" loading="lazy" class="fitimg">
+                            </div>
+                            <div class="card-mask"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="col-lg-8">
+                        <div class="card-body">
+                          <h2 class="card-name">
+                            <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=7294"><span class="card-name-text">你守護病人，我們守護你</span></a>
+                          </h2>
+                          <div class="card-date">
+                            <span class="iconsvg icon-date" aria-hidden="true"></span>
+                            <time class="card-date-text" datetime="2021-07-06">2021-07-06</time>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                    <div class="row g-3 g-lg-4 align-center">
+                      <div class="col-lg-4">
+                        <div class="card-photo">
+                          <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4269" tabindex="-1" aria-hidden="true">
+                            <div class="item-fitimg">
+                              <img src="news-4269.jpg" alt="" width="1024" height="768" loading="lazy" class="fitimg">
+                            </div>
+                            <div class="card-mask"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="col-lg-8">
+                        <div class="card-body">
+                          <h2 class="card-name">
+                            <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4269"><span class="card-name-text">103年度生乳品質表現優良，於社員大會獲理事主席頒獎表揚</span></a>
+                          </h2>
+                          <div class="card-date">
+                            <span class="iconsvg icon-date" aria-hidden="true"></span>
+                            <time class="card-date-text" datetime="2015-02-02">2015-02-02</time>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                    <div class="row g-3 g-lg-4 align-center">
+                      <div class="col-lg-4">
+                        <div class="card-photo">
+                          <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4268" tabindex="-1" aria-hidden="true">
+                            <div class="item-fitimg">
+                              <img src="news-4268.jpg" alt="" width="1024" height="768" loading="lazy" class="fitimg">
+                            </div>
+                            <div class="card-mask"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="col-lg-8">
+                        <div class="card-body">
+                          <h2 class="card-name">
+                            <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4268"><span class="card-name-text">103年度冬夏乳比表現優良，於社員大會獲監事主席頒獎表揚</span></a>
+                          </h2>
+                          <div class="card-date">
+                            <span class="iconsvg icon-date" aria-hidden="true"></span>
+                            <time class="card-date-text" datetime="2015-02-02">2015-02-02</time>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_news clr_pale frm_box frm_frame eft_shift img-43 text-center">
+                    <div class="row g-3 g-lg-4 align-center">
+                      <div class="col-lg-4">
+                        <div class="card-photo">
+                          <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4270" tabindex="-1" aria-hidden="true">
+                            <div class="item-fitimg">
+                              <img src="news-4270.png" alt="" width="1024" height="657" loading="lazy" class="fitimg">
+                            </div>
+                            <div class="card-mask"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="col-lg-8">
+                        <div class="card-body">
+                          <h2 class="card-name">
+                            <a href="https://www.gau-pyng.com.tw/news_view.php?new_sn=4270"><span class="card-name-text">有關抗生素林可黴素事件已修正，我們行政訴願已成功，冤屈得以澄清；屬合法安全範圍，請安心飲用；攸關本社相關處理流程及衛福部最新修正內容</span></a>
+                          </h2>
+                          <div class="card-date">
+                            <span class="iconsvg icon-date" aria-hidden="true"></span>
+                            <time class="card-date-text" datetime="2015-05-11">2015-05-11</time>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+            </ul>
+
+            <nav class="page" aria-label="分頁">
+              <span aria-current="page">1</span>
+              <p>共 6 則，第 1 / 1 頁</p>
+            </nav>
+          </div>
+        </section>
+
+      </div>
     </section>
 
     <!-- ────────── 頁面：生產流程（#/article） ────────── -->
     <section class="page-view" data-route="article" data-menu="article" data-title="生產流程-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="高屏羊乳運銷合作社生產流程與品管檢測說明：97 個社員牧場，畜、產、銷三合一一貫作業。" hidden>
-        <div class="hm hm-page">
-          <div class="hm-pagehead">
-            <div class="hm-wrap">
-              <ol class="hm-crumb" aria-label="導覽路徑"><li><a href="#/">首頁</a></li><li aria-current="page">生產流程</li></ol>
-              <div class="hm-eyebrow">From Farm to You</div>
-              <h1>生產流程</h1>
-              <p>畜、產、銷三合一一貫作業，從牧場到你手中。</p>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">生產流程</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/article">生產流程</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">全部</li>
+                </ol>
+              </nav>
             </div>
           </div>
-          <section class="hm-sec hm-wrap" aria-labelledby="ar-trio">
-            <div class="hm-head">
-              <div>
-                <div class="hm-eyebrow">How We Work</div>
-                <h2 id="ar-trio">畜、產、銷三合一</h2>
-
-              </div>
-            </div>
-
-            <ul class="hm-trio">
-              <li><span class="big">畜</span><h3>社員牧場</h3><p>97 個社員牧場，乳源充足，為南台灣最大羊乳集散中心。</p></li>
-              <li><span class="big">產</span><h3>新營廠生產</h3><p>通過 GMP、HACCP 與 ISO 22000 認證，絕不添加黏稠劑、防腐劑、人工甘味料。</p></li>
-              <li><span class="big">銷</span><h3>全台經銷</h3><p>新鮮羊乳由各區經銷商配送，絕非保久乳。</p></li>
-            </ul>
-          </section>
-          <section class="hm-sec hm-wrap" style="padding-top:8px" aria-labelledby="ar-list">
-            <div class="hm-head">
-              <div>
-                <div class="hm-eyebrow">Process</div>
-                <h2 id="ar-list">流程介紹</h2>
-
-              </div>
-            </div>
-
-            <ul class="hm-grid2" style="list-style:none;margin:0;padding:0">
-              <li><a class="hm-linkcard" href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1947"><div><span class="hm-tag">品質</span><h3>品管檢測</h3></div><span class="hm-go" aria-hidden="true">→</span></a></li>
-              <li><a class="hm-linkcard" href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1946"><div><span class="hm-tag">製程</span><h3>生產流程</h3></div><span class="hm-go" aria-hidden="true">→</span></a></li>
-            </ul>
-          </section>
         </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="heading heading_main">
+              <h1 class="heading-text">全部</h1>
+            </div>
+
+            <ul class="row row-cols-md-2 row-cols-lg-3 row-cols-xl-4">
+
+                <li>
+                  <article class="card card_post clr_pale frm_frame eft_shift eft_symbolinfo img-43 img-cover">
+                    <div class="row g-3 align-center">
+                      <div class="col-4 col-lg-12">
+                        <div class="card-photo">
+                          <a href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1947" tabindex="-1" aria-hidden="true">
+                            <div class="item-fitimg">
+                              <img src="altimg.png" alt="" width="800" height="800" loading="lazy" class="fitimg">
+                            </div>
+                            <div class="card-mask"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="col-8 col-lg-12">
+                        <div class="card-body">
+                          <h2 class="card-name">
+                            <a href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1947"><span class="card-name-text">品管檢測</span></a>
+                          </h2>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+
+                <li>
+                  <article class="card card_post clr_pale frm_frame eft_shift eft_symbolinfo img-43 img-cover">
+                    <div class="row g-3 align-center">
+                      <div class="col-4 col-lg-12">
+                        <div class="card-photo">
+                          <a href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1946" tabindex="-1" aria-hidden="true">
+                            <div class="item-fitimg">
+                              <img src="altimg.png" alt="" width="800" height="800" loading="lazy" class="fitimg">
+                            </div>
+                            <div class="card-mask"></div>
+                          </a>
+                        </div>
+                      </div>
+                      <div class="col-8 col-lg-12">
+                        <div class="card-body">
+                          <h2 class="card-name">
+                            <a href="https://www.gau-pyng.com.tw/article_view.php?new_sn=1946"><span class="card-name-text">生產流程</span></a>
+                          </h2>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </li>
+            </ul>
+
+            <nav class="page" aria-label="分頁">
+              <span aria-current="page">1</span>
+              <p>共 2 則，第 1 / 1 頁</p>
+            </nav>
+          </div>
+        </section>
+
+      </div>
     </section>
 
     <!-- ────────── 頁面：如何訂購（#/location） ────────── -->
     <section class="page-view" data-route="location" data-menu="location" data-title="如何訂購-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="如何訂購高屏羊乳：全台經銷據點與聯絡電話，涵蓋花蓮、新北、桃園、新竹、台中、彰化、南投、嘉義、台南、高雄。" hidden>
-        <div class="hm hm-page">
-          <div class="hm-pagehead">
-            <div class="hm-wrap">
-              <ol class="hm-crumb" aria-label="導覽路徑"><li><a href="#/">首頁</a></li><li aria-current="page">如何訂購</li></ol>
-              <div class="hm-eyebrow">How to Order</div>
-              <h1>如何訂購</h1>
-              <p>依你的需求，選一個最方便的購買方式。</p>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">如何訂購</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/location">如何訂購</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">全部</li>
+                </ol>
+              </nav>
             </div>
           </div>
-          <section class="hm-sec hm-wrap" aria-labelledby="lo-ways">
-            <div class="hm-head">
-              <div>
-                <div class="hm-eyebrow">How to Order</div>
-                <h2 id="lo-ways">目前的訂購方式</h2>
-                <p>三種方式擇一即可；不確定怎麼選，直接加 LINE 問我們。</p>
-              </div>
+        </div>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="heading heading_main">
+              <h1 class="heading-text">全部</h1>
             </div>
-            <ul class="hm-grid3 lo-ways">
-              <li class="hm-card lo-way" id="lo-shop">
-                <span class="hm-tag">宅配到府</span>
-                <h3>網路商城</h3>
-                <p>適合想直接宅配、不限地區的顧客。</p>
-                <dl class="lo-facts"><dt>商品</dt><dd>100% 純鮮羊乳 180ml × 15 瓶組</dd><dt>其他口味</dt><dd>請洽在地經銷商</dd></dl>
+
+            <!-- ===== 線上訂購區（新增） ===== -->
+            <div class="order-hub">
+
+              <!-- A. 電商平台 -->
+              <section class="order-block" aria-labelledby="ord-shop">
+                <h2 class="order-title" id="ord-shop"><span class="order-no">1</span>網路商城購買</h2>
+                <p class="order-lead">全台宅配，可直接在以下電商平台下單。</p>
                 <ul class="shop-list">
-                  <li><a class="shop-card shop-pchome" href="https://24h.pchome.com.tw/prod/DBAB08-A900EVNX1" target="_blank" rel="noopener"><span class="shop-name">PChome 24h 購物</span><span class="shop-desc">目前為預購商品</span><span class="shop-btn">前往購買 ↗</span></a></li>
-                  <li><a class="shop-card shop-momo" href="https://www.momoshop.com.tw/product/11170535" target="_blank" rel="noopener"><span class="shop-name">momo 購物網</span><span class="shop-desc">100% 純鮮羊乳 15 瓶組</span><span class="shop-btn">前往購買 ↗</span></a></li>
+                  <li>
+                    <a class="shop-card shop-pchome" href="https://24h.pchome.com.tw/prod/DBAB08-A900EVNX1" target="_blank" rel="noopener">
+                      <span class="shop-name">PChome 24h 購物</span>
+                      <span class="shop-desc">高屏羊乳商品頁</span>
+                      <span class="shop-btn">前往購買 ↗</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="shop-card shop-momo" href="https://www.momoshop.com.tw/product/11170535" target="_blank" rel="noopener">
+                      <span class="shop-name">momo 購物網</span>
+                      <span class="shop-desc">高屏羊乳商品頁</span>
+                      <span class="shop-btn">前往購買 ↗</span>
+                    </a>
+                  </li>
                 </ul>
-                <p class="lo-alert"><b>出貨提醒</b>PChome 目前為預購，預計 2027/1/2–1/5 出貨；實際出貨時間以商城頁面為準。</p>
-              </li>
-              <li class="hm-card lo-way">
-                <span class="hm-tag">全系列口味</span>
-                <h3>在地經銷商</h3>
-                <p>羊乳、鮮牛乳、優酪乳全系列都可訂購，各區經銷商另有訂購優惠，由經銷商直接聯繫配送。</p>
-                <dl class="lo-facts"><dt>服務縣市</dt><dd>新北、桃園、新竹市、台中、彰化、南投、嘉義市、台南、高雄、花蓮</dd></dl>
-                <div class="lo-actions"><a class="hm-btn hm-btn-primary" href="#lo-find">查詢經銷商 ↓</a></div>
-              </li>
-              <li class="hm-card lo-way">
-                <span class="hm-tag">客服協助</span>
-                <h3>LINE／電話詢問</h3>
-                <p>不知道怎麼訂、所在縣市沒有經銷商，或想大量訂購，都可以直接問我們，會協助轉介最近的經銷商。</p>
-                <dl class="lo-facts"><dt>LINE ID</dt><dd>@076irpwn</dd><dt>電話</dt><dd>06-6534656</dd></dl>
-                <div class="lo-actions"><a class="hm-btn hm-btn-primary" href="https://line.me/R/ti/p/@076irpwn" target="_blank" rel="noopener">加入 LINE 詢問 ↗</a><a class="hm-btn hm-btn-ghost" href="tel:+88666534656">撥打電話</a></div>
-              </li>
-            </ul>
-          </section>
-          <section class="hm-sec hm-order" id="lo-find" aria-labelledby="lo-find-title">
-            <div class="hm-wrap">
-              <div class="hm-head"><div><div class="hm-eyebrow">Find a Dealer</div><h2 id="lo-find-title">查詢在地經銷商</h2><p>選擇縣市，就能看到當地經銷商的聯絡電話；沒有經銷據點的縣市也會告訴你怎麼買。</p></div></div>
-              <div class="hm-lookup">
-                <label>選擇縣市
-                  <select>
-                    <option value="">請選擇縣市</option>
-                    <option>基隆市</option>
-                    <option>台北市</option>
-                    <option>新北市</option>
-                    <option>桃園市</option>
-                    <option>新竹市</option>
-                    <option>新竹縣</option>
-                    <option>苗栗縣</option>
-                    <option>台中市</option>
-                    <option>彰化縣</option>
-                    <option>南投縣</option>
-                    <option>雲林縣</option>
-                    <option>嘉義市</option>
-                    <option>嘉義縣</option>
-                    <option>台南市</option>
-                    <option>高雄市</option>
-                    <option>屏東縣</option>
-                    <option>宜蘭縣</option>
-                    <option>花蓮縣</option>
-                    <option>台東縣</option>
-                    <option>澎湖縣</option>
-                    <option>金門縣</option>
-                    <option>連江縣</option>
-                  </select>
-                </label>
-                <div class="hm-result" aria-live="polite">選擇縣市後，這裡會顯示當地經銷商的聯絡電話。</div>
-              </div>
+              </section>
+
+              <!-- B. Google 表單放置區 -->
+              <section class="order-block" aria-labelledby="ord-form">
+                <h2 class="order-title" id="ord-form"><span class="order-no">2</span>線上訂購表單</h2>
+                <p class="order-lead">填寫訂購資料，我們會轉交您所在地區的經銷商與您聯繫配送。</p>
+                <div class="form-slot">
+                  <!-- 表單完成後：把 Google 表單「傳送 → 嵌入 HTML」的 <iframe> 貼在這裡，取代下方佔位內容 -->
+                  <div class="slot-placeholder">
+                    <span class="slot-tag">Google 表單放置區</span>
+                    <strong>表單建置中</strong>
+                    <span>完成後將直接嵌入此處，可在本頁填寫訂單</span>
+                  </div>
+                </div>
+              </section>
+
             </div>
-          </section>
-          <section class="hm-sec hm-wrap" aria-labelledby="lo-all">
-            <div class="hm-head">
-              <div>
-                <div class="hm-eyebrow">Dealers</div>
-                <h2 id="lo-all">全台經銷據點</h2>
-                <p>目前共 10 個縣市有經銷據點；其他縣市請透過網路商城或 LINE 詢問。</p>
-              </div>
+
+            <div class="heading heading_module text-center dealer-heading">
+              <h2 class="heading-text">全台經銷據點</h2>
             </div>
-            <ul class="row row-cols-sm-2 row-cols-lg-3 hm-dealers">
+
+            <ul class="row row-cols-sm-2 row-cols-lg-3">
 
                 <li>
                   <article class="card card_location clr_outline frm_frame eft_shift name-center">
@@ -1049,7 +1143,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <span class="card-name-text">花蓮縣</span>
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=282"><span class="card-name-text">花蓮縣</span></a>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1072,7 +1166,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <span class="card-name-text">新北市</span>
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=272"><span class="card-name-text">新北市</span></a>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1101,7 +1195,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <span class="card-name-text">桃園市</span>
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=273"><span class="card-name-text">桃園市</span></a>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1124,7 +1218,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <span class="card-name-text">新竹市</span>
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=274"><span class="card-name-text">新竹縣</span></a>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1147,7 +1241,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <span class="card-name-text">台中市</span>
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=275"><span class="card-name-text">台中市</span></a>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1182,7 +1276,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <span class="card-name-text">彰化縣</span>
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=276"><span class="card-name-text">彰化縣</span></a>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1211,7 +1305,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <span class="card-name-text">南投縣</span>
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=277"><span class="card-name-text">南投縣</span></a>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1234,7 +1328,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <span class="card-name-text">嘉義市</span>
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=278"><span class="card-name-text">嘉義市</span></a>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1257,7 +1351,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <span class="card-name-text">台南市</span>
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=279"><span class="card-name-text">台南市</span></a>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1269,7 +1363,7 @@
                           </li>
                           <li>
                             <dl class="loc-item">
-                              <dt>區域</dt><dd>永康區（大灣）</dd>
+                              <dt>區域</dt><dd>大灣區</dd>
                               <dt>電話</dt><dd><a href="tel:063133945">06-3133945</a></dd>
                             </dl>
                           </li>
@@ -1298,7 +1392,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <span class="card-name-text">高雄市</span>
+                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=280"><span class="card-name-text">高雄市</span></a>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1315,237 +1409,271 @@
                 </li>
             </ul>
 
-          </section>
-          <section class="hm-sec hm-wrap" style="padding-top:8px" aria-labelledby="lo-form">
-            <div class="hm-head">
-              <div>
-                <div class="hm-eyebrow">Coming Soon</div>
-                <h2 id="lo-form">線上訂購表單</h2>
-                <p>表單完成後，可直接在這裡填寫訂單，由我們彙整後轉交在地經銷商配送。</p>
-              </div>
-            </div>
-            <div class="form-slot">
-              <!-- 表單完成後：把 Google 表單「傳送 → 嵌入 HTML」的 <iframe> 貼在這裡，取代下方佔位內容 -->
-              <div class="slot-placeholder">
-                <span class="slot-tag">即將推出</span>
-                <strong>線上訂購表單建置中</strong>
-                <span>目前請先使用網路商城、在地經銷商或 LINE 訂購</span>
-              </div>
-            </div>
-          </section>
-        </div>
-        <script>
-  /* 原型風格區塊：產品分類篩選、經銷商查詢（每個 .hm 區塊各自運作，重複載入也只綁定一次） */
-  document.addEventListener('DOMContentLoaded', function () {
-    var DEALERS = {"花蓮縣": [["花蓮縣", "電話", "038-512155"]], "新北市": [["中和區", "電話", "02-22256388"], ["新莊區", "電話", "02-29989491"]], "桃園市": [["桃園市", "聯絡人", "0921-091005"]], "新竹市": [["新竹市", "電話", "03-5263372"]], "台中市": [["台中市", "電話", "04-24228468"], ["大雅區", "電話", "0982-241021"], ["豐原區", "電話", "04-25234448"]], "彰化縣": [["彰化市", "電話", "04-7369228"], ["員林市", "電話", "04-8317525"]], "南投縣": [["南投市", "電話", "049-2310817"]], "嘉義市": [["嘉義市", "電話", "05-2365808"]], "台南市": [["永康區", "電話", "06-2037669"], ["永康區（大灣）", "電話", "06-3133945"], ["仁德區", "電話", "06-2665992"], ["南區", "電話", "06-2627416"]], "高雄市": [["鼓山區", "電話", "07-5546000"]]};
-    var m = location.search.match(/new_csn=(\d+)/);
-    document.querySelectorAll('.hm').forEach(function (root) {
-      if (root.getAttribute('data-hm-init')) return;
-      root.setAttribute('data-hm-init', '1');
-      function apply(f) {
-        root.querySelectorAll('.hm-filter').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hm-filter') === f)); });
-        root.querySelectorAll('.hm-products > li').forEach(function (li) { li.hidden = f !== 'all' && li.getAttribute('data-cat') !== f; });
-      }
-      root.querySelectorAll('.hm-filter').forEach(function (btn) {
-        btn.addEventListener('click', function () { apply(btn.getAttribute('data-hm-filter')); });
-      });
-      if (m && root.querySelector('.hm-filter')) apply(m[1]);
-      var sel = root.querySelector('.hm-lookup select'), out = root.querySelector('.hm-result');
-      if (!sel || !out) return;
-      sel.addEventListener('change', function () {
-        var d = DEALERS[sel.value];
-        if (!sel.value) { out.textContent = '選擇縣市後，這裡會顯示當地經銷商的聯絡電話。'; return; }
-        if (!d) {                                    // 沒有經銷據點的縣市：告訴顧客其他購買方式
-          out.innerHTML = '<p class="hm-none">' + sel.value + '目前沒有經銷據點，可以：</p><ul>' +
-            '<li>網路商城宅配：<a href="#lo-shop">PChome／momo ↑</a></li>' +
-            '<li>LINE 詢問：<a href="https://line.me/R/ti/p/@076irpwn" target="_blank" rel="noopener">@076irpwn</a></li>' +
-            '<li>電話：<a href="tel:+88666534656">06-6534656</a>（協助轉介鄰近經銷商）</li></ul>';
-          return;
-        }
-        out.innerHTML = '<ul>' + d.map(function (x) {
-          return '<li>' + x[0] + '：<a href="tel:' + x[2] + '">' + x[2] + '</a>' + (x[1] === '聯絡人' ? '（聯絡人）' : '') + '</li>';
-        }).join('') + '</ul>';
-      });
-    });
-  });
-  </script>
+            <nav class="page" aria-label="分頁">
+              <span aria-current="page">1</span>
+              <p>共 10 則，第 1 / 1 頁</p>
+            </nav>
+          </div>
+        </section>
+
+      </div>
     </section>
 
     <!-- ────────── 頁面：產品介紹（列表＋分類）（#/product） ────────── -->
     <section class="page-view" data-route="product" data-menu="product" data-title="產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="高屏羊乳產品介紹：100%純鮮羊乳、營養強化與多種調味羊乳，以及鮮牛乳、調味牛乳與優酪乳系列。" hidden>
-        <div class="hm hm-page">
-          <div class="hm-pagehead">
-            <div class="hm-wrap">
-              <ol class="hm-crumb" aria-label="導覽路徑"><li><a href="#/">首頁</a></li><li aria-current="page">產品介紹</li></ol>
-              <div class="hm-eyebrow">Our Milk</div>
-              <h1>產品介紹</h1>
-              <p>從經典純鮮羊乳，到調味羊乳、鮮牛乳與優酪乳。</p>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading_module">
+                <span class="heading-text">產品介紹</span>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item"><a href="#/product">產品介紹</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">表列</li>
+                </ol>
+              </nav>
             </div>
-          </div>
-          <section class="hm-sec hm-wrap" aria-label="產品列表">
-            <div class="hm-filters" role="group" aria-label="產品分類">
-              <button type="button" class="hm-filter" data-hm-filter="all" aria-pressed="true">全部產品</button>
-              <button type="button" class="hm-filter" data-hm-filter="6464" aria-pressed="false">羊乳系列</button>
-              <button type="button" class="hm-filter" data-hm-filter="6466" aria-pressed="false">鮮牛乳系列</button>
-              <button type="button" class="hm-filter" data-hm-filter="6467" aria-pressed="false">優酪乳系列</button>
-            </div>
-            <ul class="hm-products">
-              <li data-cat="6464">
-                <a class="hm-product" href="#/product/25205">
-                  <div class="hm-product-img"><img src="product-25205.png" alt="100%純鮮羊乳" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">羊乳系列</span>
-                    <h3>100%純鮮羊乳</h3>
-                    <p>不添加黏稠劑、防腐劑，最經典的原味。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 40 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6464">
-                <a class="hm-product" href="#/product/25207">
-                  <div class="hm-product-img"><img src="product-25207.jpg" alt="營養強化" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">羊乳系列</span>
-                    <h3>營養強化</h3>
-                    <p>營養強化配方，羊乳含量 50% 以上。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 40 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6464">
-                <a class="hm-product" href="#/product/25208">
-                  <div class="hm-product-img"><img src="product-25208.png" alt="果汁調味" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">羊乳系列</span>
-                    <h3>果汁調味</h3>
-                    <p>清爽果汁風味，羊乳含量 50% 以上。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 40 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6464">
-                <a class="hm-product" href="#/product/25210">
-                  <div class="hm-product-img"><img src="product-25210.png" alt="草莓調味" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">羊乳系列</span>
-                    <h3>草莓調味</h3>
-                    <p>酸甜草莓風味，羊乳含量 50% 以上。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 40 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6464">
-                <a class="hm-product" href="#/product/25209">
-                  <div class="hm-product-img"><img src="product-25209.png" alt="麥芽調味" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">羊乳系列</span>
-                    <h3>麥芽調味</h3>
-                    <p>香濃麥芽風味，羊乳含量 50% 以上。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 40 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6464">
-                <a class="hm-product" href="#/product/25211">
-                  <div class="hm-product-img"><img src="product-25211.png" alt="巧克力調味" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">羊乳系列</span>
-                    <h3>巧克力調味</h3>
-                    <p>濃郁巧克力風味，羊乳含量 50% 以上。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 40 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6466">
-                <a class="hm-product" href="#/product/25218">
-                  <div class="hm-product-img"><img src="product-25218.webp" alt="100%鮮牛乳" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">鮮牛乳系列</span>
-                    <h3>100%鮮牛乳</h3>
-                    <p>200cc 玻璃瓶，在地乳源純濃香。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 45 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6466">
-                <a class="hm-product" href="#/product/25215">
-                  <div class="hm-product-img"><img src="product-25215.webp" alt="蘋果調味牛乳" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">鮮牛乳系列</span>
-                    <h3>蘋果調味牛乳</h3>
-                    <p>200cc 玻璃瓶，清甜蘋果風味。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 45 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6466">
-                <a class="hm-product" href="#/product/25216">
-                  <div class="hm-product-img"><img src="product-25216.webp" alt="巧克力調味牛乳" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">鮮牛乳系列</span>
-                    <h3>巧克力調味牛乳</h3>
-                    <p>200cc 玻璃瓶，香濃巧克力風味。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 45 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-              <li data-cat="6467">
-                <a class="hm-product" href="#/product/25217">
-                  <div class="hm-product-img"><img src="product-25217.png" alt="辰記低脂優酪乳" loading="lazy"></div>
-                  <div class="hm-product-body">
-                    <span class="hm-tag">優酪乳系列</span>
-                    <h3>辰記低脂優酪乳</h3>
-                    <p>原味獲機能性食品認證，含 S、L、A、B 四種好菌。</p>
-                    <div class="hm-pricebar"><span class="hm-price">NT$ 40 <small>／瓶・建議售價</small></span><span class="hm-go" aria-hidden="true">→</span></div>
-                  </div>
-                </a>
-              </li>
-            </ul>
-            <p class="hm-fine">建議售價，各區經銷商另有訂購優惠。</p>
-          </section>
-          <div class="hm-wrap" style="padding-bottom:56px">
-            <div class="hm-cta"><div><h2>想要訂購？</h2><p>網路商城、線上表單或在地經銷商，選一個最方便的方式。</p></div><a class="hm-btn hm-btn-primary" href="#/location">如何訂購　→</a></div>
           </div>
         </div>
-        <script>
-  /* 原型風格區塊：產品分類篩選、經銷商查詢（每個 .hm 區塊各自運作，重複載入也只綁定一次） */
-  document.addEventListener('DOMContentLoaded', function () {
-    var DEALERS = {"花蓮縣": [["花蓮縣", "電話", "038-512155"]], "新北市": [["中和區", "電話", "02-22256388"], ["新莊區", "電話", "02-29989491"]], "桃園市": [["桃園市", "聯絡人", "0921-091005"]], "新竹市": [["新竹市", "電話", "03-5263372"]], "台中市": [["台中市", "電話", "04-24228468"], ["大雅區", "電話", "0982-241021"], ["豐原區", "電話", "04-25234448"]], "彰化縣": [["彰化市", "電話", "04-7369228"], ["員林市", "電話", "04-8317525"]], "南投縣": [["南投市", "電話", "049-2310817"]], "嘉義市": [["嘉義市", "電話", "05-2365808"]], "台南市": [["永康區", "電話", "06-2037669"], ["永康區（大灣）", "電話", "06-3133945"], ["仁德區", "電話", "06-2665992"], ["南區", "電話", "06-2627416"]], "高雄市": [["鼓山區", "電話", "07-5546000"]]};
-    var m = location.search.match(/new_csn=(\d+)/);
-    document.querySelectorAll('.hm').forEach(function (root) {
-      if (root.getAttribute('data-hm-init')) return;
-      root.setAttribute('data-hm-init', '1');
-      function apply(f) {
-        root.querySelectorAll('.hm-filter').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-hm-filter') === f)); });
-        root.querySelectorAll('.hm-products > li').forEach(function (li) { li.hidden = f !== 'all' && li.getAttribute('data-cat') !== f; });
-      }
-      root.querySelectorAll('.hm-filter').forEach(function (btn) {
-        btn.addEventListener('click', function () { apply(btn.getAttribute('data-hm-filter')); });
-      });
-      if (m && root.querySelector('.hm-filter')) apply(m[1]);
-      var sel = root.querySelector('.hm-lookup select'), out = root.querySelector('.hm-result');
-      if (!sel || !out) return;
-      sel.addEventListener('change', function () {
-        var d = DEALERS[sel.value];
-        if (!sel.value) { out.textContent = '選擇縣市後，這裡會顯示當地經銷商的聯絡電話。'; return; }
-        if (!d) {                                    // 沒有經銷據點的縣市：告訴顧客其他購買方式
-          out.innerHTML = '<p class="hm-none">' + sel.value + '目前沒有經銷據點，可以：</p><ul>' +
-            '<li>網路商城宅配：<a href="#lo-shop">PChome／momo ↑</a></li>' +
-            '<li>LINE 詢問：<a href="https://line.me/R/ti/p/@076irpwn" target="_blank" rel="noopener">@076irpwn</a></li>' +
-            '<li>電話：<a href="tel:+88666534656">06-6534656</a>（協助轉介鄰近經銷商）</li></ul>';
-          return;
-        }
-        out.innerHTML = '<ul>' + d.map(function (x) {
-          return '<li>' + x[0] + '：<a href="tel:' + x[2] + '">' + x[2] + '</a>' + (x[1] === '聯絡人' ? '（聯絡人）' : '') + '</li>';
-        }).join('') + '</ul>';
-      });
-    });
-  });
-  </script>
+
+        <section class="secbox_page">
+          <div class="container">
+            <div class="heading heading_main">
+              <h1 class="heading-text">表列</h1>
+            </div>
+
+            <div class="main-columns-wrap">
+              <aside class="main-columns-left">
+                <div class="searchbar">
+                  <div class="search">
+                    <form name="form1" method="post" role="search" action="#/product">
+                      <input type="text" class="search-input" name="sel_title" value="" placeholder="搜尋..." aria-label="搜尋產品" required>
+                      <input type="hidden" name="sel_check_id" value="1">
+                      <input type="hidden" name="this_page" value="1">
+                      <button type="submit" class="search-btn" title="搜尋"><img src="icon-search.png" width="25" height="25" alt="搜尋"></button>
+                    </form>
+                  </div>
+                </div>
+                <nav aria-label="產品分類">
+                  <ul class="jsmtree pdmenu">
+                    <li><a href="#/product/cat/6464">羊乳系列</a></li>
+                    <li><a href="#/product/cat/6466">鮮牛乳系列</a></li>
+                    <li><a href="#/product/cat/6467">優酪乳系列</a></li>
+                  </ul>
+                </nav>
+              </aside>
+              <div class="main-columns-right">
+                <ul class="row row-cols-2 row-cols-lg-3 row-cols-xl-4">
+
+                <li data-cat="6464">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25205" title="100%純鮮羊乳 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25205.png" alt="100%純鮮羊乳" width="504" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25205"><span class="card-name-text">100%純鮮羊乳</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價40元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6464">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25207" title="營養強化 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25207.jpg" alt="營養強化" width="460" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25207"><span class="card-name-text">營養強化</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價40元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6464">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25208" title="果汁調味 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25208.png" alt="果汁調味" width="504" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25208"><span class="card-name-text">果汁調味</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價40元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6464">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25210" title="草莓調味 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25210.png" alt="草莓調味" width="504" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25210"><span class="card-name-text">草莓調味</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價40元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6464">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25209" title="麥芽調味 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25209.png" alt="麥芽調味" width="504" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25209"><span class="card-name-text">麥芽調味</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價40元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6464">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25211" title="巧克力調味 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25211.png" alt="巧克力調味" width="504" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25211"><span class="card-name-text">巧克力調味</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價40元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6466">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25218" title="100%鮮牛乳 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25218.webp" alt="100%鮮牛乳" width="1024" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25218"><span class="card-name-text">100%鮮牛乳</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價45元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6466">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25215" title="蘋果調味牛乳 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25215.webp" alt="蘋果調味牛乳" width="1024" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25215"><span class="card-name-text">蘋果調味牛乳</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價45元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6466">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25216" title="巧克力調味牛乳 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25216.webp" alt="巧克力調味牛乳" width="1024" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25216"><span class="card-name-text">巧克力調味牛乳</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價45元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+
+                <li data-cat="6467">
+                  <article class="card card_product clr_outline frm_frame eft_shift text-center">
+                    <div class="card-photo">
+                      <a href="#/product/25217" title="辰記低脂優酪乳 - 前往了解">
+                        <div class="item-fitimg">
+                          <img src="product-25217.png" alt="辰記低脂優酪乳" width="1024" height="1024" loading="lazy" class="fitimg">
+                        </div>
+                        <div class="card-mask"></div>
+                      </a>
+                    </div>
+                    <div class="card-body">
+                      <h2 class="card-name">
+                        <a href="#/product/25217"><span class="card-name-text">辰記低脂優酪乳</span></a>
+                      </h2>
+                      <div class="card-text text-limit limit-line-2">建議售價40元（各區經銷有提供訂購優惠）</div>
+                    </div>
+                  </article>
+                </li>
+                </ul>
+
+                <nav class="page" aria-label="分頁">
+                  <span aria-current="page">1</span>
+                  <p>共 10 則，第 1 / 1 頁</p>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
     </section>
 
     <!-- ────────── 頁面：產品詳細：100%純鮮羊乳（#/product/25205） ────────── -->
-    <section class="page-view" data-route="product/25205" data-menu="product" data-title="100%純鮮羊乳-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="100%純鮮羊乳，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+    <section class="page-view" data-route="product/25205" data-menu="product" data-title="100%純鮮羊乳-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="100%純鮮羊乳，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
       <div class="main_inner">
 
         <div class="maintop no_marquee">
@@ -1643,7 +1771,7 @@
                 </div>
                 <div class="view-column">
                   <div class="detailbox editor">
-                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
                   </div>
                 <div class="btnbar btnbar_view_download">
                   <a href="product-25205.pdf" target="_blank" rel="noopener" class="btn btn_download">
@@ -1677,7 +1805,7 @@
     </section>
 
     <!-- ────────── 頁面：產品詳細：營養強化（#/product/25207） ────────── -->
-    <section class="page-view" data-route="product/25207" data-menu="product" data-title="營養強化-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="營養強化，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+    <section class="page-view" data-route="product/25207" data-menu="product" data-title="營養強化-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="營養強化，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
       <div class="main_inner">
 
         <div class="maintop no_marquee">
@@ -1775,7 +1903,7 @@
                 </div>
                 <div class="view-column">
                   <div class="detailbox editor">
-                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
                     <p>羊乳調味乳含量在50%以上</p>
                   </div>
                   <div class="consult consult_view">
@@ -1804,7 +1932,7 @@
     </section>
 
     <!-- ────────── 頁面：產品詳細：果汁調味（#/product/25208） ────────── -->
-    <section class="page-view" data-route="product/25208" data-menu="product" data-title="果汁調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="果汁調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+    <section class="page-view" data-route="product/25208" data-menu="product" data-title="果汁調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="果汁調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
       <div class="main_inner">
 
         <div class="maintop no_marquee">
@@ -1902,7 +2030,7 @@
                 </div>
                 <div class="view-column">
                   <div class="detailbox editor">
-                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)<br><br>羊乳調味乳含量在50%以上</p>
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)<br><br>羊乳調味乳含量在50%以上</p>
                   </div>
                   <div class="consult consult_view">
                     <div class="btnbar btnbar_consult">
@@ -1930,7 +2058,7 @@
     </section>
 
     <!-- ────────── 頁面：產品詳細：草莓調味（#/product/25210） ────────── -->
-    <section class="page-view" data-route="product/25210" data-menu="product" data-title="草莓調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="草莓調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+    <section class="page-view" data-route="product/25210" data-menu="product" data-title="草莓調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="草莓調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
       <div class="main_inner">
 
         <div class="maintop no_marquee">
@@ -2028,7 +2156,7 @@
                 </div>
                 <div class="view-column">
                   <div class="detailbox editor">
-                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
                     <p>羊乳調味乳含量在50%以上</p>
                   </div>
                 <div class="btnbar btnbar_view_download">
@@ -2063,7 +2191,7 @@
     </section>
 
     <!-- ────────── 頁面：產品詳細：麥芽調味（#/product/25209） ────────── -->
-    <section class="page-view" data-route="product/25209" data-menu="product" data-title="麥芽調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="麥芽調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+    <section class="page-view" data-route="product/25209" data-menu="product" data-title="麥芽調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="麥芽調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
       <div class="main_inner">
 
         <div class="maintop no_marquee">
@@ -2161,7 +2289,7 @@
                 </div>
                 <div class="view-column">
                   <div class="detailbox editor">
-                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
                     <p>羊乳調味乳含量在50%以上</p>
                   </div>
                   <div class="consult consult_view">
@@ -2190,7 +2318,7 @@
     </section>
 
     <!-- ────────── 頁面：產品詳細：巧克力調味（#/product/25211） ────────── -->
-    <section class="page-view" data-route="product/25211" data-menu="product" data-title="巧克力調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="巧克力調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+    <section class="page-view" data-route="product/25211" data-menu="product" data-title="巧克力調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="巧克力調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
       <div class="main_inner">
 
         <div class="maintop no_marquee">
@@ -2288,7 +2416,7 @@
                 </div>
                 <div class="view-column">
                   <div class="detailbox editor">
-                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
                     <p>羊乳調味乳含量在50%以上</p>
                   </div>
                   <div class="consult consult_view">
@@ -2846,45 +2974,165 @@
 
     <!-- ────────── 頁面：聯絡我們（#/contact） ────────── -->
     <section class="page-view" data-route="contact" data-menu="contact" data-title="聯絡我們-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="聯絡高屏羊乳：電話 06-6534656、傳真 06-6534646、LINE ID @076irpwn，地址台南市新營區五福路134號，或線上填表諮詢。" hidden>
-        <div class="hm hm-page">
-          <div class="hm-pagehead">
-            <div class="hm-wrap">
-              <ol class="hm-crumb" aria-label="導覽路徑"><li><a href="#/">首頁</a></li><li aria-current="page">聯絡我們</li></ol>
-              <div class="hm-eyebrow">Contact</div>
-              <h1>聯絡我們</h1>
-              <p>有任何問題或訂購需求，歡迎與我們聯繫。</p>
+      <div class="main_inner">
+
+        <div class="maintop no_marquee">
+          <div class="container">
+            <div class="maintop_inner">
+              <div class="heading heading_module">
+                <h1 class="heading-text">聯絡我們</h1>
+              </div>
+              <nav class="breadcrumb-nav" aria-label="導覽路徑">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#/">首頁</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">聯絡我們</li>
+                </ol>
+              </nav>
             </div>
           </div>
-          <section class="hm-sec hm-wrap" aria-label="聯絡資訊與表單">
-            <div class="hm-contact">
-              <ul class="hm-info">
-                <li><span class="hm-icon">☎</span><div><small>電話</small><a href="tel:+88666534656">06-6534656</a></div></li>
-                <li><span class="hm-icon">⎙</span><div><small>傳真</small><b>06-6534646</b></div></li>
-                <li><span class="hm-icon">✉</span><div><small>信箱</small><a href="mailto:joline6534656@gmail.com">joline6534656@gmail.com</a></div></li>
-                <li><span class="hm-icon">L</span><div><small>LINE ID</small><a href="https://line.me/R/ti/p/@076irpwn" target="_blank" rel="noopener">@076irpwn</a></div></li>
-                <li><span class="hm-icon">⌖</span><div><small>地址</small><a href="https://www.google.com/maps?q=%E5%8F%B0%E5%8D%97%E5%B8%82%E6%96%B0%E7%87%9F%E5%8D%80%E4%BA%94%E7%A6%8F%E8%B7%AF134%E8%99%9F" target="_blank" rel="noopener">台南市新營區五福路134號</a></div></li>
-              </ul>
-              <div class="hm-card hm-form">
-                <div class="hm-eyebrow">Inquiry</div>
-                <h2 class="hm-section-title" style="margin-top:6px">線上諮詢</h2>
-                <p style="color:var(--hm-muted);margin:0 0 18px">LINE 回覆最快；也可以來電或寄信，我們會盡快回覆您。</p>
-                <div class="lo-actions" style="margin-bottom:22px">
-                  <a class="hm-btn hm-btn-primary" href="https://line.me/R/ti/p/@076irpwn" target="_blank" rel="noopener">加入 LINE 詢問 ↗</a>
-                  <a class="hm-btn hm-btn-ghost" href="tel:+88666534656">撥打 06-6534656</a>
-                  <a class="hm-btn hm-btn-ghost" href="mailto:joline6534656@gmail.com">寄 Email</a>
+        </div>
+
+        <div class="secwrap secwrap_contact">
+          <section id="secbox_contact_info" class="secbox secbox_contact" aria-label="聯絡資訊">
+            <div class="secbox_bg">
+              <div class="container">
+                <div class="secbox_inner">
+                  <ul class="row">
+                    <li class="col-lg-4 contact-info-left">
+                      <div class="mapbox_contact">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3664.2697158775177!2d120.27506131485393!3d23.305970911525254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346e869e4d53f373%3A0x6cfc48a91ac39296!2zNzMw5Y-w5Y2X5biC5paw54ef5Y2A5LqU56aP6LevMTM06Jmf!5e0!3m2!1szh-TW!2stw!4v1595399532465!5m2!1szh-TW!2stw" title="玖霖生技股份有限公司 Google 地圖位置" width="100%" height="100%" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                      </div>
+                    </li>
+                    <li class="col-lg-8 contact-info-right">
+                      <div class="contact-infobox">
+                        <ul class="row g-0 row-cols-md-2 infolist_contact_company">
+                          <li class="infoline infoline_phone">
+                            <div class="info info_phone">
+                              <span class="info-icon iconsvg icon-phone"></span>
+                              <span class="info-title">電話</span>
+                              <span class="info-text"><a href="tel:06-6534656">06-6534656</a></span>
+                            </div>
+                          </li>
+                          <li class="infoline infoline_mail">
+                            <div class="info info_mail">
+                              <span class="info-icon iconsvg icon-mail"></span>
+                              <span class="info-title">信箱</span>
+                              <span class="info-text"><a href="mailto:joline6534656@gmail.com">joline6534656@gmail.com</a></span>
+                            </div>
+                          </li>
+                          <li class="infoline infoline_fax">
+                            <div class="info info_fax">
+                              <span class="info-icon iconsvg icon-fax"></span>
+                              <span class="info-title">傳真</span>
+                              <span class="info-text">06-6534646</span>
+                            </div>
+                          </li>
+                          <li class="infoline infoline_line">
+                            <div class="info info_line">
+                              <span class="info-icon iconsvg icon-line"></span>
+                              <span class="info-title">LINE ID</span>
+                              <span class="info-text"><a href="https://line.me/R/ti/p/@076irpwn" target="_blank" rel="noopener">@076irpwn</a></span>
+                            </div>
+                          </li>
+                          <li class="infoline infoline_address">
+                            <div class="info info_address">
+                              <span class="info-icon iconsvg icon-address"></span>
+                              <span class="info-title">地址</span>
+                              <span class="info-text"><a href="https://www.google.com/maps?q=%E5%8F%B0%E5%8D%97%E5%B8%82%E6%96%B0%E7%87%9F%E5%8D%80%E4%BA%94%E7%A6%8F%E8%B7%AF134%E8%99%9F" target="_blank" rel="noopener">台南市新營區五福路134號</a></span>
+                            </div>
+                          </li>
+                        </ul>
+                      </div>
+                    </li>
+                  </ul>
                 </div>
-                <div class="form-slot" style="min-height:240px">
-                  <!-- 表單完成後：把 Google 表單「傳送 → 嵌入 HTML」的 <iframe> 貼在這裡，取代下方佔位內容 -->
-                  <div class="slot-placeholder">
-                    <span class="slot-tag">Google 表單放置區</span>
-                    <strong>諮詢表單建置中</strong>
-                    <span>完成後可直接在此填寫，資料會送到我們的信箱</span>
+              </div>
+            </div>
+          </section>
+
+          <section id="secbox_contact_inquire" class="secbox secbox_contact secbox_inquire" aria-labelledby="inq-heading">
+            <div class="secbox_bg">
+              <div class="container">
+                <div class="secbox_inner">
+                  <div class="heading heading_module text-center">
+                    <h2 class="heading-text" id="inq-heading">填表諮詢</h2>
+                  </div>
+                  <div class="secbox_main">
+                    <div class="formbox formbox_inquire formbox_dec">
+                      <p class="form-describe">
+                        請詳細填寫以下表單並清楚告訴我們訴求，當本公司收到這封信時，我們會盡快回覆您。
+                        <span class="data_required">(*)必填</span>
+                      </p>
+                      <form class="formset" method="post" action="contact_mail.php" name="my_form">
+                        <ul class="formlist formlist_inquire">
+                          <li class="formline name">
+                            <div class="inputbar">
+                              <label for="inq-name" class="form-label">
+                                <span class="form-require data_required" aria-hidden="true">*</span>
+                                <span class="form-title">姓名</span>
+                              </label>
+                              <div class="inputbar-main width-icon">
+                                <span class="iconsvg icon-person"></span>
+                                <input id="inq-name" type="text" name="name" class="form-control" placeholder="姓名..." autocomplete="name" required>
+                              </div>
+                            </div>
+                          </li>
+                          <li class="formline mobile">
+                            <div class="inputbar">
+                              <label for="inq-mobile" class="form-label">
+                                <span class="form-require data_required" aria-hidden="true">*</span>
+                                <span class="form-title">連絡電話</span>
+                              </label>
+                              <div class="inputbar-main width-icon">
+                                <span class="iconsvg icon-mobile"></span>
+                                <input id="inq-mobile" type="tel" name="mobile" class="form-control" placeholder="連絡電話..." autocomplete="tel" pattern="[0-9+\-#() ]{7,20}" title="請輸入有效的電話號碼" required>
+                              </div>
+                            </div>
+                          </li>
+                          <li class="formline message">
+                            <div class="inputbar">
+                              <label for="inq-msg" class="form-label">
+                                <span class="form-require data_required" aria-hidden="true">*</span>
+                                <span class="form-title">內容</span>
+                              </label>
+                              <div class="inputbar-main">
+                                <textarea id="inq-msg" name="message" class="form-control" rows="6" placeholder="留言內容..." required></textarea>
+                              </div>
+                            </div>
+                          </li>
+                          <li class="formline verifycode">
+                            <div class="inputbar">
+                              <label for="inq-code" class="form-label">
+                                <span class="form-require data_required" aria-hidden="true">*</span>
+                                <span class="form-title">驗證碼</span>
+                              </label>
+                              <div class="inputbar-main">
+                                <div class="form-verifybox">
+                                  <div class="verify-row">
+                                    <input id="inq-code" name="code" class="form-control" maxlength="5" type="text" inputmode="numeric" autocomplete="off" required>
+                                    <img id="verify-img" src="contact.php?code_image=1" alt="驗證碼圖片" width="100" height="40">
+                                    <button type="button" class="verify-refresh" onclick="document.getElementById('verify-img').src='contact.php?code_image='+Date.now()">更換</button>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </li>
+                          <li class="formline submit">
+                            <div class="form-btnbar">
+                              <button type="submit" class="formbtn formbtn_submit">確認送出</button>
+                            </div>
+                          </li>
+                        </ul>
+                      </form>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </section>
         </div>
+
+      </div>
     </section>
 
   </main>
@@ -3051,11 +3299,8 @@ document.addEventListener('DOMContentLoaded', function () {
       li.hidden = !show; if (show) n++;
     });
     var name = cat ? CATS[cat] : '表列';
-    var h = view.querySelector('.heading_main .heading-text'); if (h) h.textContent = name;
-    var bc = view.querySelector('.breadcrumb-item.active'); if (bc) bc.textContent = name;
-    view.querySelectorAll('.hm-filter').forEach(function (b) {      // 原型風格的分類按鈕
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-hm-filter') === (cat || 'all')));
-    });
+    view.querySelector('.heading_main .heading-text').textContent = name;
+    view.querySelector('.breadcrumb-item.active').textContent = name;
     var pg = view.querySelector('.page p');
     if (pg) pg.textContent = '共 ' + n + ' 則，第 1 / 1 頁';
     view.querySelectorAll('.pdmenu > li').forEach(function (li) {
@@ -3081,7 +3326,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // 選單：標示目前所在頁
   function markMenu(menu, route) {
     var target = menu === 'index' ? '#/' : '#/' + menu;
-    document.querySelectorAll('.header a[href^="#/"], .header_fixed a[href^="#/"], .sidebar a[href^="#/"], .footer a[href^="#/"]').forEach(function (a) {
+    document.querySelectorAll('.header a[href^="#/"], .sidebar a[href^="#/"], .footer a[href^="#/"]').forEach(function (a) {
       var href = a.getAttribute('href');
       var top = a.querySelector('.menu-text');               // 第一層選單項目
       var on = top ? href === target : href === '#/' + route;
