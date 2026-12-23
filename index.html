@@ -49,7 +49,7 @@
 
   【注意】
     - 尚未整合的頁面（新聞內文、生產流程內文、品質保證、牧場設施、隱私權…）會連回原站。
-    - 聯絡表單送到 contact_mail.php、驗證碼來自 contact.php，都需要 PHP 主機才能運作。
+    - 聯絡我們與如何訂購的 Google 表單放置區：表單做好後，把「嵌入 HTML」的 <iframe> 貼進 class="form-slot" 取代佔位內容。
   ================================================================
 -->
 <html lang="zh-Hant-TW">
@@ -234,9 +234,11 @@
       .hm-lookup { grid-template-columns: 1fr; }
       .hm-head h2 { font-size: 27px; }
       .hm-story h2 { font-size: 28px; }
+    }
     @media (max-width: 430px) {
       .hm-hero h1 { font-size: 38px; }
       .hm-head { flex-direction: column; align-items: flex-start; }
+    }
     /* ===== 內頁（原型風格）===== */
     .hm-page { padding-bottom: 20px; }
     .hm-pagehead { padding: 34px 0 30px; border-bottom: 1px solid var(--hm-line); margin-bottom: 8px; }
@@ -334,16 +336,22 @@
     .hm-form button[type=submit], .hm-form .btn { border-radius: 99px !important; background: var(--hm-green) !important; border-color: var(--hm-green) !important; color: #fff !important; }
     .hm-section-title { font-size: 26px; margin: 0 0 18px; color: var(--hm-dark); font-weight: 700; letter-spacing: 1px; }
     .hm-light { background: #fff; }
+    @media (max-width: 991px) {
       .hm-grid4, .hm-steps { grid-template-columns: repeat(2, 1fr); }
       .hm-steps li:nth-child(2)::after { display: none; }
       .hm-journal, .hm-grid3 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 800px) {
       .hm-grid2, .hm-contact, .hm-trio, .hm-stats { grid-template-columns: 1fr; }
       .hm-journal, .hm-grid3 { grid-template-columns: 1fr; }
       .hm-timeline li { grid-template-columns: 1fr; gap: 2px; }
       .hm-steps li:not(:last-child)::after { display: none; }
       .hm-storyphoto { height: 230px !important; }
       .hm-cta { padding: 26px; }
+    }
+    @media (max-width: 430px) {
       .hm-grid4, .hm-steps { grid-template-columns: 1fr; }
+    }
     /* 如何訂購：沿用的區塊調整 */
     .hm .shop-card, .hm .shop-card:hover { color: #fff; }
     .hm .shop-btn { color: #263c2c; }
@@ -361,6 +369,27 @@
     .hm-tile .hm-go { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); }
     @media (max-width: 991px) { .hm-tiles { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 600px) { .hm-tiles { grid-template-columns: 1fr; } }
+    /* 如何訂購：三種方式 */
+    .lo-ways { align-items: stretch; }
+    .lo-way { display: flex; flex-direction: column; gap: 8px; }
+    .lo-way h3 { margin: 4px 0 0; font-size: 22px; color: var(--hm-dark); font-weight: 700; }
+    .lo-way > p { margin: 0; color: #4f5a4f; }
+    .lo-facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 6px 0 4px; padding: 12px 14px; background: var(--hm-cream); border-radius: 12px; font-size: 14px; }
+    .lo-facts dt { color: var(--hm-muted); margin: 0; }
+    .lo-facts dd { margin: 0; color: var(--hm-ink); font-weight: 600; }
+    .lo-way .shop-list { grid-template-columns: 1fr; gap: 10px; margin-top: 4px; }
+    .lo-way .shop-card { padding: 14px 18px; }
+    .lo-alert { margin: 4px 0 0; padding: 10px 14px; border-radius: 12px; background: #f6edd3; color: #5f4b17; font-size: 14px; }
+    .lo-alert b { display: block; }
+    .lo-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
+    .hm .form-slot { min-height: 280px; border: 2px dashed var(--hm-green); border-radius: 20px; background: #fff; display: grid; place-items: center; overflow: hidden; }
+    .hm .form-slot iframe { width: 100%; min-height: 900px; border: 0; display: block; }
+    .hm .slot-placeholder { display: grid; gap: 6px; text-align: center; color: var(--hm-dark); padding: 24px; }
+    .hm .slot-placeholder strong { font-size: 1.3rem; }
+    .hm .slot-tag { justify-self: center; font-size: .8rem; letter-spacing: .1em; border: 1px solid currentColor; border-radius: 99px; padding: 2px 12px; }
+    .hm-result .hm-none { color: #fff; }
+    .hm-result .hm-none a { margin-right: 10px; }
+    .hm-dealers .card-name .card-name-text { color: var(--hm-dark); }
     .banner-container { display: none; }
     .detailbox.editor { font-size: 18px; }
     .detailbox.editor .about-heading { margin: 0 0 1rem; }
@@ -407,6 +436,7 @@
     @media (max-width: 767px) {
       .order-block { padding: 22px 18px; }
       .order-lead { margin-left: 0; }
+    }
     .card_product .card-photo .item-fitimg { background: #fff; }
     .card_product .card-photo .fitimg { object-fit: contain; }
     .card_product .card-text { margin-top: .4rem; }
@@ -787,7 +817,7 @@
               <div class="hm-card hm-prose">
                 <h3 class="hm-section-title" style="font-size:20px">好消化、好吸收</h3>
                 <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育，孕婦可藉由喝羊乳補充葉酸及鈣質，幫助維持胎兒的正常生長與發育，成人飲用羊乳可補充鈣質、幫助調節腸胃道機能。</p>
-                <p>羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中尚含有分解過敏原的酵素（Platelet-activating factor acetylhydrolase），以此或許可解釋羊乳對氣喘症狀有改善的功效，唯這些仍需更多科學方面的驗證。</p>
+                <p>羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中尚含有分解過敏原的酵素（Platelet-activating factor acetylhydrolase）。</p>
                 <p class="hm-note">上述部份資料摘錄自「建立國產乳品品牌計畫88農建-2.3-牧-03(3)國產鮮乳特色與創意調理手冊」</p>
               </div>
               <div class="hm-card hm-prose">
@@ -926,87 +956,79 @@
           <div class="hm-pagehead">
             <div class="hm-wrap">
               <ol class="hm-crumb" aria-label="導覽路徑"><li><a href="#/">首頁</a></li><li aria-current="page">如何訂購</li></ol>
-              <div class="hm-eyebrow">Delivery</div>
+              <div class="hm-eyebrow">How to Order</div>
               <h1>如何訂購</h1>
-              <p>網路商城、線上表單或在地經銷商，選一個最方便的方式。</p>
+              <p>依你的需求，選一個最方便的購買方式。</p>
             </div>
           </div>
-          <section class="hm-sec hm-wrap" aria-labelledby="lo-steps">
+          <section class="hm-sec hm-wrap" aria-labelledby="lo-ways">
             <div class="hm-head">
               <div>
                 <div class="hm-eyebrow">How to Order</div>
-                <h2 id="lo-steps">訂購流程</h2>
-                <p>線上表單完成後，不用自行聯繫不同經銷商，讓訂購更簡單。</p>
+                <h2 id="lo-ways">目前的訂購方式</h2>
+                <p>三種方式擇一即可；不確定怎麼選，直接加 LINE 問我們。</p>
               </div>
             </div>
-            <ol class="hm-steps">
-              <li><span>01</span><b>選擇商品</b><small>在產品介紹挑選口味與數量</small></li>
-              <li><span>02</span><b>填寫訂購資訊</b><small>網路商城下單，或填寫線上表單</small></li>
-              <li><span>03</span><b>統一接單</b><small>品牌方彙整訂單並分派</small></li>
-              <li><span>04</span><b>在地經銷商配送</b><small>依服務範圍聯繫與配送</small></li>
-            </ol>
-          </section>
-          <section class="hm-sec hm-wrap" style="padding-top:8px" aria-label="訂購方式">
-            <div class="order-hub hm-orderhub">
-
-              <!-- A. 電商平台 -->
-              <section class="order-block" aria-labelledby="ord-shop">
-                <h2 class="order-title" id="ord-shop"><span class="order-no">1</span>網路商城購買</h2>
-                <p class="order-lead">全台宅配，可直接在以下電商平台下單。</p>
+            <ul class="hm-grid3 lo-ways">
+              <li class="hm-card lo-way" id="lo-shop">
+                <span class="hm-tag">宅配到府</span>
+                <h3>網路商城</h3>
+                <p>適合想直接宅配、不限地區的顧客。</p>
+                <dl class="lo-facts"><dt>商品</dt><dd>100% 純鮮羊乳 180ml × 15 瓶組</dd><dt>其他口味</dt><dd>請洽在地經銷商</dd></dl>
                 <ul class="shop-list">
-                  <li>
-                    <a class="shop-card shop-pchome" href="https://24h.pchome.com.tw/prod/DBAB08-A900EVNX1" target="_blank" rel="noopener">
-                      <span class="shop-name">PChome 24h 購物</span>
-                      <span class="shop-desc">高屏羊乳商品頁</span>
-                      <span class="shop-btn">前往購買 ↗</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a class="shop-card shop-momo" href="https://www.momoshop.com.tw/product/11170535" target="_blank" rel="noopener">
-                      <span class="shop-name">momo 購物網</span>
-                      <span class="shop-desc">高屏羊乳商品頁</span>
-                      <span class="shop-btn">前往購買 ↗</span>
-                    </a>
-                  </li>
+                  <li><a class="shop-card shop-pchome" href="https://24h.pchome.com.tw/prod/DBAB08-A900EVNX1" target="_blank" rel="noopener"><span class="shop-name">PChome 24h 購物</span><span class="shop-desc">目前為預購商品</span><span class="shop-btn">前往購買 ↗</span></a></li>
+                  <li><a class="shop-card shop-momo" href="https://www.momoshop.com.tw/product/11170535" target="_blank" rel="noopener"><span class="shop-name">momo 購物網</span><span class="shop-desc">100% 純鮮羊乳 15 瓶組</span><span class="shop-btn">前往購買 ↗</span></a></li>
                 </ul>
-              </section>
-
-              <!-- B. Google 表單放置區 -->
-              <section class="order-block" aria-labelledby="ord-form">
-                <h2 class="order-title" id="ord-form"><span class="order-no">2</span>線上訂購表單</h2>
-                <p class="order-lead">填寫訂購資料，我們會轉交您所在地區的經銷商與您聯繫配送。</p>
-                <div class="form-slot">
-                  <!-- 表單完成後：把 Google 表單「傳送 → 嵌入 HTML」的 <iframe> 貼在這裡，取代下方佔位內容 -->
-                  <div class="slot-placeholder">
-                    <span class="slot-tag">Google 表單放置區</span>
-                    <strong>表單建置中</strong>
-                    <span>完成後將直接嵌入此處，可在本頁填寫訂單</span>
-                  </div>
-                </div>
-              </section>
-
-            </div>
+                <p class="lo-alert"><b>出貨提醒</b>PChome 目前為預購，預計 2027/1/2–1/5 出貨；實際出貨時間以商城頁面為準。</p>
+              </li>
+              <li class="hm-card lo-way">
+                <span class="hm-tag">全系列口味</span>
+                <h3>在地經銷商</h3>
+                <p>羊乳、鮮牛乳、優酪乳全系列都可訂購，各區經銷商另有訂購優惠，由經銷商直接聯繫配送。</p>
+                <dl class="lo-facts"><dt>服務縣市</dt><dd>新北、桃園、新竹市、台中、彰化、南投、嘉義市、台南、高雄、花蓮</dd></dl>
+                <div class="lo-actions"><a class="hm-btn hm-btn-primary" href="#lo-find">查詢經銷商 ↓</a></div>
+              </li>
+              <li class="hm-card lo-way">
+                <span class="hm-tag">客服協助</span>
+                <h3>LINE／電話詢問</h3>
+                <p>不知道怎麼訂、所在縣市沒有經銷商，或想大量訂購，都可以直接問我們，會協助轉介最近的經銷商。</p>
+                <dl class="lo-facts"><dt>LINE ID</dt><dd>@076irpwn</dd><dt>電話</dt><dd>06-6534656</dd></dl>
+                <div class="lo-actions"><a class="hm-btn hm-btn-primary" href="https://line.me/R/ti/p/@076irpwn" target="_blank" rel="noopener">加入 LINE 詢問 ↗</a><a class="hm-btn hm-btn-ghost" href="tel:+88666534656">撥打電話</a></div>
+              </li>
+            </ul>
           </section>
-          <section class="hm-sec hm-order" aria-labelledby="lo-find">
+          <section class="hm-sec hm-order" id="lo-find" aria-labelledby="lo-find-title">
             <div class="hm-wrap">
-              <div class="hm-head"><div><div class="hm-eyebrow">Find a Dealer</div><h2 id="lo-find">查詢在地經銷商</h2><p>選擇縣市，就能看到當地經銷商的聯絡電話。</p></div></div>
-              <div class="hm-lookup" id="hm-lookup">
+              <div class="hm-head"><div><div class="hm-eyebrow">Find a Dealer</div><h2 id="lo-find-title">查詢在地經銷商</h2><p>選擇縣市，就能看到當地經銷商的聯絡電話；沒有經銷據點的縣市也會告訴你怎麼買。</p></div></div>
+              <div class="hm-lookup">
                 <label>選擇縣市
-                  <select id="hm-city">
+                  <select>
                     <option value="">請選擇縣市</option>
+                    <option>基隆市</option>
+                    <option>台北市</option>
                     <option>新北市</option>
                     <option>桃園市</option>
+                    <option>新竹市</option>
                     <option>新竹縣</option>
+                    <option>苗栗縣</option>
                     <option>台中市</option>
                     <option>彰化縣</option>
                     <option>南投縣</option>
+                    <option>雲林縣</option>
                     <option>嘉義市</option>
+                    <option>嘉義縣</option>
                     <option>台南市</option>
                     <option>高雄市</option>
+                    <option>屏東縣</option>
+                    <option>宜蘭縣</option>
                     <option>花蓮縣</option>
+                    <option>台東縣</option>
+                    <option>澎湖縣</option>
+                    <option>金門縣</option>
+                    <option>連江縣</option>
                   </select>
                 </label>
-                <div class="hm-result" id="hm-result" aria-live="polite">選擇縣市後，這裡會顯示當地經銷商的聯絡電話。</div>
+                <div class="hm-result" aria-live="polite">選擇縣市後，這裡會顯示當地經銷商的聯絡電話。</div>
               </div>
             </div>
           </section>
@@ -1015,7 +1037,7 @@
               <div>
                 <div class="hm-eyebrow">Dealers</div>
                 <h2 id="lo-all">全台經銷據點</h2>
-
+                <p>目前共 10 個縣市有經銷據點；其他縣市請透過網路商城或 LINE 詢問。</p>
               </div>
             </div>
             <ul class="row row-cols-sm-2 row-cols-lg-3 hm-dealers">
@@ -1027,7 +1049,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=282"><span class="card-name-text">花蓮縣</span></a>
+                        <span class="card-name-text">花蓮縣</span>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1050,7 +1072,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=272"><span class="card-name-text">新北市</span></a>
+                        <span class="card-name-text">新北市</span>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1079,7 +1101,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=273"><span class="card-name-text">桃園市</span></a>
+                        <span class="card-name-text">桃園市</span>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1102,7 +1124,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=274"><span class="card-name-text">新竹縣</span></a>
+                        <span class="card-name-text">新竹市</span>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1125,7 +1147,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=275"><span class="card-name-text">台中市</span></a>
+                        <span class="card-name-text">台中市</span>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1160,7 +1182,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=276"><span class="card-name-text">彰化縣</span></a>
+                        <span class="card-name-text">彰化縣</span>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1189,7 +1211,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=277"><span class="card-name-text">南投縣</span></a>
+                        <span class="card-name-text">南投縣</span>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1212,7 +1234,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=278"><span class="card-name-text">嘉義市</span></a>
+                        <span class="card-name-text">嘉義市</span>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1235,7 +1257,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=279"><span class="card-name-text">台南市</span></a>
+                        <span class="card-name-text">台南市</span>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1247,7 +1269,7 @@
                           </li>
                           <li>
                             <dl class="loc-item">
-                              <dt>區域</dt><dd>大灣區</dd>
+                              <dt>區域</dt><dd>永康區（大灣）</dd>
                               <dt>電話</dt><dd><a href="tel:063133945">06-3133945</a></dd>
                             </dl>
                           </li>
@@ -1276,7 +1298,7 @@
                     </div>
                     <div class="card-body">
                       <h2 class="card-name">
-                        <a href="https://www.gau-pyng.com.tw/location_view.php?new_sn=280"><span class="card-name-text">高雄市</span></a>
+                        <span class="card-name-text">高雄市</span>
                       </h2>
                       <div class="card-text editor">
                         <ul class="loc-list">
@@ -1294,11 +1316,28 @@
             </ul>
 
           </section>
+          <section class="hm-sec hm-wrap" style="padding-top:8px" aria-labelledby="lo-form">
+            <div class="hm-head">
+              <div>
+                <div class="hm-eyebrow">Coming Soon</div>
+                <h2 id="lo-form">線上訂購表單</h2>
+                <p>表單完成後，可直接在這裡填寫訂單，由我們彙整後轉交在地經銷商配送。</p>
+              </div>
+            </div>
+            <div class="form-slot">
+              <!-- 表單完成後：把 Google 表單「傳送 → 嵌入 HTML」的 <iframe> 貼在這裡，取代下方佔位內容 -->
+              <div class="slot-placeholder">
+                <span class="slot-tag">即將推出</span>
+                <strong>線上訂購表單建置中</strong>
+                <span>目前請先使用網路商城、在地經銷商或 LINE 訂購</span>
+              </div>
+            </div>
+          </section>
         </div>
         <script>
   /* 原型風格區塊：產品分類篩選、經銷商查詢（每個 .hm 區塊各自運作，重複載入也只綁定一次） */
   document.addEventListener('DOMContentLoaded', function () {
-    var DEALERS = {"花蓮縣": [["花蓮縣", "電話", "038-512155"]], "新北市": [["中和區", "電話", "02-22256388"], ["新莊區", "電話", "02-29989491"]], "桃園市": [["桃園市", "聯絡人", "0921-091005"]], "新竹縣": [["新竹市", "電話", "03-5263372"]], "台中市": [["台中市", "電話", "04-24228468"], ["大雅區", "電話", "0982-241021"], ["豐原區", "電話", "04-25234448"]], "彰化縣": [["彰化市", "電話", "04-7369228"], ["員林市", "電話", "04-8317525"]], "南投縣": [["南投市", "電話", "049-2310817"]], "嘉義市": [["嘉義市", "電話", "05-2365808"]], "台南市": [["永康區", "電話", "06-2037669"], ["大灣區", "電話", "06-3133945"], ["仁德區", "電話", "06-2665992"], ["南區", "電話", "06-2627416"]], "高雄市": [["鼓山區", "電話", "07-5546000"]]};
+    var DEALERS = {"花蓮縣": [["花蓮縣", "電話", "038-512155"]], "新北市": [["中和區", "電話", "02-22256388"], ["新莊區", "電話", "02-29989491"]], "桃園市": [["桃園市", "聯絡人", "0921-091005"]], "新竹市": [["新竹市", "電話", "03-5263372"]], "台中市": [["台中市", "電話", "04-24228468"], ["大雅區", "電話", "0982-241021"], ["豐原區", "電話", "04-25234448"]], "彰化縣": [["彰化市", "電話", "04-7369228"], ["員林市", "電話", "04-8317525"]], "南投縣": [["南投市", "電話", "049-2310817"]], "嘉義市": [["嘉義市", "電話", "05-2365808"]], "台南市": [["永康區", "電話", "06-2037669"], ["永康區（大灣）", "電話", "06-3133945"], ["仁德區", "電話", "06-2665992"], ["南區", "電話", "06-2627416"]], "高雄市": [["鼓山區", "電話", "07-5546000"]]};
     var m = location.search.match(/new_csn=(\d+)/);
     document.querySelectorAll('.hm').forEach(function (root) {
       if (root.getAttribute('data-hm-init')) return;
@@ -1315,7 +1354,14 @@
       if (!sel || !out) return;
       sel.addEventListener('change', function () {
         var d = DEALERS[sel.value];
-        if (!d) { out.textContent = '選擇縣市後，這裡會顯示當地經銷商的聯絡電話。'; return; }
+        if (!sel.value) { out.textContent = '選擇縣市後，這裡會顯示當地經銷商的聯絡電話。'; return; }
+        if (!d) {                                    // 沒有經銷據點的縣市：告訴顧客其他購買方式
+          out.innerHTML = '<p class="hm-none">' + sel.value + '目前沒有經銷據點，可以：</p><ul>' +
+            '<li>網路商城宅配：<a href="#lo-shop">PChome／momo ↑</a></li>' +
+            '<li>LINE 詢問：<a href="https://line.me/R/ti/p/@076irpwn" target="_blank" rel="noopener">@076irpwn</a></li>' +
+            '<li>電話：<a href="tel:+88666534656">06-6534656</a>（協助轉介鄰近經銷商）</li></ul>';
+          return;
+        }
         out.innerHTML = '<ul>' + d.map(function (x) {
           return '<li>' + x[0] + '：<a href="tel:' + x[2] + '">' + x[2] + '</a>' + (x[1] === '聯絡人' ? '（聯絡人）' : '') + '</li>';
         }).join('') + '</ul>';
@@ -1464,7 +1510,7 @@
         <script>
   /* 原型風格區塊：產品分類篩選、經銷商查詢（每個 .hm 區塊各自運作，重複載入也只綁定一次） */
   document.addEventListener('DOMContentLoaded', function () {
-    var DEALERS = {"花蓮縣": [["花蓮縣", "電話", "038-512155"]], "新北市": [["中和區", "電話", "02-22256388"], ["新莊區", "電話", "02-29989491"]], "桃園市": [["桃園市", "聯絡人", "0921-091005"]], "新竹縣": [["新竹市", "電話", "03-5263372"]], "台中市": [["台中市", "電話", "04-24228468"], ["大雅區", "電話", "0982-241021"], ["豐原區", "電話", "04-25234448"]], "彰化縣": [["彰化市", "電話", "04-7369228"], ["員林市", "電話", "04-8317525"]], "南投縣": [["南投市", "電話", "049-2310817"]], "嘉義市": [["嘉義市", "電話", "05-2365808"]], "台南市": [["永康區", "電話", "06-2037669"], ["大灣區", "電話", "06-3133945"], ["仁德區", "電話", "06-2665992"], ["南區", "電話", "06-2627416"]], "高雄市": [["鼓山區", "電話", "07-5546000"]]};
+    var DEALERS = {"花蓮縣": [["花蓮縣", "電話", "038-512155"]], "新北市": [["中和區", "電話", "02-22256388"], ["新莊區", "電話", "02-29989491"]], "桃園市": [["桃園市", "聯絡人", "0921-091005"]], "新竹市": [["新竹市", "電話", "03-5263372"]], "台中市": [["台中市", "電話", "04-24228468"], ["大雅區", "電話", "0982-241021"], ["豐原區", "電話", "04-25234448"]], "彰化縣": [["彰化市", "電話", "04-7369228"], ["員林市", "電話", "04-8317525"]], "南投縣": [["南投市", "電話", "049-2310817"]], "嘉義市": [["嘉義市", "電話", "05-2365808"]], "台南市": [["永康區", "電話", "06-2037669"], ["永康區（大灣）", "電話", "06-3133945"], ["仁德區", "電話", "06-2665992"], ["南區", "電話", "06-2627416"]], "高雄市": [["鼓山區", "電話", "07-5546000"]]};
     var m = location.search.match(/new_csn=(\d+)/);
     document.querySelectorAll('.hm').forEach(function (root) {
       if (root.getAttribute('data-hm-init')) return;
@@ -1481,7 +1527,14 @@
       if (!sel || !out) return;
       sel.addEventListener('change', function () {
         var d = DEALERS[sel.value];
-        if (!d) { out.textContent = '選擇縣市後，這裡會顯示當地經銷商的聯絡電話。'; return; }
+        if (!sel.value) { out.textContent = '選擇縣市後，這裡會顯示當地經銷商的聯絡電話。'; return; }
+        if (!d) {                                    // 沒有經銷據點的縣市：告訴顧客其他購買方式
+          out.innerHTML = '<p class="hm-none">' + sel.value + '目前沒有經銷據點，可以：</p><ul>' +
+            '<li>網路商城宅配：<a href="#lo-shop">PChome／momo ↑</a></li>' +
+            '<li>LINE 詢問：<a href="https://line.me/R/ti/p/@076irpwn" target="_blank" rel="noopener">@076irpwn</a></li>' +
+            '<li>電話：<a href="tel:+88666534656">06-6534656</a>（協助轉介鄰近經銷商）</li></ul>';
+          return;
+        }
         out.innerHTML = '<ul>' + d.map(function (x) {
           return '<li>' + x[0] + '：<a href="tel:' + x[2] + '">' + x[2] + '</a>' + (x[1] === '聯絡人' ? '（聯絡人）' : '') + '</li>';
         }).join('') + '</ul>';
@@ -1492,7 +1545,7 @@
     </section>
 
     <!-- ────────── 頁面：產品詳細：100%純鮮羊乳（#/product/25205） ────────── -->
-    <section class="page-view" data-route="product/25205" data-menu="product" data-title="100%純鮮羊乳-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="100%純鮮羊乳，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+    <section class="page-view" data-route="product/25205" data-menu="product" data-title="100%純鮮羊乳-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="100%純鮮羊乳，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
       <div class="main_inner">
 
         <div class="maintop no_marquee">
@@ -1590,7 +1643,7 @@
                 </div>
                 <div class="view-column">
                   <div class="detailbox editor">
-                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
                   </div>
                 <div class="btnbar btnbar_view_download">
                   <a href="product-25205.pdf" target="_blank" rel="noopener" class="btn btn_download">
@@ -1624,7 +1677,7 @@
     </section>
 
     <!-- ────────── 頁面：產品詳細：營養強化（#/product/25207） ────────── -->
-    <section class="page-view" data-route="product/25207" data-menu="product" data-title="營養強化-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="營養強化，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+    <section class="page-view" data-route="product/25207" data-menu="product" data-title="營養強化-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="營養強化，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
       <div class="main_inner">
 
         <div class="maintop no_marquee">
@@ -1722,7 +1775,7 @@
                 </div>
                 <div class="view-column">
                   <div class="detailbox editor">
-                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
                     <p>羊乳調味乳含量在50%以上</p>
                   </div>
                   <div class="consult consult_view">
@@ -1751,7 +1804,7 @@
     </section>
 
     <!-- ────────── 頁面：產品詳細：果汁調味（#/product/25208） ────────── -->
-    <section class="page-view" data-route="product/25208" data-menu="product" data-title="果汁調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="果汁調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+    <section class="page-view" data-route="product/25208" data-menu="product" data-title="果汁調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="果汁調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
       <div class="main_inner">
 
         <div class="maintop no_marquee">
@@ -1849,7 +1902,7 @@
                 </div>
                 <div class="view-column">
                   <div class="detailbox editor">
-                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)<br><br>羊乳調味乳含量在50%以上</p>
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)<br><br>羊乳調味乳含量在50%以上</p>
                   </div>
                   <div class="consult consult_view">
                     <div class="btnbar btnbar_consult">
@@ -1877,7 +1930,7 @@
     </section>
 
     <!-- ────────── 頁面：產品詳細：草莓調味（#/product/25210） ────────── -->
-    <section class="page-view" data-route="product/25210" data-menu="product" data-title="草莓調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="草莓調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+    <section class="page-view" data-route="product/25210" data-menu="product" data-title="草莓調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="草莓調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
       <div class="main_inner">
 
         <div class="maintop no_marquee">
@@ -1975,7 +2028,7 @@
                 </div>
                 <div class="view-column">
                   <div class="detailbox editor">
-                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
                     <p>羊乳調味乳含量在50%以上</p>
                   </div>
                 <div class="btnbar btnbar_view_download">
@@ -2010,7 +2063,7 @@
     </section>
 
     <!-- ────────── 頁面：產品詳細：麥芽調味（#/product/25209） ────────── -->
-    <section class="page-view" data-route="product/25209" data-menu="product" data-title="麥芽調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="麥芽調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+    <section class="page-view" data-route="product/25209" data-menu="product" data-title="麥芽調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="麥芽調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
       <div class="main_inner">
 
         <div class="maintop no_marquee">
@@ -2108,7 +2161,7 @@
                 </div>
                 <div class="view-column">
                   <div class="detailbox editor">
-                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
                     <p>羊乳調味乳含量在50%以上</p>
                   </div>
                   <div class="consult consult_view">
@@ -2137,7 +2190,7 @@
     </section>
 
     <!-- ────────── 頁面：產品詳細：巧克力調味（#/product/25211） ────────── -->
-    <section class="page-view" data-route="product/25211" data-menu="product" data-title="巧克力調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="巧克力調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
+    <section class="page-view" data-route="product/25211" data-menu="product" data-title="巧克力調味-產品介紹-高屏羊乳運銷合作社-高屏羊奶玻璃裝" data-description="巧克力調味，建議售價40元（各區經銷有提供訂購優惠）。鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊…" hidden>
       <div class="main_inner">
 
         <div class="maintop no_marquee">
@@ -2235,7 +2288,7 @@
                 </div>
                 <div class="view-column">
                   <div class="detailbox editor">
-                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發運。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
+                    <p>鮮羊乳中多量的非蛋白態氮有助於幼兒及兒童消化道中共生菌的發育。羊乳脂肪中含較多短及中鏈脂肪酸，脂肪分解酵素作用較快，同時脂肪不會形成脂肪團塊，因此具有較佳的消化性和利用率。此外，羊乳中含有分解過敏原的酵素(Platelet activating factor acetyl hydrolase)</p>
                     <p>羊乳調味乳含量在50%以上</p>
                   </div>
                   <div class="consult consult_view">
@@ -2813,69 +2866,21 @@
               </ul>
               <div class="hm-card hm-form">
                 <div class="hm-eyebrow">Inquiry</div>
-                <h2 class="hm-section-title" style="margin-top:6px">填表諮詢</h2>
-                <p style="color:var(--hm-muted);margin:0 0 18px">請詳細填寫以下表單並清楚告訴我們訴求，當本公司收到這封信時，我們會盡快回覆您。</p>
-                      <form class="formset" method="post" action="contact_mail.php" name="my_form">
-                        <ul class="formlist formlist_inquire">
-                          <li class="formline name">
-                            <div class="inputbar">
-                              <label for="inq-name" class="form-label">
-                                <span class="form-require data_required" aria-hidden="true">*</span>
-                                <span class="form-title">姓名</span>
-                              </label>
-                              <div class="inputbar-main width-icon">
-                                <span class="iconsvg icon-person"></span>
-                                <input id="inq-name" type="text" name="name" class="form-control" placeholder="姓名..." autocomplete="name" required>
-                              </div>
-                            </div>
-                          </li>
-                          <li class="formline mobile">
-                            <div class="inputbar">
-                              <label for="inq-mobile" class="form-label">
-                                <span class="form-require data_required" aria-hidden="true">*</span>
-                                <span class="form-title">連絡電話</span>
-                              </label>
-                              <div class="inputbar-main width-icon">
-                                <span class="iconsvg icon-mobile"></span>
-                                <input id="inq-mobile" type="tel" name="mobile" class="form-control" placeholder="連絡電話..." autocomplete="tel" pattern="[0-9+\-#() ]{7,20}" title="請輸入有效的電話號碼" required>
-                              </div>
-                            </div>
-                          </li>
-                          <li class="formline message">
-                            <div class="inputbar">
-                              <label for="inq-msg" class="form-label">
-                                <span class="form-require data_required" aria-hidden="true">*</span>
-                                <span class="form-title">內容</span>
-                              </label>
-                              <div class="inputbar-main">
-                                <textarea id="inq-msg" name="message" class="form-control" rows="6" placeholder="留言內容..." required></textarea>
-                              </div>
-                            </div>
-                          </li>
-                          <li class="formline verifycode">
-                            <div class="inputbar">
-                              <label for="inq-code" class="form-label">
-                                <span class="form-require data_required" aria-hidden="true">*</span>
-                                <span class="form-title">驗證碼</span>
-                              </label>
-                              <div class="inputbar-main">
-                                <div class="form-verifybox">
-                                  <div class="verify-row">
-                                    <input id="inq-code" name="code" class="form-control" maxlength="5" type="text" inputmode="numeric" autocomplete="off" required>
-                                    <img id="verify-img" src="contact.php?code_image=1" alt="驗證碼圖片" width="100" height="40">
-                                    <button type="button" class="verify-refresh" onclick="document.getElementById('verify-img').src='contact.php?code_image='+Date.now()">更換</button>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </li>
-                          <li class="formline submit">
-                            <div class="form-btnbar">
-                              <button type="submit" class="formbtn formbtn_submit">確認送出</button>
-                            </div>
-                          </li>
-                        </ul>
-                      </form>
+                <h2 class="hm-section-title" style="margin-top:6px">線上諮詢</h2>
+                <p style="color:var(--hm-muted);margin:0 0 18px">LINE 回覆最快；也可以來電或寄信，我們會盡快回覆您。</p>
+                <div class="lo-actions" style="margin-bottom:22px">
+                  <a class="hm-btn hm-btn-primary" href="https://line.me/R/ti/p/@076irpwn" target="_blank" rel="noopener">加入 LINE 詢問 ↗</a>
+                  <a class="hm-btn hm-btn-ghost" href="tel:+88666534656">撥打 06-6534656</a>
+                  <a class="hm-btn hm-btn-ghost" href="mailto:joline6534656@gmail.com">寄 Email</a>
+                </div>
+                <div class="form-slot" style="min-height:240px">
+                  <!-- 表單完成後：把 Google 表單「傳送 → 嵌入 HTML」的 <iframe> 貼在這裡，取代下方佔位內容 -->
+                  <div class="slot-placeholder">
+                    <span class="slot-tag">Google 表單放置區</span>
+                    <strong>諮詢表單建置中</strong>
+                    <span>完成後可直接在此填寫，資料會送到我們的信箱</span>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
